@@ -7,6 +7,7 @@ class PinAnnotation: MKPointAnnotation {
 
 struct SwisstopoMapView: UIViewRepresentable {
     var pins: [Pin]
+    var layer: MapLayer
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -17,12 +18,8 @@ struct SwisstopoMapView: UIViewRepresentable {
         mapView.delegate = context.coordinator
 
         // Configure swisstopo tile overlay
-        let template = "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"
-        let overlay = MKTileOverlay(urlTemplate: template)
-        overlay.canReplaceMapContent = true
-        overlay.maximumZ = 18
-        overlay.minimumZ = 7
-        mapView.addOverlay(overlay, level: .aboveLabels)
+        context.coordinator.currentLayerId = layer.layerId
+        addTileOverlay(to: mapView, layerId: layer.layerId)
 
         // Center on Chironico
         let chironico = CLLocationCoordinate2D(latitude: 46.4544, longitude: 8.8147)
@@ -53,6 +50,15 @@ struct SwisstopoMapView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: MKMapView, context: Context) {
+        // Swap tile overlay if layer changed
+        let currentLayerId = context.coordinator.currentLayerId
+        if currentLayerId != layer.layerId {
+            let existingOverlays = uiView.overlays.filter { $0 is MKTileOverlay }
+            uiView.removeOverlays(existingOverlays)
+            addTileOverlay(to: uiView, layerId: layer.layerId)
+            context.coordinator.currentLayerId = layer.layerId
+        }
+
         // Sync annotations when pins change
         let existingAnnotations = uiView.annotations.compactMap { $0 as? PinAnnotation }
         let existingIDs = Set(existingAnnotations.compactMap { $0.pinID })
@@ -62,6 +68,15 @@ struct SwisstopoMapView: UIViewRepresentable {
             uiView.removeAnnotations(existingAnnotations)
             addAnnotations(to: uiView)
         }
+    }
+
+    private func addTileOverlay(to mapView: MKMapView, layerId: String) {
+        let template = "https://wmts.geo.admin.ch/1.0.0/\(layerId)/default/current/3857/{z}/{x}/{y}.jpeg"
+        let overlay = MKTileOverlay(urlTemplate: template)
+        overlay.canReplaceMapContent = true
+        overlay.maximumZ = 18
+        overlay.minimumZ = 7
+        mapView.addOverlay(overlay, level: .aboveLabels)
     }
 
     private func addAnnotations(to mapView: MKMapView) {
@@ -76,6 +91,8 @@ struct SwisstopoMapView: UIViewRepresentable {
     }
 
     class Coordinator: NSObject, MKMapViewDelegate {
+        var currentLayerId: String = MapLayer.color.layerId
+
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             if let tileOverlay = overlay as? MKTileOverlay {
                 return MKTileOverlayRenderer(tileOverlay: tileOverlay)
