@@ -11,6 +11,10 @@ Started: Sun Apr  5 21:25:33 CEST 2026
 - Targeting iOS 17+, Swift 5, using SwiftUI App lifecycle
 - Use `MKMapView.CameraBoundary` and `MKMapView.CameraZoomRange` to constrain map panning/zoom
 - `CameraZoomRange` uses `minCenterCoordinateDistance` (closest zoom) and `maxCenterCoordinateDistance` (farthest zoom) in meters
+- SwiftData `Pin` model is in `Pin.swift`, seeding logic in `SeedData.swift`
+- SwiftData property named `pinDescription` (not `description`) to avoid conflict with `CustomStringConvertible.description`
+- ModelContainer is created in `bitLostApp.init()` and passed via `.modelContainer()` modifier
+- New Swift files must be added to pbxproj in 3 places: PBXBuildFile, PBXFileReference, PBXGroup children, and PBXSourcesBuildPhase files
 
 ---
 
@@ -40,4 +44,18 @@ Started: Sun Apr  5 21:25:33 CEST 2026
   - MKMapView.CameraBoundary accepts an MKCoordinateRegion — the region defines the area the user can pan within
   - CameraZoomRange minCenterCoordinateDistance=200 gives a close street-level zoom, maxCenterCoordinateDistance=8000 shows ~2-3km radius
   - The initial setRegion with 3000m latitudinal/longitudinal meters already centers correctly on Chironico
+---
+
+## 2026-04-05 - US-003
+- What was implemented: SwiftData Pin model with id/name/latitude/longitude/pinDescription fields, ModelContainer configured in App struct, seed data with 5 pins (Bridge, Church, Trailhead, Parking Lot, Viewpoint) around Chironico, duplicate-prevention via fetchCount check
+- Files changed:
+  - `bitLost/bitLost/Pin.swift` (new - SwiftData model)
+  - `bitLost/bitLost/SeedData.swift` (new - seed logic)
+  - `bitLost/bitLost/bitLostApp.swift` (added SwiftData import, ModelContainer init, seed call)
+  - `bitLost/bitLost.xcodeproj/project.pbxproj` (added Pin.swift and SeedData.swift references)
+- **Learnings for future iterations:**
+  - Use `pinDescription` instead of `description` for the SwiftData property to avoid conflict with Swift's `CustomStringConvertible.description`
+  - SwiftData `@Model` macro auto-generates persistence — no need for manual Codable conformance
+  - `fetchCount` is more efficient than fetching all objects when you only need to check existence
+  - When adding files to pbxproj manually, need entries in PBXBuildFile, PBXFileReference, PBXGroup, and PBXSourcesBuildPhase
 ---
