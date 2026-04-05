@@ -1,0 +1,93 @@
+{
+  "project": "bitLost",
+  "branchName": "ralph/bitlost-poc",
+  "description": "iOS PoC app displaying Swiss topographic maps (swisstopo) centered on Chironico with pre-defined pins from a local database and switchable map layers",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Set up Xcode project with MapKit and swisstopo tile overlay",
+      "description": "As a developer, I need a working Xcode project that renders swisstopo topographic tiles via MKTileOverlay so I have the foundation to build on.",
+      "acceptanceCriteria": [
+        "New Xcode project (SwiftUI App) targeting iOS 17+",
+        "MapKit framework imported",
+        "MKMapView wrapped in UIViewRepresentable for use in SwiftUI",
+        "MKTileOverlay configured with URL template: https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg",
+        "Tile overlay set with canReplaceMapContent = true",
+        "Map renders swisstopo color topographic tiles on launch",
+        "Attribution label displaying '(c) swisstopo' visible on the map view",
+        "Location usage description set in Info.plist",
+        "Project builds without errors"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Center and constrain map to Chironico area",
+      "description": "As a user, I want the map to open on the Chironico area and stay within that region so I only see the relevant area.",
+      "acceptanceCriteria": [
+        "Map opens centered on Chironico at coordinates 46.4544 N, 8.8147 E",
+        "Initial zoom level shows roughly 2-3 km radius around Chironico",
+        "Map camera boundary is constrained to a ~4 km² bounding box (~2 km x 2 km) around Chironico center",
+        "User can zoom in and out within the constrained area",
+        "User cannot pan outside the bounding box",
+        "Project builds without errors"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "SwiftData model and seed data for pins",
+      "description": "As a developer, I need a local database with a Pin model seeded with sample data so pins persist across app launches.",
+      "acceptanceCriteria": [
+        "SwiftData model 'Pin' with fields: id (UUID), name (String), latitude (Double), longitude (Double), description (String, optional)",
+        "SwiftData model container configured in the App struct",
+        "Database seeded on first launch with at least 5 pins around Chironico: a bridge (~46.453, 8.812), a church (~46.455, 8.816), a trailhead (~46.457, 8.810), a parking lot (~46.452, 8.818), a viewpoint (~46.458, 8.814)",
+        "Seed logic checks if pins already exist before inserting to avoid duplicates on subsequent launches",
+        "Pins persist across app restarts (kill and relaunch simulator to verify)",
+        "Project builds without errors"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Display pins from database on the map",
+      "description": "As a user, I want to see pins on the map marking specific locations so I know what's there.",
+      "acceptanceCriteria": [
+        "All pins from SwiftData are fetched and rendered as MKAnnotation objects on the map",
+        "Each pin uses a custom marker view visually distinct from default MapKit pins (e.g., custom color or glyph)",
+        "Tapping a pin shows a callout displaying the pin's name as title and description as subtitle",
+        "Callout is text-only with no action buttons",
+        "Pins are non-draggable and non-editable",
+        "Pins remain visible and correctly positioned at all zoom levels within the constrained area",
+        "Project builds without errors"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Switch between map layers",
+      "description": "As a user, I want to switch between color topo, grayscale topo, and aerial imagery so I can choose the most useful view.",
+      "acceptanceCriteria": [
+        "Segmented control (or picker) displayed on top of the map with three options: Color, Grayscale, Aerial",
+        "Color option loads tiles from ch.swisstopo.pixelkarte-farbe",
+        "Grayscale option loads tiles from ch.swisstopo.pixelkarte-grau",
+        "Aerial option loads tiles from ch.swisstopo.swissimage-product",
+        "Switching layers replaces the MKTileOverlay without resetting map position or zoom level",
+        "Pins remain visible after switching layers",
+        "Currently selected layer is visually indicated in the control",
+        "Project builds without errors"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
