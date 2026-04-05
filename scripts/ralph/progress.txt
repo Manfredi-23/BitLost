@@ -10,6 +10,8 @@ Started: Sun Apr  5 21:25:33 CEST 2026
 - Info.plist is a separate file (not auto-generated) at `bitLost/bitLost/Info.plist`
 - Targeting iOS 17+, Swift 5, using SwiftUI App lifecycle
 - Use `MKMapView.CameraBoundary` and `MKMapView.CameraZoomRange` to constrain map panning/zoom
+- To swap MKTileOverlay at runtime: remove existing overlays, add new one — no need to recreate the MKMapView
+- Track current overlay state in the Coordinator to avoid unnecessary swaps in updateUIView
 - `CameraZoomRange` uses `minCenterCoordinateDistance` (closest zoom) and `maxCenterCoordinateDistance` (farthest zoom) in meters
 - SwiftData `Pin` model is in `Pin.swift`, seeding logic in `SeedData.swift`
 - SwiftData property named `pinDescription` (not `description`) to avoid conflict with `CustomStringConvertible.description`
@@ -74,4 +76,16 @@ Started: Sun Apr  5 21:25:33 CEST 2026
   - MKMarkerAnnotationView provides built-in callout support via canShowCallout — title/subtitle come from the annotation
   - updateUIView must diff annotations to avoid removing/re-adding on every SwiftUI state change — compare by ID sets
   - Guard against non-PinAnnotation types (e.g. user location) in viewFor annotation delegate to avoid affecting system annotations
+---
+
+## 2026-04-05 - US-005
+- What was implemented: Segmented control picker (Color/Grayscale/Aerial) on top of map, switching between swisstopo tile layers without resetting map position/zoom, pins remain visible after layer switch
+- Files changed:
+  - `bitLost/bitLost/ContentView.swift` (added MapLayer enum, @State selectedLayer, Picker with segmented style, restructured ZStack)
+  - `bitLost/bitLost/SwisstopoMapView.swift` (added layer property, addTileOverlay helper, overlay swap in updateUIView, Coordinator tracks currentLayerId)
+- **Learnings for future iterations:**
+  - Extract tile overlay creation into a helper function (`addTileOverlay`) so it can be reused in both makeUIView and updateUIView
+  - Track mutable state (like current layer) in the Coordinator — it persists across updateUIView calls while the struct properties don't
+  - Removing and re-adding MKTileOverlay preserves camera position/zoom — no special handling needed
+  - MapLayer enum with `layerId` computed property keeps the URL template DRY — only the layer ID portion changes between swisstopo layers
 ---
