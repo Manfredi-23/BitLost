@@ -1,9 +1,12 @@
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    @Query var pins: [Pin]
+
     var body: some View {
         ZStack(alignment: .bottom) {
-            SwisstopoMapView()
+            SwisstopoMapView(pins: pins)
                 .ignoresSafeArea()
 
             Text("\u{00A9} swisstopo")

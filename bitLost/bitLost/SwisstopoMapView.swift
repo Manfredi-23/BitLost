@@ -1,7 +1,13 @@
 import SwiftUI
 import MapKit
 
+class PinAnnotation: MKPointAnnotation {
+    var pinID: UUID?
+}
+
 struct SwisstopoMapView: UIViewRepresentable {
+    var pins: [Pin]
+
     func makeCoordinator() -> Coordinator {
         Coordinator()
     }
@@ -40,10 +46,34 @@ struct SwisstopoMapView: UIViewRepresentable {
         let zoomRange = MKMapView.CameraZoomRange(minCenterCoordinateDistance: 200, maxCenterCoordinateDistance: 8000)
         mapView.setCameraZoomRange(zoomRange, animated: false)
 
+        // Add pin annotations
+        addAnnotations(to: mapView)
+
         return mapView
     }
 
-    func updateUIView(_ uiView: MKMapView, context: Context) {}
+    func updateUIView(_ uiView: MKMapView, context: Context) {
+        // Sync annotations when pins change
+        let existingAnnotations = uiView.annotations.compactMap { $0 as? PinAnnotation }
+        let existingIDs = Set(existingAnnotations.compactMap { $0.pinID })
+        let newIDs = Set(pins.map { $0.id })
+
+        if existingIDs != newIDs {
+            uiView.removeAnnotations(existingAnnotations)
+            addAnnotations(to: uiView)
+        }
+    }
+
+    private func addAnnotations(to mapView: MKMapView) {
+        for pin in pins {
+            let annotation = PinAnnotation()
+            annotation.pinID = pin.id
+            annotation.title = pin.name
+            annotation.subtitle = pin.pinDescription
+            annotation.coordinate = CLLocationCoordinate2D(latitude: pin.latitude, longitude: pin.longitude)
+            mapView.addAnnotation(annotation)
+        }
+    }
 
     class Coordinator: NSObject, MKMapViewDelegate {
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
@@ -51,6 +81,25 @@ struct SwisstopoMapView: UIViewRepresentable {
                 return MKTileOverlayRenderer(tileOverlay: tileOverlay)
             }
             return MKOverlayRenderer(overlay: overlay)
+        }
+
+        func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+            guard annotation is PinAnnotation else { return nil }
+
+            let identifier = "PinMarker"
+            let view: MKMarkerAnnotationView
+            if let dequeuedView = mapView.dequeueReusableAnnotationView(withIdentifier: identifier) as? MKMarkerAnnotationView {
+                dequeuedView.annotation = annotation
+                view = dequeuedView
+            } else {
+                view = MKMarkerAnnotationView(annotation: annotation, reuseIdentifier: identifier)
+            }
+
+            view.markerTintColor = .systemOrange
+            view.glyphImage = UIImage(systemName: "mappin.circle.fill")
+            view.canShowCallout = true
+            view.isDraggable = false
+            return view
         }
     }
 }
