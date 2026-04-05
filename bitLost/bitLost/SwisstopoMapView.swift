@@ -27,6 +27,19 @@ struct SwisstopoMapView: UIViewRepresentable {
         )
         mapView.setRegion(region, animated: false)
 
+        // Constrain camera to ~2 km x 2 km bounding box around Chironico
+        let boundaryRegion = MKCoordinateRegion(
+            center: chironico,
+            latitudinalMeters: 4000,
+            longitudinalMeters: 4000
+        )
+        let cameraBoundary = MKMapView.CameraBoundary(coordinateRegion: boundaryRegion)
+        mapView.setCameraBoundary(cameraBoundary, animated: false)
+
+        // Allow zoom but keep it within reasonable range
+        let zoomRange = MKMapView.CameraZoomRange(minCenterCoordinateDistance: 200, maxCenterCoordinateDistance: 8000)
+        mapView.setCameraZoomRange(zoomRange, animated: false)
+
         return mapView
     }
 
