@@ -9,6 +9,8 @@ Started: Sun Apr  5 21:25:33 CEST 2026
 - swisstopo tile URL pattern: `https://wmts.geo.admin.ch/1.0.0/{LayerId}/default/current/3857/{z}/{x}/{y}.jpeg`
 - Info.plist is a separate file (not auto-generated) at `bitLost/bitLost/Info.plist`
 - Targeting iOS 17+, Swift 5, using SwiftUI App lifecycle
+- Use `MKMapView.CameraBoundary` and `MKMapView.CameraZoomRange` to constrain map panning/zoom
+- `CameraZoomRange` uses `minCenterCoordinateDistance` (closest zoom) and `maxCenterCoordinateDistance` (farthest zoom) in meters
 
 ---
 
@@ -28,4 +30,14 @@ Started: Sun Apr  5 21:25:33 CEST 2026
   - pbxproj was hand-crafted with simple sequential UUIDs — works fine for builds
   - The MKMapViewDelegate coordinator pattern is essential for rendering tile overlays
   - Attribution "(c) swisstopo" is displayed as a material label at bottom of the map
+---
+
+## 2026-04-05 - US-002
+- What was implemented: Camera boundary constraining map to ~4 km² bounding box around Chironico (46.4544, 8.8147), zoom range limits (200m–8000m center coordinate distance)
+- Files changed:
+  - `bitLost/bitLost/SwisstopoMapView.swift` (added CameraBoundary and CameraZoomRange)
+- **Learnings for future iterations:**
+  - MKMapView.CameraBoundary accepts an MKCoordinateRegion — the region defines the area the user can pan within
+  - CameraZoomRange minCenterCoordinateDistance=200 gives a close street-level zoom, maxCenterCoordinateDistance=8000 shows ~2-3km radius
+  - The initial setRegion with 3000m latitudinal/longitudinal meters already centers correctly on Chironico
 ---
