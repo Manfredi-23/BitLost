@@ -15,6 +15,9 @@ Started: Sun Apr  5 21:25:33 CEST 2026
 - SwiftData property named `pinDescription` (not `description`) to avoid conflict with `CustomStringConvertible.description`
 - ModelContainer is created in `bitLostApp.init()` and passed via `.modelContainer()` modifier
 - New Swift files must be added to pbxproj in 3 places: PBXBuildFile, PBXFileReference, PBXGroup children, and PBXSourcesBuildPhase files
+- Use `@Query` in SwiftUI views to fetch SwiftData models, pass as property to UIViewRepresentable
+- For MKAnnotation pins: use custom PinAnnotation subclass of MKPointAnnotation to track identity (for diffing in updateUIView)
+- MKMarkerAnnotationView with custom markerTintColor/glyphImage for visually distinct pins
 
 ---
 
@@ -58,4 +61,17 @@ Started: Sun Apr  5 21:25:33 CEST 2026
   - SwiftData `@Model` macro auto-generates persistence — no need for manual Codable conformance
   - `fetchCount` is more efficient than fetching all objects when you only need to check existence
   - When adding files to pbxproj manually, need entries in PBXBuildFile, PBXFileReference, PBXGroup, and PBXSourcesBuildPhase
+---
+
+## 2026-04-05 - US-004
+- What was implemented: Pins from SwiftData displayed as MKAnnotation objects on the map with custom orange MKMarkerAnnotationView, callout showing name/description, non-draggable
+- Files changed:
+  - `bitLost/bitLost/SwisstopoMapView.swift` (added PinAnnotation class, pins property, annotation rendering, custom marker view delegate method)
+  - `bitLost/bitLost/ContentView.swift` (added @Query for pins, pass to SwisstopoMapView)
+- **Learnings for future iterations:**
+  - Use a custom MKPointAnnotation subclass (PinAnnotation) to attach identity (UUID) for efficient diffing in updateUIView
+  - @Query in SwiftUI auto-fetches from the model container — no need for manual fetch descriptors for simple cases
+  - MKMarkerAnnotationView provides built-in callout support via canShowCallout — title/subtitle come from the annotation
+  - updateUIView must diff annotations to avoid removing/re-adding on every SwiftUI state change — compare by ID sets
+  - Guard against non-PinAnnotation types (e.g. user location) in viewFor annotation delegate to avoid affecting system annotations
 ---
