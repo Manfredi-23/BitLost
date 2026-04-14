@@ -251,7 +251,7 @@ Pixel-art style SVGs. Default fill: mocha `#362c28`. Active fill: chartreuse `#e
 | Favorites | `BitLost-icons_Favorites.svg` | Menu tab |
 | List | `BitLost-icons_List.svg` | Menu tab — all climbs |
 | User | `BitLost-icons_User.svg` | Menu tab |
-| Beer | `BitLost-icons_Beer.svg` | Amenity pin — bar/pub |
+| Beer | `BitLost-icons_Beer.svg` | Amenity pin — bar (Beer icon represents the Bar amenity) |
 | Parking | `BitLost-icons_Parking.svg` | Amenity pin |
 | Toilet | `BitLost-icons_Toilet.svg` | Amenity pin |
 | Water | `BitLost-icons_Water.svg` | Amenity pin |
