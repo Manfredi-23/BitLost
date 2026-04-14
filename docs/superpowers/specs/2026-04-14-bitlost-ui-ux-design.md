@@ -96,7 +96,7 @@ Hidden pins revealed only via search.
 | Field | Type | Description |
 |-------|------|-------------|
 | id | UUID | Unique identifier |
-| type | Enum | toilet, parking, beer, water, fireplace |
+| type | Enum | toilet, parking, beer, water |
 | name | String | Display label |
 | latitude | Double | GPS coordinate |
 | longitude | Double | GPS coordinate |
@@ -110,6 +110,8 @@ Hidden pins revealed only via search.
 | Amenity Pins | Bundled with app | Small fixed dataset |
 
 **Note:** The climb database is not yet available. Build with seed data; the real dataset will be provided as a separate file and plugged in later.
+
+**Note:** Amenity data is defined in `design/Search-keywords.txt` with real coordinates. Parking has 2 separate locations (2 pins). Each amenity type has an extensive keyword list for search matching.
 
 ---
 
@@ -138,7 +140,13 @@ Hidden pins revealed only via search.
 
 - Tap search bar → keyboard appears
 - Type keyword → matching amenity pins appear on map with their specific icons
-- Searchable keywords: toilet, parking, beer/bar, water, fireplace (exact list TBD in separate file)
+- Searchable keywords defined in `design/Search-keywords.txt`
+- 4 amenity types with real coordinates and extensive keyword lists:
+  - **Toilet** (46.430771, 8.845493) — toilet, wc, bathroom, restroom, pee, etc.
+  - **Parking** (46.430817, 8.845644 | 46.432434, 8.848264) — parking, car park, park here, etc. (2 locations)
+  - **Bar** (46.424064, 8.844438) — bar, pub, beer, drinks, grab a drink, etc.
+  - **Water** (46.424321, 8.844384) — water, fountain, refill, tap water, etc.
+- Search is fuzzy/keyword-matched against the full keyword lists
 - Results display as pins on the map, not as a text list
 - Clear/dismiss search → amenity pins disappear, back to block pins only
 
@@ -351,6 +359,7 @@ design/
 ├── BitLost_logo-01_MC_260414.svg
 ├── BitLost_screens-description_260410.pdf
 ├── Tone-of-voice.txt
+├── Search-keywords.txt
 ├── icons/
 │   ├── BitLost-icons_Beer.svg
 │   ├── BitLost-icons_Favorites.svg
