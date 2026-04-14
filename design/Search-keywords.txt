@@ -1,0 +1,11 @@
+TOILET
+toilet, toilets, wc, bathroom, restroom, restrooms, public toilet, public toilets, loo, lavatory, urinal, mens toilet, womens toilet, unisex toilet, accessible toilet, disabled toilet, baby change, changing table, pee, piss, shit, dump, take a piss, take a shit, toilet near, wc near, restroom near, bathroom near, where is toilet, need toilet
+
+PARKING
+parking, park, parking spot, parking spots, car park, parking lot, park here, leave car, car spot, street parking, free parking, paid parking, parking near, where to park, park car, parking garage, underground parking, outdoor parking, visitor parking, public parking, private parking, overnight parking, van parking, camper parking, big car parking, easy parking, parking space, empty parking
+
+BAR
+bar, bars, pub, pubs, drinks, drink, beer, beers, alcohol, get a beer, grab a drink, bar near, pub near, drinks near, bar open, late bar, cocktail, cocktails, wine bar, taproom, brewery, nightclub, lounge, cheap bar, good bar, decent bar, open bar, closed bar, busy bar, quiet bar
+
+WATER
+water, drinking water, drink water, refill, refill bottle, refill station, water fountain, fountains, fountain, tap water, tap, potable water, clean water, safe water, fresh water, water near, refill near, bottle refill, fill bottle, public fountain, spring water, spring, river water, lake water, stream, aqua
