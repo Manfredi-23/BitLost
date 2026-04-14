@@ -70,12 +70,13 @@ A physical boulder in Chironico.
 | Field | Type | Description |
 |-------|------|-------------|
 | id | UUID | Unique identifier |
-| number | String | Display number (e.g. "12", "08") |
+| number | String | Display number (e.g. "1a", "2", "7-6") |
 | name | String? | Optional name (e.g. "Sotto Fico") |
+| area | String | Sector/area name (e.g. "Nivo bassa", "Altirolo barriera") |
 | latitude | Double | GPS coordinate |
 | longitude | Double | GPS coordinate |
 
-A Block has many Climbs.
+A Block has many Climbs. Blocks are grouped by area (30+ areas in the dataset).
 
 ### Climb
 
@@ -85,7 +86,7 @@ A single climbing route on a block.
 |-------|------|-------------|
 | id | UUID | Unique identifier |
 | name | String | Route name (e.g. "The Aviator") |
-| grade | String | Font scale grade (e.g. "7a", "7c+") |
+| grade | String | Font scale grade (e.g. "7A+", "6C", "8B") |
 | blockNumber | String | Links to Block |
 | isFavorite | Bool | Stored locally on device |
 
@@ -109,7 +110,7 @@ Hidden pins revealed only via search.
 | Favorites | Local device (SwiftData) | User-specific, persists across sessions |
 | Amenity Pins | Bundled with app | Small fixed dataset |
 
-**Note:** The climb database is not yet available. Build with seed data; the real dataset will be provided as a separate file and plugged in later.
+**Note:** An initial climb database is available at `design/data/chironico_thecrag_numbered.csv` — 1942 climbs, 70 blocks, 30+ areas. CSV format: `climb_name,grade,area,block_number,latitude,longitude`. This data is incomplete and under manual reconciliation by Manfredi (area field may be added/refined). Some rows have CSV quoting issues (commas in climb names). Parse with a proper CSV parser, not naive string splitting.
 
 **Note:** Amenity data is defined in `design/Search-keywords.txt` with real coordinates. Parking has 2 separate locations (2 pins). Each amenity type has an extensive keyword list for search matching.
 
@@ -285,20 +286,20 @@ Pixel-art style SVGs. Default fill: mocha `#362c28`. Active fill: chartreuse `#e
 - Ojuju Bold, mocha text
 - Chartreuse underline/border below
 
-**Pin (Block)**
-- 4-pointed star shape
-- Chartreuse fill, mocha stroke
-- Collapsed: star only
-- Expanded: mocha bubble tooltip with bloc number
+**Pin (Block)** — SVG assets provided
+- `Pins-cross_medium.svg`: collapsed state — 4-pointed star, mocha `#362c28` fill, chartreuse `#e2f20c` stroke
+- `Pins-cross_medium-1.svg`: expanded with single block number — star + mocha speech bubble with chartreuse text
+- `Pins-cross_medium-2.svg`: expanded with number range — star + wider bubble (e.g. "03-07")
+- Use these SVGs directly as annotation views, do not recreate programmatically
 
 **Pin (Amenity)**
-- Respective category icon
+- Respective category icon from the icon SVGs
 - Only visible when matching search is active
 
-**Chevron**
-- Double chevron, chartreuse
+**Chevron / Arrow** — SVG asset provided
+- `arrow.svg`: mocha `#362c28` fill, chartreuse `#e2f20c` stroke
 - Points up when collapsed (hint to open)
-- Points down when menu is revealed (hint to close)
+- Rotated 180° when menu is revealed (hint to close)
 
 ---
 
@@ -356,29 +357,32 @@ All design files are on the `design-assets` branch of the GitHub repo (`Manfredi
 
 ```
 design/
-├── BitLost_logo-01_MC_260414.svg
-├── BitLost_screens-description_260410.pdf
-├── Tone-of-voice.txt
-├── Search-keywords.txt
+├── BitLost_logo-01_MC_260414.svg        — Logo wordmark (chartreuse fill)
+├── BitLost_screens-description_260410.pdf — Original design board
+├── Tone-of-voice.txt                    — Copy style guide
+├── Search-keywords.txt                  — Amenity keywords + coordinates
+├── arrow.svg                            — Chevron/arrow hint (mocha fill, chartreuse stroke)
+├── data/
+│   └── chironico_thecrag_numbered.csv   — 1942 climbs, 70 blocks (INCOMPLETE, being refined)
+├── fonts/
+│   ├── IBMPlexMono-Bold.ttf
+│   ├── IBMPlexMono-Regular.ttf
+│   ├── Ojuju-Bold.ttf
+│   └── Ojuju-Medium.ttf
 ├── icons/
-│   ├── BitLost-icons_Beer.svg
-│   ├── BitLost-icons_Favorites.svg
-│   ├── BitLost-icons_List.svg
-│   ├── BitLost-icons_Parking.svg
-│   ├── BitLost-icons_Toilet.svg
-│   ├── BitLost-icons_User.svg
-│   └── BitLost-icons_Water.svg
+│   ├── BitLost-icons_Beer.svg           — Bar amenity icon
+│   ├── BitLost-icons_Favorites.svg      — Favorites tab icon
+│   ├── BitLost-icons_List.svg           — All Climbs tab icon
+│   ├── BitLost-icons_Parking.svg        — Parking amenity icon
+│   ├── BitLost-icons_Toilet.svg         — Toilet amenity icon
+│   ├── BitLost-icons_User.svg           — User tab icon
+│   ├── BitLost-icons_Water.svg          — Water amenity icon
+│   ├── Pins-cross_medium.svg            — Block pin (4-pointed star, collapsed)
+│   ├── Pins-cross_medium-1.svg          — Block pin with single number tooltip
+│   └── Pins-cross_medium-2.svg          — Block pin with range tooltip (e.g. "03-07")
 └── screens/
     ├── 01.BitLost - Logo.png
-    ├── 02.BitLost - Home map.png
-    ├── 03.BitLost - searchbar result.png
-    ├── 04.BitLost - map all pins.png
-    ├── 05.BitLost - map aerial.png
-    ├── 06.BitLost - favorites list.png
-    ├── 07.BitLost - favorites remove.png
-    ├── 08.BitLost - show selected.png
-    ├── 09.BitLost - ALL list.png
-    ├── 10.BitLost - ALL list sorted.png
+    ├── ... (all 11 screens)
     └── 11.BitLost - User.png
 ```
 
@@ -388,6 +392,6 @@ design/
 
 - User profile page (nickname, ascent logging)
 - Lottie animation for splash screen
-- Real climb database (currently seed data)
 - Offline map caching
-- Sector/area groupings
+- Area/sector filtering UI (data exists in CSV but no UI designed yet)
+- Final climb database reconciliation (CSV is incomplete, Manfredi is refining it)
