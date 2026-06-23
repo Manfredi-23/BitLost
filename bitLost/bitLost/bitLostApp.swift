@@ -6,7 +6,7 @@ struct bitLostApp: App {
     let modelContainer: ModelContainer
 
     init() {
-        let schema = Schema([Pin.self])
+        let schema = Schema([Block.self, Climb.self])
         let configuration = ModelConfiguration(schema: schema)
         do {
             modelContainer = try ModelContainer(for: schema, configurations: [configuration])
@@ -18,7 +18,7 @@ struct bitLostApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashScreen()
         }
         .modelContainer(modelContainer)
     }

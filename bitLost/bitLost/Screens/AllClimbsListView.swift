@@ -1,0 +1,78 @@
+import SwiftUI
+import SwiftData
+
+struct AllClimbsListView: View {
+    @Bindable var appState: AppState
+    @Query var allClimbs: [Climb]
+
+    var sortedClimbs: [Climb] {
+        switch appState.sortOrder {
+        case .alphabetical:
+            return allClimbs.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+        case .gradeAscending:
+            return allClimbs.sorted { $0.grade.localizedCompare($1.grade) == .orderedAscending }
+        case .gradeDescending:
+            return allClimbs.sorted { $0.grade.localizedCompare($1.grade) == .orderedDescending }
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            SectionTitle(title: "All the Bitstemmie")
+
+            HStack(spacing: 8) {
+                ForEach(ClimbSortOrder.allCases, id: \.self) { order in
+                    Button {
+                        withAnimation {
+                            appState.sortOrder = order
+                        }
+                    } label: {
+                        Text(order.rawValue)
+                            .font(Theme.mono(12, weight: appState.sortOrder == order ? .bold : .regular))
+                            .foregroundStyle(appState.sortOrder == order ? Theme.chartreuse : Theme.mocha)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(
+                                Capsule()
+                                    .fill(appState.sortOrder == order ? Theme.mocha : Color.clear)
+                            )
+                            .overlay(
+                                Capsule()
+                                    .stroke(Theme.mocha, lineWidth: 1)
+                            )
+                    }
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(Theme.chartreuse)
+
+            List {
+                ForEach(sortedClimbs) { climb in
+                    ClimbRow(climb: climb)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparatorTint(Theme.mocha.opacity(0.3))
+                        .listRowBackground(Theme.chartreuse)
+                        .onTapGesture {
+                            appState.selectClimb(climb)
+                        }
+                        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                            Button {
+                                withAnimation {
+                                    climb.isFavorite = true
+                                }
+                            } label: {
+                                Image(systemName: "bookmark.fill")
+                            }
+                            .tint(Theme.mocha)
+                        }
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Theme.chartreuse)
+        }
+        .background(Theme.chartreuse)
+    }
+}

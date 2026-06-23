@@ -1,0 +1,70 @@
+import SwiftUI
+
+struct MenuBar: View {
+    @Bindable var appState: AppState
+
+    var body: some View {
+        HStack {
+            HStack(spacing: 16) {
+                tabButton(.favorites, icon: "icon-favorites")
+                tabButton(.allClimbs, icon: "icon-list")
+                tabButton(.user, icon: "icon-user")
+            }
+
+            Spacer()
+
+            mapToggle
+        }
+        .padding(.horizontal, 16)
+        .frame(height: Theme.menuBarHeight)
+        .background(Theme.chartreuse)
+    }
+
+    private func tabButton(_ tab: TabSelection, icon: String) -> some View {
+        let isActive = appState.activeTab == tab
+
+        return Button {
+            appState.selectTab(tab)
+        } label: {
+            Image(icon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 28, height: 28)
+                .foregroundStyle(isActive ? Theme.chartreuse : Theme.mocha)
+                .padding(10)
+                .background(
+                    Circle()
+                        .fill(isActive ? Theme.mocha : Color.clear)
+                )
+        }
+    }
+
+    private var mapToggle: some View {
+        HStack(spacing: 0) {
+            toggleSegment("Aerial", isActive: appState.mapLayer == .aerial) {
+                appState.mapLayer = .aerial
+            }
+            toggleSegment("Base", isActive: appState.mapLayer == .base) {
+                appState.mapLayer = .base
+            }
+        }
+        .background(
+            Capsule()
+                .stroke(Theme.mocha, lineWidth: 2)
+        )
+    }
+
+    private func toggleSegment(_ label: String, isActive: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(label)
+                .font(Theme.mono(13, weight: .bold))
+                .foregroundStyle(isActive ? Theme.chartreuse : Theme.mocha)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule()
+                        .fill(isActive ? Theme.mocha : Color.clear)
+                )
+        }
+    }
+}
