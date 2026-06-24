@@ -6,6 +6,7 @@ struct SwisstopoMapView: UIViewRepresentable {
     var amenities: [AmenityPin]
     var selectedClimb: Climb?
     var layer: MapLayer
+    var area: BoulderingArea
     var onBlockTapped: ((UUID) -> Void)?
 
     func makeCoordinator() -> Coordinator {
@@ -20,21 +21,29 @@ struct SwisstopoMapView: UIViewRepresentable {
         mapView.register(AmenityAnnotationView.self, forAnnotationViewWithReuseIdentifier: AmenityAnnotationView.reuseIdentifier)
 
         context.coordinator.currentLayerId = layer.rawValue
+        context.coordinator.currentAreaId = area.id
         addTileOverlay(to: mapView, layerId: layer.rawValue)
 
-        let chironico = CLLocationCoordinate2D(latitude: 46.4217, longitude: 8.8518)
-        let region = MKCoordinateRegion(center: chironico, latitudinalMeters: 4000, longitudinalMeters: 4000)
+        let region = MKCoordinateRegion(center: area.center, latitudinalMeters: area.span, longitudinalMeters: area.span)
         mapView.setRegion(region, animated: false)
 
-        let boundaryRegion = MKCoordinateRegion(center: chironico, latitudinalMeters: 10000, longitudinalMeters: 10000)
+        let boundaryRegion = MKCoordinateRegion(center: area.center, latitudinalMeters: area.cameraBoundary, longitudinalMeters: area.cameraBoundary)
         mapView.setCameraBoundary(MKMapView.CameraBoundary(coordinateRegion: boundaryRegion), animated: false)
-        mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 300, maxCenterCoordinateDistance: 20000), animated: false)
+        mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 50, maxCenterCoordinateDistance: 30000), animated: false)
 
         return mapView
     }
 
     func updateUIView(_ uiView: MKMapView, context: Context) {
         context.coordinator.onBlockTapped = onBlockTapped
+
+        if context.coordinator.currentAreaId != area.id {
+            context.coordinator.currentAreaId = area.id
+            let region = MKCoordinateRegion(center: area.center, latitudinalMeters: area.span, longitudinalMeters: area.span)
+            uiView.setRegion(region, animated: true)
+            let boundaryRegion = MKCoordinateRegion(center: area.center, latitudinalMeters: area.cameraBoundary, longitudinalMeters: area.cameraBoundary)
+            uiView.setCameraBoundary(MKMapView.CameraBoundary(coordinateRegion: boundaryRegion), animated: false)
+        }
 
         if context.coordinator.currentLayerId != layer.rawValue {
             uiView.removeOverlays(uiView.overlays.filter { $0 is MKTileOverlay })
@@ -103,6 +112,7 @@ struct SwisstopoMapView: UIViewRepresentable {
 
     class Coordinator: NSObject, MKMapViewDelegate {
         var currentLayerId: String = MapLayer.base.rawValue
+        var currentAreaId: String = ""
         var onBlockTapped: ((UUID) -> Void)?
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {

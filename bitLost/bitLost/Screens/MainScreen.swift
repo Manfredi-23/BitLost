@@ -2,8 +2,13 @@ import SwiftUI
 import SwiftData
 
 struct MainScreen: View {
+    let area: BoulderingArea
     @State private var appState = AppState()
     @Query var blocks: [Block]
+
+    init(area: BoulderingArea) {
+        self.area = area
+    }
 
     var body: some View {
         GeometryReader { geo in
@@ -29,6 +34,7 @@ struct MainScreen: View {
                             amenities: appState.matchedAmenities,
                             selectedClimb: appState.selectedClimb,
                             layer: appState.mapLayer,
+                            area: appState.selectedArea,
                             onBlockTapped: { blockId in
                                 guard let block = blocks.first(where: { $0.id == blockId }) else { return }
                                 if block.climbs.count == 1, let climb = block.climbs.first {
@@ -79,12 +85,19 @@ struct MainScreen: View {
             }
             .ignoresSafeArea()
         }
+        .onAppear {
+            appState.selectedArea = area
+        }
+    }
+
+    private var regionBlocks: [Block] {
+        blocks.filter { $0.region == appState.selectedArea.id }
     }
 
     private var filteredBlocks: [Block] {
         let query = appState.searchQuery.lowercased().trimmingCharacters(in: .whitespaces)
-        guard !query.isEmpty else { return Array(blocks) }
-        return blocks.filter { block in
+        guard !query.isEmpty else { return regionBlocks }
+        return regionBlocks.filter { block in
             if block.name?.lowercased().contains(query) == true { return true }
             if block.number.lowercased().contains(query) { return true }
             return block.climbs.contains { $0.name.lowercased().contains(query) }

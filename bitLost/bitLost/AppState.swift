@@ -26,6 +26,8 @@ enum ClimbSortOrder: String, CaseIterable {
 
 @Observable
 final class AppState {
+    var selectedArea: BoulderingArea = .chironico
+
     var sheetState: SheetState = .collapsed
     var activeTab: TabSelection? = nil
 

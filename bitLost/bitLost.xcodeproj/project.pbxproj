@@ -38,6 +38,8 @@
 		B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000018 /* IBMPlexMono-Regular.ttf */; };
 		B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000019 /* IBMPlexMono-Bold.ttf */; };
 		B1000001000000000000001A /* climbs.csv in Resources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000001A /* climbs.csv */; };
+		D10000010000000000000001 /* BoulderingArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000001 /* BoulderingArea.swift */; };
+		D10000010000000000000002 /* climbs_murgtal.csv in Resources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* climbs_murgtal.csv */; };
 		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 /* End PBXBuildFile section */
 
@@ -75,6 +77,8 @@
 		B10000020000000000000018 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000019 /* IBMPlexMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Bold.ttf"; sourceTree = "<group>"; };
 		B1000002000000000000001A /* climbs.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs.csv; sourceTree = "<group>"; };
+		D10000020000000000000001 /* BoulderingArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoulderingArea.swift; sourceTree = "<group>"; };
+		D10000020000000000000002 /* climbs_murgtal.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_murgtal.csv; sourceTree = "<group>"; };
 		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -140,6 +144,7 @@
 				B10000020000000000000004 /* Climb.swift */,
 				B10000020000000000000005 /* AmenityPin.swift */,
 				B10000020000000000000006 /* AmenityStore.swift */,
+				D10000020000000000000001 /* BoulderingArea.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -187,6 +192,7 @@
 				B10000020000000000000018 /* IBMPlexMono-Regular.ttf */,
 				B10000020000000000000019 /* IBMPlexMono-Bold.ttf */,
 				B1000002000000000000001A /* climbs.csv */,
+				D10000020000000000000002 /* climbs_murgtal.csv */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -255,6 +261,7 @@
 				B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */,
 				B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */,
 				B1000001000000000000001A /* climbs.csv in Resources */,
+				D10000010000000000000002 /* climbs_murgtal.csv in Resources */,
 				C1000001000000000000001C /* BitLost_app-icon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -289,6 +296,7 @@
 				B10000010000000000000014 /* FavoritesListView.swift in Sources */,
 				B10000010000000000000015 /* AllClimbsListView.swift in Sources */,
 				B10000010000000000000016 /* UserPlaceholderView.swift in Sources */,
+				D10000010000000000000001 /* BoulderingArea.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

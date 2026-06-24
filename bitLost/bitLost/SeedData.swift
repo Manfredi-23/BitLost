@@ -7,7 +7,15 @@ struct SeedData {
         let existingCount = (try? context.fetchCount(descriptor)) ?? 0
         guard existingCount == 0 else { return }
 
-        guard let url = Bundle.main.url(forResource: "climbs", withExtension: "csv"),
+        for area in BoulderingArea.all {
+            loadCSV(named: area.csvName, region: area.id, context: context)
+        }
+
+        try? context.save()
+    }
+
+    private static func loadCSV(named name: String, region: String, context: ModelContext) {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "csv"),
               let content = try? String(contentsOf: url, encoding: .utf8) else {
             return
         }
@@ -28,10 +36,10 @@ struct SeedData {
 
             guard !climbName.isEmpty, !blockNumber.isEmpty, latitude != 0 else { continue }
 
-            let blockKey = "\(blockNumber)_\(latitude)_\(longitude)"
+            let blockKey = "\(region)_\(blockNumber)_\(latitude)_\(longitude)"
 
             if blockCache[blockKey] == nil {
-                let block = Block(number: blockNumber, name: area, latitude: latitude, longitude: longitude)
+                let block = Block(number: blockNumber, name: area, region: region, latitude: latitude, longitude: longitude)
                 context.insert(block)
                 blockCache[blockKey] = block
             }
@@ -40,8 +48,6 @@ struct SeedData {
             climb.block = blockCache[blockKey]
             context.insert(climb)
         }
-
-        try? context.save()
     }
 
     private static func parseCSVLine(_ line: String) -> [String] {
