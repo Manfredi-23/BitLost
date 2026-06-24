@@ -33,7 +33,7 @@
 		B10000010000000000000014 /* FavoritesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000014 /* FavoritesListView.swift */; };
 		B10000010000000000000015 /* AllClimbsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000015 /* AllClimbsListView.swift */; };
 		B10000010000000000000016 /* UserPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000016 /* UserPlaceholderView.swift */; };
-		B1000001000000000000001B /* BlockClimbsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000001B /* BlockClimbsView.swift */; };
+
 		B10000010000000000000017 /* Ojuju-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000017 /* Ojuju-Bold.ttf */; };
 		B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000018 /* IBMPlexMono-Regular.ttf */; };
 		B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000019 /* IBMPlexMono-Bold.ttf */; };
@@ -69,7 +69,7 @@
 		B10000020000000000000014 /* FavoritesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesListView.swift; sourceTree = "<group>"; };
 		B10000020000000000000015 /* AllClimbsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllClimbsListView.swift; sourceTree = "<group>"; };
 		B10000020000000000000016 /* UserPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPlaceholderView.swift; sourceTree = "<group>"; };
-		B1000002000000000000001B /* BlockClimbsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockClimbsView.swift; sourceTree = "<group>"; };
+
 		B10000020000000000000017 /* Ojuju-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Ojuju-Bold.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000018 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000019 /* IBMPlexMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Bold.ttf"; sourceTree = "<group>"; };
@@ -173,7 +173,6 @@
 				B10000020000000000000014 /* FavoritesListView.swift */,
 				B10000020000000000000015 /* AllClimbsListView.swift */,
 				B10000020000000000000016 /* UserPlaceholderView.swift */,
-				B1000002000000000000001B /* BlockClimbsView.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -286,7 +285,6 @@
 				B10000010000000000000014 /* FavoritesListView.swift in Sources */,
 				B10000010000000000000015 /* AllClimbsListView.swift in Sources */,
 				B10000010000000000000016 /* UserPlaceholderView.swift in Sources */,
-				B1000001000000000000001B /* BlockClimbsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

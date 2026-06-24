@@ -124,7 +124,7 @@ struct MainScreen: View {
             }
 
             if let block = appState.tappedBlock {
-                BlockClimbsView(appState: appState, block: block)
+                blockClimbsContent(for: block)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if let tab = appState.activeTab {
                 tabContent(for: tab)
@@ -181,5 +181,40 @@ struct MainScreen: View {
         case .user:
             UserPlaceholderView()
         }
+    }
+
+    @ViewBuilder
+    private func blockClimbsContent(for block: Block) -> some View {
+        let sortedClimbs = block.climbs.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+
+        VStack(spacing: 0) {
+            SectionTitle(title: "Block \(block.number)")
+
+            List {
+                ForEach(sortedClimbs) { climb in
+                    ClimbRow(climb: climb)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparatorTint(Theme.mocha.opacity(0.3))
+                        .listRowBackground(Theme.chartreuse)
+                        .onTapGesture {
+                            appState.selectClimb(climb)
+                        }
+                        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                            Button {
+                                withAnimation {
+                                    climb.isFavorite = true
+                                }
+                            } label: {
+                                Image(systemName: "bookmark.fill")
+                            }
+                            .tint(Theme.mocha)
+                        }
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Theme.chartreuse)
+        }
+        .background(Theme.chartreuse)
     }
 }
