@@ -1,0 +1,48 @@
+climb_name,grade,area,block_number,latitude,longitude,reason
+No name,5,Nivo bassa,7,46.432861,8.847126,duplicate
+Project,?,Nivo bassa,11b,46.432618,8.846753,unknown grade
+Any Problem,6C,Nivo bassa,22,46.432111,8.848512,duplicate
+Rummikub,6B+,Nivo bassa,22,46.432111,8.848512,duplicate
+Onda rossa,7A,Barriera,9,46.430963,8.847118,duplicate
+No name,4,Deliverance,2,46.427263,8.848147,duplicate
+No name,?,Deliverance,cc,46.427305,8.849992,unknown grade; placeholder block
+Nice rice baby,6A+,Deliverance,x,46.427404,8.849076,placeholder block
+No name,?,Deliverance,x,46.427404,8.849076,unknown grade; placeholder block
+No name,?,Deliverance,xxx,46.427515,8.848843,unknown grade; placeholder block
+...,6A,Matusalem,4,46.42771,8.850164,placeholder name
+...,6B+,Matusalem,9,46.427388,8.850258,placeholder name
+.. 7,6A,Matusalem,10,46.427467,8.850075,placeholder name
+Hot hoop,6C,Matusalem,10,46.427467,8.850075,duplicate
+No name,4,Matusalem,16,46.427085,8.850175,duplicate
+6A+,6A+,Frecce gialle,10,46.42991,8.844989,name equals grade
+Pure addiction,8A+,Paese,13,46.425559,8.846863,duplicate
+4,4,Border line,1,46.424207,8.848952,name equals grade
+5+,5+,Border line,1,46.424207,8.848952,name equals grade
+No name,4,Freak brothers,12,46.425828,8.849825,duplicate
+?,?,La soucoupe,9,46.41818,8.849074,placeholder name; unknown grade
+... 10,6C,Les doigts verts,3,46.415538,8.853881,placeholder name
+...,4+,Les doigts verts,9,46.415635,8.854077,placeholder name
+...3,4+,Les doigts verts,9,46.415635,8.854077,placeholder name
+...3,6B+,Les doigts verts,10,46.415732,8.854267,placeholder name
+...3,6B+,Les doigts verts,10,46.415732,8.854267,placeholder name; duplicate
+...1 calma piatta,5+,Les doigts verts,11,46.415618,8.854059,duplicate
+...3 calma piatta,6A+,Les doigts verts,11,46.415618,8.854059,duplicate
+No name,4+,Rah Plats Plats,3,46.415133,8.853613,duplicate
+Fine food,7B+,Rah Plats Plats,5,46.415162,8.853693,duplicate
+No name,6A,Rah Plats Plats,5,46.415162,8.853693,duplicate
+Sballo scallio,6A,Rah Plats Plats,6,46.415166,8.854187,duplicate
+Prismalo,6A,Rah Plats Plats,20,46.415406,8.854422,duplicate
+...,5+,Rah Plats Plats,22,46.415271,8.854741,placeholder name
+Off width,7A,Centrale,10,46.414534,8.85488,duplicate
+3+,3+,Monolithe,4,46.413048,8.854175,name equals grade
+Nn,6B+,Altirolo alta,13,46.411018,8.857825,placeholder name
+3,3,Altirolo alta,16,46.410822,8.858536,name equals grade
+5,5,Altirolo alta,16,46.410822,8.858536,name equals grade
+Nn,4,Altirolo alta,17,46.410675,8.858574,placeholder name
+Nn,3+,Altirolo alta,17,46.410675,8.858574,placeholder name
+No name,3+,Altirolo alta,18,46.410675,8.858614,duplicate
+Weiss bear,6B,Altirolo chiesa,5,46.411054,8.861844,duplicate
+Firewater project,?,Fiume Ticino,9,46.408738,8.859768,unknown grade
+No name,?,Schattental fiume,12,46.419141,8.853799,unknown grade
+No name,?,Schattental fiume,20,46.419065,8.853861,unknown grade
+No name,?,Schattental fiume,21,46.419048,8.853859,unknown grade
