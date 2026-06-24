@@ -21,6 +21,7 @@
 		B10000010000000000000008 /* BlockAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000008 /* BlockAnnotation.swift */; };
 		B10000010000000000000009 /* BlockAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000009 /* BlockAnnotationView.swift */; };
 		B1000001000000000000000A /* AmenityAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000A /* AmenityAnnotationView.swift */; };
+		E1000001000000000000000B /* ClusterAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000002000000000000000B /* ClusterAnnotationView.swift */; };
 
 		B1000001000000000000000C /* ChevronHint.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000C /* ChevronHint.swift */; };
 		B1000001000000000000000D /* MenuBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000D /* MenuBar.swift */; };
@@ -60,6 +61,7 @@
 		B10000020000000000000008 /* BlockAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockAnnotation.swift; sourceTree = "<group>"; };
 		B10000020000000000000009 /* BlockAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockAnnotationView.swift; sourceTree = "<group>"; };
 		B1000002000000000000000A /* AmenityAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmenityAnnotationView.swift; sourceTree = "<group>"; };
+		E1000002000000000000000B /* ClusterAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClusterAnnotationView.swift; sourceTree = "<group>"; };
 
 		B1000002000000000000000C /* ChevronHint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChevronHint.swift; sourceTree = "<group>"; };
 		B1000002000000000000000D /* MenuBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar.swift; sourceTree = "<group>"; };
@@ -156,6 +158,7 @@
 				B10000020000000000000008 /* BlockAnnotation.swift */,
 				B10000020000000000000009 /* BlockAnnotationView.swift */,
 				B1000002000000000000000A /* AmenityAnnotationView.swift */,
+				E1000002000000000000000B /* ClusterAnnotationView.swift */,
 			);
 			path = Map;
 			sourceTree = "<group>";
@@ -285,6 +288,7 @@
 				B10000010000000000000008 /* BlockAnnotation.swift in Sources */,
 				B10000010000000000000009 /* BlockAnnotationView.swift in Sources */,
 				B1000001000000000000000A /* AmenityAnnotationView.swift in Sources */,
+				E1000001000000000000000B /* ClusterAnnotationView.swift in Sources */,
 				B1000001000000000000000C /* ChevronHint.swift in Sources */,
 				B1000001000000000000000D /* MenuBar.swift in Sources */,
 				B1000001000000000000000E /* SearchBar.swift in Sources */,

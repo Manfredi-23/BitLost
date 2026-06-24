@@ -18,6 +18,7 @@ struct SwisstopoMapView: UIViewRepresentable {
         mapView.delegate = context.coordinator
 
         mapView.register(BlockAnnotationView.self, forAnnotationViewWithReuseIdentifier: BlockAnnotationView.reuseIdentifier)
+        mapView.register(ClusterAnnotationView.self, forAnnotationViewWithReuseIdentifier: ClusterAnnotationView.reuseIdentifier)
         mapView.register(AmenityAnnotationView.self, forAnnotationViewWithReuseIdentifier: AmenityAnnotationView.reuseIdentifier)
 
         context.coordinator.currentLayerId = layer.rawValue
@@ -223,15 +224,7 @@ struct SwisstopoMapView: UIViewRepresentable {
             }
 
             if let cluster = annotation as? MKClusterAnnotation {
-                let view = MKMarkerAnnotationView(annotation: cluster, reuseIdentifier: "cluster")
-                let blockNumbers = cluster.memberAnnotations
-                    .compactMap { ($0 as? BlockAnnotation)?.blockNumber }
-                    .sorted()
-                view.markerTintColor = UIColor(red: 0.212, green: 0.173, blue: 0.157, alpha: 1)
-                view.titleVisibility = .visible
-                if let first = blockNumbers.first, let last = blockNumbers.last, first != last {
-                    view.glyphText = "\(first)-\(last)"
-                }
+                let view = mapView.dequeueReusableAnnotationView(withIdentifier: ClusterAnnotationView.reuseIdentifier, for: cluster) as? ClusterAnnotationView
                 return view
             }
 
