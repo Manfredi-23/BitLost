@@ -38,6 +38,7 @@
 		B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000018 /* IBMPlexMono-Regular.ttf */; };
 		B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000019 /* IBMPlexMono-Bold.ttf */; };
 		B1000001000000000000001A /* climbs.csv in Resources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000001A /* climbs.csv */; };
+		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -74,6 +75,7 @@
 		B10000020000000000000018 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000019 /* IBMPlexMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Bold.ttf"; sourceTree = "<group>"; };
 		B1000002000000000000001A /* climbs.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs.csv; sourceTree = "<group>"; };
+		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -108,6 +110,7 @@
 				B10000050000000000000004 /* Screens */,
 				B10000050000000000000005 /* Resources */,
 				A10000020000000000000004 /* Assets.xcassets */,
+				C1000002000000000000001C /* BitLost_app-icon.icon */,
 				A10000020000000000000006 /* Info.plist */,
 				A10000050000000000000003 /* Preview Content */,
 			);
@@ -252,6 +255,7 @@
 				B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */,
 				B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */,
 				B1000001000000000000001A /* climbs.csv in Resources */,
+				C1000001000000000000001C /* BitLost_app-icon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -413,7 +417,7 @@
 		A1000008D000000000000002 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "BitLost_app-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -442,7 +446,7 @@
 		A1000008R000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "BitLost_app-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
