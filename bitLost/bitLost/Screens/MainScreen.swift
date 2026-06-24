@@ -51,6 +51,12 @@ struct MainScreen: View {
 
                         VStack {
                             Spacer()
+
+                            if appState.isSelectionActive {
+                                SelectionBar(appState: appState)
+                                    .padding(.bottom, 12)
+                            }
+
                             HStack {
                                 Spacer()
                                 Text("© swisstopo")
@@ -75,13 +81,6 @@ struct MainScreen: View {
                         .frame(height: appState.sheetState == .collapsed ? 4 : bottomInset)
                 }
 
-                if appState.isSelectionActive {
-                    VStack {
-                        Spacer()
-                        SelectionBar(appState: appState)
-                            .padding(.bottom, 64)
-                    }
-                }
             }
             .ignoresSafeArea()
         }
