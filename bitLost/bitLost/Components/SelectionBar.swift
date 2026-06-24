@@ -37,8 +37,7 @@ struct SelectionBar: View {
             .padding(.vertical, 14)
             .background(Theme.mocha)
             .clipShape(RoundedRectangle(cornerRadius: 16))
-            .padding(.horizontal, 8)
-            .padding(.bottom, 8)
+            .padding(.horizontal, 24)
             .offset(y: max(0, dragOffset))
             .gesture(
                 DragGesture()

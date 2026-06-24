@@ -51,7 +51,7 @@ struct MainScreen: View {
                             }
                         }
                     }
-                    .padding(.horizontal, 8)
+                    .padding(8)
                     .frame(maxHeight: .infinity)
 
                     bottomSection
@@ -64,7 +64,7 @@ struct MainScreen: View {
                     VStack {
                         Spacer()
                         SelectionBar(appState: appState)
-                            .padding(.bottom, bottomInset + 8)
+                            .padding(.bottom, bottomInset + 16)
                     }
                 }
             }
