@@ -6,24 +6,26 @@ struct MainScreen: View {
     @Query var blocks: [Block]
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Theme.chartreuse
-                .ignoresSafeArea()
+        GeometryReader { geo in
+            let topInset = geo.safeAreaInsets.top
 
-            ZStack(alignment: .top) {
+            ZStack(alignment: .bottom) {
+                Theme.chartreuse
+                    .ignoresSafeArea()
+
                 SwisstopoMapView(
                     blocks: blocks,
                     amenities: appState.matchedAmenities,
                     selectedClimb: appState.selectedClimb,
                     layer: appState.mapLayer
                 )
+                .ignoresSafeArea(edges: .top)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
                 .padding(.horizontal, 8)
-                .padding(.top, 4)
 
-                SearchBar(appState: appState)
-
-                VStack {
+                VStack(spacing: 0) {
+                    SearchBar(appState: appState)
+                        .padding(.top, topInset + 8)
                     Spacer()
                     HStack {
                         Spacer()
@@ -34,26 +36,28 @@ struct MainScreen: View {
                             .padding(.vertical, 4)
                             .background(.ultraThinMaterial)
                             .clipShape(RoundedRectangle(cornerRadius: 4))
-                            .padding(12)
+                            .padding(.trailing, 16)
+                            .padding(.bottom, 8)
                     }
                 }
-            }
-            .ignoresSafeArea(edges: .top)
+                .ignoresSafeArea(edges: .top)
 
-            BottomSheet(appState: appState) {
-                VStack(spacing: 0) {
-                    MenuBar(appState: appState)
+                BottomSheet(appState: appState) {
+                    VStack(spacing: 0) {
+                        MenuBar(appState: appState)
 
-                    if let tab = appState.activeTab {
-                        tabContent(for: tab)
+                        if let tab = appState.activeTab {
+                            tabContent(for: tab)
+                        }
                     }
                 }
-            }
 
-            if appState.isSelectionActive {
-                SelectionBar(appState: appState)
-                    .padding(.bottom, 8)
+                if appState.isSelectionActive {
+                    SelectionBar(appState: appState)
+                        .padding(.bottom, 8)
+                }
             }
+            .ignoresSafeArea()
         }
     }
 

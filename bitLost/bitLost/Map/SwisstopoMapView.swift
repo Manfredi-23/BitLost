@@ -21,13 +21,13 @@ struct SwisstopoMapView: UIViewRepresentable {
         context.coordinator.currentLayerId = layer.rawValue
         addTileOverlay(to: mapView, layerId: layer.rawValue)
 
-        let chironico = CLLocationCoordinate2D(latitude: 46.4544, longitude: 8.8147)
-        let region = MKCoordinateRegion(center: chironico, latitudinalMeters: 3000, longitudinalMeters: 3000)
+        let chironico = CLLocationCoordinate2D(latitude: 46.4217, longitude: 8.8518)
+        let region = MKCoordinateRegion(center: chironico, latitudinalMeters: 4000, longitudinalMeters: 4000)
         mapView.setRegion(region, animated: false)
 
-        let boundaryRegion = MKCoordinateRegion(center: chironico, latitudinalMeters: 4000, longitudinalMeters: 4000)
+        let boundaryRegion = MKCoordinateRegion(center: chironico, latitudinalMeters: 10000, longitudinalMeters: 10000)
         mapView.setCameraBoundary(MKMapView.CameraBoundary(coordinateRegion: boundaryRegion), animated: false)
-        mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 200, maxCenterCoordinateDistance: 8000), animated: false)
+        mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 200, maxCenterCoordinateDistance: 20000), animated: false)
 
         return mapView
     }

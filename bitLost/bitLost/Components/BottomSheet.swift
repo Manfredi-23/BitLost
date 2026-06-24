@@ -9,7 +9,8 @@ struct BottomSheet<Content: View>: View {
     var body: some View {
         GeometryReader { geometry in
             let screenHeight = geometry.size.height
-            let sheetHeight = calculateSheetHeight(screenHeight: screenHeight)
+            let bottomInset = geometry.safeAreaInsets.bottom
+            let sheetHeight = calculateSheetHeight(screenHeight: screenHeight) + bottomInset
 
             VStack(spacing: 0) {
                 Spacer()
@@ -30,6 +31,8 @@ struct BottomSheet<Content: View>: View {
                         content()
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
+
+                    Spacer().frame(height: bottomInset)
                 }
                 .frame(height: sheetHeight)
                 .background(Theme.chartreuse)
