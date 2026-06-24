@@ -43,7 +43,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v2.2 — still figuring things out")
+                    Text("v3.0 — now tracking your suffering")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 

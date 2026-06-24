@@ -22,6 +22,12 @@ struct ClimbRow: View {
 
             Spacer()
 
+            if climb.isSent {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.mocha.opacity(0.35))
+            }
+
             if climb.isFavorite {
                 Image(systemName: "bookmark.fill")
                     .font(.system(size: 10))

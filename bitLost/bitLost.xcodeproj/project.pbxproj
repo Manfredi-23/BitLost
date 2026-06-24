@@ -34,6 +34,10 @@
 		B10000010000000000000014 /* FavoritesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000014 /* FavoritesListView.swift */; };
 		B10000010000000000000015 /* AllClimbsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000015 /* AllClimbsListView.swift */; };
 		B10000010000000000000016 /* UserPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000016 /* UserPlaceholderView.swift */; };
+		F10000010000000000000001 /* Ascent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000001 /* Ascent.swift */; };
+		F10000010000000000000002 /* LogAscentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* LogAscentSheet.swift */; };
+		F10000010000000000000003 /* GradePyramid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000003 /* GradePyramid.swift */; };
+		F10000010000000000000004 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000004 /* UserProfileView.swift */; };
 
 		B10000010000000000000017 /* Ojuju-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000017 /* Ojuju-Bold.ttf */; };
 		B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000018 /* IBMPlexMono-Regular.ttf */; };
@@ -74,6 +78,10 @@
 		B10000020000000000000014 /* FavoritesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesListView.swift; sourceTree = "<group>"; };
 		B10000020000000000000015 /* AllClimbsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllClimbsListView.swift; sourceTree = "<group>"; };
 		B10000020000000000000016 /* UserPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPlaceholderView.swift; sourceTree = "<group>"; };
+		F10000020000000000000001 /* Ascent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ascent.swift; sourceTree = "<group>"; };
+		F10000020000000000000002 /* LogAscentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogAscentSheet.swift; sourceTree = "<group>"; };
+		F10000020000000000000003 /* GradePyramid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradePyramid.swift; sourceTree = "<group>"; };
+		F10000020000000000000004 /* UserProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileView.swift; sourceTree = "<group>"; };
 
 		B10000020000000000000017 /* Ojuju-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Ojuju-Bold.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000018 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
@@ -147,6 +155,7 @@
 				B10000020000000000000005 /* AmenityPin.swift */,
 				B10000020000000000000006 /* AmenityStore.swift */,
 				D10000020000000000000001 /* BoulderingArea.swift */,
+				F10000020000000000000001 /* Ascent.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -172,6 +181,8 @@
 				B1000002000000000000000F /* SelectionBar.swift */,
 				B10000020000000000000010 /* ClimbRow.swift */,
 				B10000020000000000000011 /* SectionTitle.swift */,
+				F10000020000000000000002 /* LogAscentSheet.swift */,
+				F10000020000000000000003 /* GradePyramid.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -184,6 +195,7 @@
 				B10000020000000000000014 /* FavoritesListView.swift */,
 				B10000020000000000000015 /* AllClimbsListView.swift */,
 				B10000020000000000000016 /* UserPlaceholderView.swift */,
+				F10000020000000000000004 /* UserProfileView.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -301,6 +313,10 @@
 				B10000010000000000000015 /* AllClimbsListView.swift in Sources */,
 				B10000010000000000000016 /* UserPlaceholderView.swift in Sources */,
 				D10000010000000000000001 /* BoulderingArea.swift in Sources */,
+				F10000010000000000000001 /* Ascent.swift in Sources */,
+				F10000010000000000000002 /* LogAscentSheet.swift in Sources */,
+				F10000010000000000000003 /* GradePyramid.swift in Sources */,
+				F10000010000000000000004 /* UserProfileView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

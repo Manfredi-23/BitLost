@@ -3,14 +3,23 @@ import SwiftUI
 struct SelectionBar: View {
     @Bindable var appState: AppState
     @State private var dragOffset: CGFloat = 0
+    @State private var showLogSheet = false
 
     var body: some View {
         if let climb = appState.selectedClimb {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(climb.name)
-                        .font(Theme.mono(16, weight: .bold))
-                        .foregroundStyle(Theme.chartreuse)
+                    HStack(spacing: 6) {
+                        Text(climb.name)
+                            .font(Theme.mono(16, weight: .bold))
+                            .foregroundStyle(Theme.chartreuse)
+
+                        if climb.isSent {
+                            Image(systemName: "checkmark.seal.fill")
+                                .font(.system(size: 12))
+                                .foregroundStyle(Theme.chartreuse.opacity(0.6))
+                        }
+                    }
 
                     HStack(spacing: 8) {
                         Text(climb.grade)
@@ -23,6 +32,16 @@ struct SelectionBar: View {
                 }
 
                 Spacer()
+
+                Button {
+                    showLogSheet = true
+                } label: {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Theme.chartreuse)
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(ScaleButtonStyle())
 
                 Button {
                     appState.dismissSelection()
@@ -64,6 +83,10 @@ struct SelectionBar: View {
                         .combined(with: .opacity)
                 )
             )
+            .sheet(isPresented: $showLogSheet) {
+                LogAscentSheet(climb: climb)
+                    .presentationDetents([.medium])
+            }
         }
     }
 }

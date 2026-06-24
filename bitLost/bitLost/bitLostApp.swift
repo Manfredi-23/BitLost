@@ -6,7 +6,7 @@ struct bitLostApp: App {
     let modelContainer: ModelContainer
 
     init() {
-        let schema = Schema([Block.self, Climb.self])
+        let schema = Schema([Block.self, Climb.self, Ascent.self])
         let configuration = ModelConfiguration(schema: schema)
         do {
             modelContainer = try ModelContainer(for: schema, configurations: [configuration])

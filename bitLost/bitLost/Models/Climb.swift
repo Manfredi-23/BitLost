@@ -8,6 +8,10 @@ final class Climb {
     var grade: String
     var isFavorite: Bool
     var block: Block?
+    @Relationship(deleteRule: .cascade, inverse: \Ascent.climb)
+    var ascents: [Ascent] = []
+
+    var isSent: Bool { !ascents.isEmpty }
 
     var blockNumber: String {
         block?.number ?? "–"

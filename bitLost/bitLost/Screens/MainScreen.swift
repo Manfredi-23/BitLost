@@ -191,7 +191,7 @@ struct MainScreen: View {
         case .allClimbs:
             AllClimbsListView(appState: appState)
         case .user:
-            UserPlaceholderView()
+            UserProfileView(appState: appState)
         }
     }
 
