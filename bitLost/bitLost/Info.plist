@@ -4,5 +4,11 @@
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>bitLost needs your location to show where you are on the map.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Ojuju-Bold.ttf</string>
+		<string>IBMPlexMono-Regular.ttf</string>
+		<string>IBMPlexMono-Bold.ttf</string>
+	</array>
 </dict>
 </plist>

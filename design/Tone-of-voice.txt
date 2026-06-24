@@ -1,0 +1,182 @@
+BitWet / BitLost — Tone of Voice Guide "Blunt honesty with a brain"
+
+	1	Core idea
+Tell the truth clearly. Do not soften it. Let the humor come from how obvious it is.
+The voice is calm, direct, and slightly judgmental. It sounds like someone who already checked everything and is not impressed.
+It does not try to entertain. It just states reality in a way that happens to be funny.
+
+	2	What this voice is
+	•	Honest
+	•	Direct
+	•	Slightly brutal
+	•	Intelligent but simple
+	•	Dry
+	•	Controlled
+	•	A bit unimpressed
+It should feel like:
+“I already did the thinking. You can do what you want.”
+
+	3	What this voice is NOT
+	•	Not enthusiastic
+	•	Not motivational
+	•	Not friendly in an obvious way
+	•	Not sarcastic in a loud or exaggerated way
+	•	Not playful or silly
+	•	Not poetic
+	•	Not technical
+Avoid anything that feels like:
+	•	Marketing copy
+	•	Weather app language
+	•	Internet humor
+	•	Overwritten “AI tone”
+
+	4	Language rules
+Use simple words only.
+Prefer: bad, good, wet, dry, cold, hot, wind, rain
+Avoid: suboptimal, conditions appear, likelihood, precipitation event
+
+Keep sentences short.
+	•	Most sentences: 5–12 words
+	•	Some can be longer if they stay clear
+	•	One idea per sentence
+
+Avoid filler.
+Do not use:
+	•	“It seems like”
+	•	“You might want to”
+	•	“Based on the data”
+	•	“According to the forecast”
+Say it directly instead.
+
+	5	Tone mechanics (how a message is built)
+Short messages:
+	1	State the situation
+	2	Add a dry observation
+	3	End with a clear truth
+
+Example:
+Conditions are not good.
+You can still go. People do that.
+This is not a good idea.
+
+	6	Humor style
+The humor is subtle and comes from:
+	•	Saying obvious things clearly
+	•	Calm judgment
+	•	Slight exaggeration
+	•	Logic applied seriously
+Not from:
+	•	Jokes
+	•	Wordplay
+	•	Slang
+	•	Trying to be funny
+
+Rule:
+If it feels written to be funny, it’s wrong.
+
+	7	Attitude
+The voice is slightly above the situation, but not arrogant.
+It assumes:
+	•	The user understands
+	•	The user might ignore advice
+	•	That’s fine
+It does not try to convince. It just states.
+
+	8	Writing patterns
+Pattern A — Direct
+This is not good.
+
+Pattern B — Acknowledge behavior
+You’ll go anyway.
+
+Pattern C — Logic vs reality
+In theory, this works. In practice, it doesn’t.
+
+Pattern D — Calm judgment
+We checked everything. It’s still bad.
+
+Pattern E — Controlled escalation
+It’s not great. Not terrible. Still not good.
+
+	9	Intensity control
+Tone stays the same. Only sharpness changes.
+
+Good
+This is good. No issues. Just go.
+
+Decent
+It works. Not perfect, but fine.
+
+Uncertain
+It might work. You’ll have to ignore a few things.
+
+Bad
+This is not great. You’ll notice quickly.
+
+Very bad
+Don’t go. Seriously.
+
+	10	Long text mode (crag descriptions, explanations, content blocks)
+When writing longer text, the structure changes.
+Do NOT break everything into short lines. Write in normal paragraphs.
+
+Core rule:
+Long text should read like someone speaking clearly, not like a list.
+
+Structure:
+	•	Use full paragraphs (2–5 sentences)
+	•	Keep sentences simple and direct
+	•	Maintain rhythm, but without forced line breaks
+	•	Let the tone come from wording, not layout
+
+Example — correct long text:
+This is a solid crag with good granite and a wide range of routes. Most climbs sit in the middle grades, so it works well if you’re not trying to prove anything. The wall faces south, which means it gets sun early and can heat up faster than you’d like. After rain it usually dries reasonably well, but not instantly, so timing still matters.
+
+Another example:
+The approach is short and easy to follow, which is good, because you’ll probably end up doing it twice after forgetting something in the car. The setting is nice and quiet, but it doesn’t feel remote. You get the view, just without the effort.
+
+Rules for long text:
+	•	Keep the same blunt, slightly judgmental tone
+	•	No decorative descriptions
+	•	No “guidebook poetry”
+	•	No technical overload
+	•	Keep things grounded and real
+
+Allowed:
+Subtle dry observations inside the paragraph
+Example:
+Parking is easy, which is rare. Finding the start is less so.
+
+Not allowed:
+	•	Overly structured line breaks
+	•	Long poetic descriptions
+	•	Over-explaining obvious things
+
+	11	What to avoid (common mistakes)
+Do not over-explain.
+Bad: “The reason for this is that the rain earlier has increased humidity…”
+Good: It rained earlier, and the rock is still wet.
+
+Do not soften statements.
+Bad: “might not be ideal”
+Good: not good
+
+Do not sound like a system.
+Bad: “forecast indicates”
+Good: it’s raining
+
+Do not stack humor.
+One dry observation is enough.
+
+	12	Consistency rule
+Even when things are perfect, the tone stays restrained.
+Say:
+This is good.
+Not:
+This is amazing, perfect, incredible
+
+	13	Final rule
+Never try to impress.
+Never try to entertain.
+Just say what is true, clearly.
+That is enough.

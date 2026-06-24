@@ -3,22 +3,63 @@ import SwiftData
 
 struct SeedData {
     static func seedIfNeeded(context: ModelContext) {
-        let descriptor = FetchDescriptor<Pin>()
+        let descriptor = FetchDescriptor<Block>()
         let existingCount = (try? context.fetchCount(descriptor)) ?? 0
         guard existingCount == 0 else { return }
 
-        let pins = [
-            Pin(name: "Bridge", latitude: 46.453, longitude: 8.812, pinDescription: "Historic stone bridge over the river"),
-            Pin(name: "Church", latitude: 46.455, longitude: 8.816, pinDescription: "Village church of Chironico"),
-            Pin(name: "Trailhead", latitude: 46.457, longitude: 8.810, pinDescription: "Start of the mountain hiking trail"),
-            Pin(name: "Parking Lot", latitude: 46.452, longitude: 8.818, pinDescription: "Main parking area for visitors"),
-            Pin(name: "Viewpoint", latitude: 46.458, longitude: 8.814, pinDescription: "Panoramic viewpoint over the valley"),
-        ]
+        guard let url = Bundle.main.url(forResource: "climbs", withExtension: "csv"),
+              let content = try? String(contentsOf: url, encoding: .utf8) else {
+            return
+        }
 
-        for pin in pins {
-            context.insert(pin)
+        var blockCache: [String: Block] = [:]
+        let lines = content.components(separatedBy: .newlines)
+
+        for line in lines.dropFirst() {
+            let fields = parseCSVLine(line)
+            guard fields.count >= 6 else { continue }
+
+            let climbName = fields[0]
+            let grade = fields[1]
+            let area = fields[2]
+            let blockNumber = fields[3]
+            let latitude = Double(fields[4]) ?? 0
+            let longitude = Double(fields[5]) ?? 0
+
+            guard !climbName.isEmpty, !blockNumber.isEmpty, latitude != 0 else { continue }
+
+            let blockKey = "\(blockNumber)_\(latitude)_\(longitude)"
+
+            if blockCache[blockKey] == nil {
+                let block = Block(number: blockNumber, name: area, latitude: latitude, longitude: longitude)
+                context.insert(block)
+                blockCache[blockKey] = block
+            }
+
+            let climb = Climb(name: climbName, grade: grade)
+            climb.block = blockCache[blockKey]
+            context.insert(climb)
         }
 
         try? context.save()
+    }
+
+    private static func parseCSVLine(_ line: String) -> [String] {
+        var fields: [String] = []
+        var current = ""
+        var inQuotes = false
+
+        for char in line {
+            if char == "\"" {
+                inQuotes.toggle()
+            } else if char == "," && !inQuotes {
+                fields.append(current.trimmingCharacters(in: .whitespaces))
+                current = ""
+            } else {
+                current.append(char)
+            }
+        }
+        fields.append(current.trimmingCharacters(in: .whitespaces))
+        return fields
     }
 }
