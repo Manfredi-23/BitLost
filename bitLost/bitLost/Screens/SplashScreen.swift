@@ -1,24 +1,29 @@
 import SwiftUI
 
 struct SplashScreen: View {
-    @State private var selectedArea: BoulderingArea? = nil
-    @State private var animate = false
+    @State private var selectedAreaIndex = 0
+    @State private var hasSelected = false
 
-    private let letters = Array("BitLost")
-    private let durations = [1.8, 1.3, 2.1, 1.5, 1.9, 1.4, 1.7]
-    private let amplitudes: [CGFloat] = [-3, 4, -2.5, 3.5, -4, 2.5, -3]
+    @State private var jitterX: CGFloat = 0
+    @State private var jitterY: CGFloat = 0
+    @State private var glitchScaleX: CGFloat = 1
+    @State private var glitchOpacity: Double = 1
+    @State private var ghostOffset: CGFloat = 0
+
+    let jitterTick = Timer.publish(every: 0.07, on: .main, in: .common).autoconnect()
+    let glitchTick = Timer.publish(every: 2.2, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        if let area = selectedArea {
-            MainScreen(area: area)
+        if hasSelected {
+            MainScreen(area: BoulderingArea.all[selectedAreaIndex])
                 .transition(.opacity)
         } else {
-            areaPickerView
+            pickerView
                 .transition(.opacity)
         }
     }
 
-    private var areaPickerView: some View {
+    private var pickerView: some View {
         ZStack {
             Theme.chartreuse
                 .ignoresSafeArea()
@@ -26,67 +31,104 @@ struct SplashScreen: View {
             VStack(spacing: 0) {
                 Spacer()
 
-                HStack(spacing: 1) {
-                    ForEach(0..<letters.count, id: \.self) { i in
-                        Text(String(letters[i]))
-                            .font(Theme.ojuju(52))
-                            .foregroundStyle(Theme.mocha)
-                            .offset(y: animate ? amplitudes[i] : -amplitudes[i])
-                            .animation(
-                                .easeInOut(duration: durations[i])
-                                    .repeatForever(autoreverses: true),
-                                value: animate
-                            )
-                    }
+                ZStack {
+                    Image("logo")
+                        .resizable()
+                        .scaledToFit()
+                        .padding(.horizontal, 60)
+                        .offset(x: ghostOffset, y: 1)
+                        .opacity(ghostOffset != 0 ? 0.15 : 0)
+
+                    Image("logo")
+                        .resizable()
+                        .scaledToFit()
+                        .padding(.horizontal, 60)
+                        .offset(x: jitterX, y: jitterY)
+                        .scaleEffect(x: glitchScaleX, y: 1)
+                        .opacity(glitchOpacity)
                 }
-                .padding(.bottom, 12)
+                .animation(nil, value: jitterX)
+                .animation(nil, value: jitterY)
+                .animation(nil, value: glitchScaleX)
+                .animation(nil, value: ghostOffset)
+                .onReceive(jitterTick) { _ in
+                    jitterX = CGFloat.random(in: -0.6...0.6)
+                    jitterY = CGFloat.random(in: -0.6...0.6)
+                }
+                .onReceive(glitchTick) { _ in
+                    let glitchType = Int.random(in: 0...2)
 
-                Text("Pick your area.\nThe grades are wrong everywhere equally.")
-                    .font(Theme.mono(12))
-                    .foregroundStyle(Theme.mocha.opacity(0.6))
-                    .multilineTextAlignment(.center)
-                    .padding(.bottom, 48)
-
-                VStack(spacing: 10) {
-                    ForEach(BoulderingArea.all) { area in
-                        Button {
-                            withAnimation(.easeInOut(duration: 0.4)) {
-                                selectedArea = area
-                            }
-                        } label: {
-                            areaButton(area)
+                    switch glitchType {
+                    case 0:
+                        jitterX = CGFloat.random(in: -6...6)
+                        jitterY = CGFloat.random(in: -3...3)
+                        ghostOffset = CGFloat.random(in: -8...8)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
+                            jitterX = 0; jitterY = 0; ghostOffset = 0
                         }
-                        .buttonStyle(ScaleButtonStyle())
+                    case 1:
+                        glitchScaleX = CGFloat.random(in: 0.97...1.04)
+                        glitchOpacity = 0.6
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                            glitchScaleX = 1; glitchOpacity = 1
+                        }
+                    default:
+                        jitterX = CGFloat.random(in: -4...4)
+                        glitchOpacity = 0
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
+                            glitchOpacity = 1
+                            jitterX = CGFloat.random(in: -3...3)
+                        }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+                            jitterX = 0
+                        }
                     }
                 }
-                .padding(.horizontal, 32)
+
+                Text("Where do you want to be humbled today?")
+                    .font(Theme.mono(12))
+                    .foregroundStyle(Theme.mocha.opacity(0.5))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 24)
+                    .padding(.bottom, 8)
+
+                Picker("Area", selection: $selectedAreaIndex) {
+                    ForEach(0..<BoulderingArea.all.count, id: \.self) { i in
+                        Text(BoulderingArea.all[i].name.uppercased())
+                            .font(Theme.mono(20, weight: .bold))
+                            .foregroundStyle(Theme.mocha)
+                            .tag(i)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(height: 120)
+                .padding(.horizontal, 40)
+                .tint(Theme.mocha)
+
+                Button {
+                    withAnimation(.easeInOut(duration: 0.4)) {
+                        hasSelected = true
+                    }
+                } label: {
+                    Text("LET'S GO")
+                        .font(Theme.mono(14, weight: .bold))
+                        .foregroundStyle(Theme.chartreuse)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Theme.mocha)
+                        .clipShape(RoundedRectangle(cornerRadius: 4))
+                }
+                .buttonStyle(ScaleButtonStyle())
+                .padding(.horizontal, 40)
+                .padding(.top, 12)
 
                 Spacer()
 
                 Text("v2.0 — still figuring things out")
                     .font(Theme.mono(10))
-                    .foregroundStyle(Theme.mocha.opacity(0.3))
+                    .foregroundStyle(Theme.mocha.opacity(0.25))
                     .padding(.bottom, 20)
             }
         }
-        .onAppear {
-            animate = true
-        }
-    }
-
-    private func areaButton(_ area: BoulderingArea) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(area.name.uppercased())
-                .font(Theme.mono(15, weight: .bold))
-
-            Text(area.tagline)
-                .font(Theme.mono(10))
-                .opacity(0.6)
-        }
-        .foregroundStyle(Theme.chartreuse)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(Theme.mocha)
-        .clipShape(RoundedRectangle(cornerRadius: 4))
     }
 }

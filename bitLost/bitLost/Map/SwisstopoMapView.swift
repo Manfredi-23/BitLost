@@ -102,12 +102,35 @@ struct SwisstopoMapView: UIViewRepresentable {
 
     private func addTileOverlay(to mapView: MKMapView, layerId: String) {
         let template = "https://wmts.geo.admin.ch/1.0.0/\(layerId)/default/current/3857/{z}/{x}/{y}.jpeg"
-        let overlay = MKTileOverlay(urlTemplate: template)
+        let maxNativeZ = layerId == MapLayer.aerial.rawValue ? 20 : 17
+        let overlay = OverzoomTileOverlay(urlTemplate: template, maxNativeZ: maxNativeZ)
         overlay.canReplaceMapContent = true
         overlay.minimumZ = 7
-        let isAerial = layerId == MapLayer.aerial.rawValue
-        overlay.maximumZ = isAerial ? 20 : 17
         mapView.addOverlay(overlay, level: .aboveLabels)
+    }
+
+    private class OverzoomTileOverlay: MKTileOverlay {
+        let maxNativeZ: Int
+
+        init(urlTemplate: String?, maxNativeZ: Int) {
+            self.maxNativeZ = maxNativeZ
+            super.init(urlTemplate: urlTemplate)
+            self.maximumZ = 22
+        }
+
+        override func url(forTilePath path: MKTileOverlayPath) -> URL {
+            var adjustedPath = path
+            if path.z > maxNativeZ {
+                let diff = path.z - maxNativeZ
+                adjustedPath = MKTileOverlayPath(
+                    x: path.x >> diff,
+                    y: path.y >> diff,
+                    z: maxNativeZ,
+                    contentScaleFactor: path.contentScaleFactor
+                )
+            }
+            return super.url(forTilePath: adjustedPath)
+        }
     }
 
     class Coordinator: NSObject, MKMapViewDelegate {
