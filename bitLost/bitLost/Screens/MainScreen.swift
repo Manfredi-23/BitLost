@@ -9,7 +9,6 @@ struct MainScreen: View {
         GeometryReader { geo in
             let topInset = geo.safeAreaInsets.top
             let bottomInset = geo.safeAreaInsets.bottom
-            let bottomSpacing = max(bottomInset - 16, 8)
 
             ZStack {
                 Theme.chartreuse
@@ -56,16 +55,17 @@ struct MainScreen: View {
                     .frame(maxHeight: .infinity)
 
                     bottomSection
-                        .frame(height: bottomHeight(screenHeight: geo.size.height, bottomSpacing: bottomSpacing))
+                        .frame(height: bottomHeight(screenHeight: geo.size.height, bottomInset: bottomInset))
 
-                    Spacer().frame(height: bottomSpacing)
+                    Spacer()
+                        .frame(height: appState.sheetState == .listOpen ? bottomInset : 4)
                 }
 
                 if appState.isSelectionActive {
                     VStack {
                         Spacer()
                         SelectionBar(appState: appState)
-                            .padding(.bottom, bottomSpacing + 60)
+                            .padding(.bottom, 64)
                     }
                 }
             }
@@ -73,14 +73,14 @@ struct MainScreen: View {
         }
     }
 
-    private func bottomHeight(screenHeight: CGFloat, bottomSpacing: CGFloat) -> CGFloat {
+    private func bottomHeight(screenHeight: CGFloat, bottomInset: CGFloat) -> CGFloat {
         switch appState.sheetState {
         case .collapsed:
             return 44
         case .menu:
             return 44 + Theme.menuBarHeight
         case .listOpen:
-            return screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomSpacing
+            return screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset
         }
     }
 
