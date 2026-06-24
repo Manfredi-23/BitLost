@@ -6,57 +6,53 @@ struct MainScreen: View {
     @Query var blocks: [Block]
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .bottom) {
             Theme.chartreuse
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                ZStack(alignment: .top) {
-                    SwisstopoMapView(
-                        blocks: blocks,
-                        amenities: appState.matchedAmenities,
-                        selectedClimb: appState.selectedClimb,
-                        layer: appState.mapLayer
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
-                    .padding(.horizontal, 8)
-                    .padding(.top, 4)
+            ZStack(alignment: .top) {
+                SwisstopoMapView(
+                    blocks: blocks,
+                    amenities: appState.matchedAmenities,
+                    selectedClimb: appState.selectedClimb,
+                    layer: appState.mapLayer
+                )
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
+                .padding(.horizontal, 8)
+                .padding(.top, 4)
 
-                    SearchBar(appState: appState)
+                SearchBar(appState: appState)
 
-                    VStack {
+                VStack {
+                    Spacer()
+                    HStack {
                         Spacer()
-                        HStack {
-                            Spacer()
-                            Text("© swisstopo")
-                                .font(Theme.mono(10))
-                                .foregroundStyle(Theme.mocha)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 4)
-                                .background(.ultraThinMaterial)
-                                .clipShape(RoundedRectangle(cornerRadius: 4))
-                                .padding(12)
-                        }
+                        Text("© swisstopo")
+                            .font(Theme.mono(10))
+                            .foregroundStyle(Theme.mocha)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(.ultraThinMaterial)
+                            .clipShape(RoundedRectangle(cornerRadius: 4))
+                            .padding(12)
                     }
                 }
-                .frame(maxHeight: .infinity)
+            }
+            .ignoresSafeArea(edges: .top)
 
-                BottomSheet(appState: appState) {
-                    VStack(spacing: 0) {
-                        MenuBar(appState: appState)
+            BottomSheet(appState: appState) {
+                VStack(spacing: 0) {
+                    MenuBar(appState: appState)
 
-                        if let tab = appState.activeTab {
-                            tabContent(for: tab)
-                        }
+                    if let tab = appState.activeTab {
+                        tabContent(for: tab)
                     }
                 }
             }
 
             if appState.isSelectionActive {
-                VStack {
-                    Spacer()
-                    SelectionBar(appState: appState)
-                }
+                SelectionBar(appState: appState)
+                    .padding(.bottom, 8)
             }
         }
     }

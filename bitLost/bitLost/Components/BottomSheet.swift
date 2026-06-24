@@ -32,6 +32,8 @@ struct BottomSheet<Content: View>: View {
                     }
                 }
                 .frame(height: sheetHeight)
+                .background(Theme.chartreuse)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous))
                 .offset(y: dragOffset)
                 .gesture(
                     DragGesture()
@@ -44,6 +46,7 @@ struct BottomSheet<Content: View>: View {
                 )
             }
         }
+        .ignoresSafeArea(edges: .bottom)
     }
 
     private func calculateSheetHeight(screenHeight: CGFloat) -> CGFloat {

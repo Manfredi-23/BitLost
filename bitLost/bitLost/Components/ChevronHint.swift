@@ -6,7 +6,7 @@ struct ChevronHint: View {
     var body: some View {
         Image(systemName: pointsUp ? "chevron.compact.up" : "chevron.compact.down")
             .font(.system(size: 28, weight: .bold))
-            .foregroundStyle(Theme.chartreuse)
+            .foregroundStyle(Theme.mocha)
             .frame(width: 44, height: 28)
             .contentShape(Rectangle())
     }
