@@ -111,11 +111,13 @@ struct SwisstopoMapView: UIViewRepresentable {
 
     private class OverzoomTileOverlay: MKTileOverlay {
         let maxNativeZ: Int
+        private let parentCache = NSCache<NSString, NSData>()
 
         init(urlTemplate: String?, maxNativeZ: Int) {
             self.maxNativeZ = maxNativeZ
             super.init(urlTemplate: urlTemplate)
             self.maximumZ = 22
+            parentCache.countLimit = 64
         }
 
         override func url(forTilePath path: MKTileOverlayPath) -> URL {
@@ -130,6 +132,70 @@ struct SwisstopoMapView: UIViewRepresentable {
                 )
             }
             return super.url(forTilePath: adjustedPath)
+        }
+
+        override func loadTile(at path: MKTileOverlayPath, result: @escaping (Data?, Error?) -> Void) {
+            guard path.z > maxNativeZ else {
+                super.loadTile(at: path, result: result)
+                return
+            }
+
+            let diff = path.z - maxNativeZ
+            let parentPath = MKTileOverlayPath(
+                x: path.x >> diff,
+                y: path.y >> diff,
+                z: maxNativeZ,
+                contentScaleFactor: path.contentScaleFactor
+            )
+            let cacheKey = "\(parentPath.z)/\(parentPath.x)/\(parentPath.y)@\(parentPath.contentScaleFactor)" as NSString
+
+            if let cached = parentCache.object(forKey: cacheKey) {
+                let cropped = self.cropTile(from: cached as Data, path: path, diff: diff)
+                result(cropped, nil)
+                return
+            }
+
+            super.loadTile(at: parentPath) { [weak self] data, error in
+                guard let self, let data, error == nil else {
+                    result(nil, error)
+                    return
+                }
+                self.parentCache.setObject(data as NSData, forKey: cacheKey)
+                let cropped = self.cropTile(from: data, path: path, diff: diff)
+                result(cropped, nil)
+            }
+        }
+
+        private func cropTile(from parentData: Data, path: MKTileOverlayPath, diff: Int) -> Data? {
+            guard let parentImage = UIImage(data: parentData)?.cgImage else { return parentData }
+
+            let parentPixelW = CGFloat(parentImage.width)
+            let parentPixelH = CGFloat(parentImage.height)
+            let divisions = CGFloat(1 << diff)                       // 2^diff sub-tiles per axis
+
+            let localX = CGFloat(path.x & ((1 << diff) - 1))        // offset within parent
+            let localY = CGFloat(path.y & ((1 << diff) - 1))
+
+            let cropW = parentPixelW / divisions
+            let cropH = parentPixelH / divisions
+            let cropRect = CGRect(
+                x: localX * cropW,
+                y: localY * cropH,
+                width: cropW,
+                height: cropH
+            )
+
+            guard let croppedCG = parentImage.cropping(to: cropRect) else { return parentData }
+
+            // Scale up to full tile size
+            let tileSize = CGSize(width: parentPixelW, height: parentPixelH)
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            let renderer = UIGraphicsImageRenderer(size: tileSize, format: format)
+            let jpegData = renderer.jpegData(withCompressionQuality: 0.8) { ctx in
+                UIImage(cgImage: croppedCG).draw(in: CGRect(origin: .zero, size: tileSize))
+            }
+            return jpegData
         }
     }
 
