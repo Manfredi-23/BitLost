@@ -13,8 +13,8 @@ struct SearchBar: View {
             .font(Theme.mono(15))
             .foregroundStyle(Theme.mocha)
             .focused($isFocused)
-            .onTapGesture {
-                appState.isSearchActive = true
+            .onChange(of: isFocused) { _, focused in
+                appState.isSearchActive = focused
             }
 
             if !appState.searchQuery.isEmpty {

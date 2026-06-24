@@ -25,7 +25,7 @@ struct MainScreen: View {
 
                     ZStack(alignment: .top) {
                         SwisstopoMapView(
-                            blocks: blocks,
+                            blocks: filteredBlocks,
                             amenities: appState.matchedAmenities,
                             selectedClimb: appState.selectedClimb,
                             layer: appState.mapLayer
@@ -58,7 +58,7 @@ struct MainScreen: View {
                         .frame(height: bottomHeight(screenHeight: geo.size.height, bottomInset: bottomInset))
 
                     Spacer()
-                        .frame(height: appState.sheetState == .listOpen ? bottomInset : 4)
+                        .frame(height: appState.sheetState == .collapsed ? 4 : bottomInset)
                 }
 
                 if appState.isSelectionActive {
@@ -70,6 +70,16 @@ struct MainScreen: View {
                 }
             }
             .ignoresSafeArea()
+        }
+    }
+
+    private var filteredBlocks: [Block] {
+        let query = appState.searchQuery.lowercased().trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return Array(blocks) }
+        return blocks.filter { block in
+            if block.name?.lowercased().contains(query) == true { return true }
+            if block.number.lowercased().contains(query) { return true }
+            return block.climbs.contains { $0.name.lowercased().contains(query) }
         }
     }
 
