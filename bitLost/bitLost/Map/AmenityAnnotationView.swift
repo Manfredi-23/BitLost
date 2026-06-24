@@ -16,7 +16,13 @@ class AmenityAnnotationView: MKAnnotationView {
     }
 
     func configure(for type: AmenityType) {
-        image = UIImage(named: type.iconName)?
+        guard let original = UIImage(named: type.iconName) else { return }
+        let targetSize = CGSize(width: 28, height: 28)
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+        let resized = renderer.image { _ in
+            original.draw(in: CGRect(origin: .zero, size: targetSize))
+        }
+        image = resized
             .withRenderingMode(.alwaysTemplate)
             .withTintColor(UIColor(red: 0.212, green: 0.173, blue: 0.157, alpha: 1))
     }

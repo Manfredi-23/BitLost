@@ -27,7 +27,7 @@ struct SwisstopoMapView: UIViewRepresentable {
 
         let boundaryRegion = MKCoordinateRegion(center: chironico, latitudinalMeters: 10000, longitudinalMeters: 10000)
         mapView.setCameraBoundary(MKMapView.CameraBoundary(coordinateRegion: boundaryRegion), animated: false)
-        mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 200, maxCenterCoordinateDistance: 20000), animated: false)
+        mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 300, maxCenterCoordinateDistance: 20000), animated: false)
 
         return mapView
     }
@@ -56,7 +56,13 @@ struct SwisstopoMapView: UIViewRepresentable {
                 let annotation = BlockAnnotation()
                 annotation.blockId = block.id
                 annotation.blockNumber = block.number
-                annotation.title = block.name ?? "Block \(block.number)"
+                let climbs = block.climbs.sorted { $0.name < $1.name }
+                annotation.climbNames = climbs.map { $0.name }
+                let climbSummary = climbs.prefix(4).map { "\($0.name) (\($0.grade))" }.joined(separator: ", ")
+                annotation.title = "Block \(block.number)"
+                annotation.subtitle = climbs.count > 4
+                    ? "\(climbSummary) +\(climbs.count - 4) more"
+                    : climbSummary
                 annotation.coordinate = CLLocationCoordinate2D(latitude: block.latitude, longitude: block.longitude)
                 uiView.addAnnotation(annotation)
             }
@@ -86,8 +92,9 @@ struct SwisstopoMapView: UIViewRepresentable {
         let template = "https://wmts.geo.admin.ch/1.0.0/\(layerId)/default/current/3857/{z}/{x}/{y}.jpeg"
         let overlay = MKTileOverlay(urlTemplate: template)
         overlay.canReplaceMapContent = true
-        overlay.maximumZ = 18
         overlay.minimumZ = 7
+        let isAerial = layerId == MapLayer.aerial.rawValue
+        overlay.maximumZ = isAerial ? 20 : 17
         mapView.addOverlay(overlay, level: .aboveLabels)
     }
 
