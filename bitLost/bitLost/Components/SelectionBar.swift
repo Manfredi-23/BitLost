@@ -56,9 +56,13 @@ struct SelectionBar: View {
                     }
             )
             .transition(
-                .move(edge: .bottom)
-                .combined(with: .opacity)
-                .combined(with: .scale(scale: 0.95, anchor: .bottom))
+                .asymmetric(
+                    insertion: .move(edge: .bottom)
+                        .combined(with: .opacity)
+                        .combined(with: .scale(scale: 0.9, anchor: .bottom)),
+                    removal: .move(edge: .bottom)
+                        .combined(with: .opacity)
+                )
             )
         }
     }

@@ -47,7 +47,7 @@ struct SplashScreen: View {
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
-                    Text("Made with tendon pain by Racconnsthaus")
+                    Text("A Racconnsthaus production — no raccoons were harmed")
                         .font(Theme.mono(9))
                         .foregroundStyle(Theme.mocha.opacity(0.2))
                 }

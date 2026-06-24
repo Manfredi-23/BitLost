@@ -111,7 +111,7 @@ struct MainScreen: View {
         case .menu:
             return 44 + Theme.menuBarHeight
         case .listOpen:
-            return screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset
+            return max(44, screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset)
         }
     }
 
