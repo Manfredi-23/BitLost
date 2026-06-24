@@ -9,7 +9,7 @@ class BlockAnnotationView: MKAnnotationView {
         clusteringIdentifier = "block-cluster"
         collisionMode = .circle
         displayPriority = .defaultHigh
-        canShowCallout = true
+        canShowCallout = false
         frame = CGRect(x: 0, y: 0, width: 24, height: 24)
         backgroundColor = .clear
         image = Self.starImage(size: 24)

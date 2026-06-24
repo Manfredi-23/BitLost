@@ -38,6 +38,8 @@ final class AppState {
     var selectedClimb: Climb? = nil
     var isSelectionActive: Bool { selectedClimb != nil }
 
+    var tappedBlock: Block? = nil
+
     var sortOrder: ClimbSortOrder = .alphabetical
 
     func revealMenu() {
@@ -50,11 +52,13 @@ final class AppState {
         withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
             sheetState = .collapsed
             activeTab = nil
+            tappedBlock = nil
         }
     }
 
     func selectTab(_ tab: TabSelection) {
         withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+            tappedBlock = nil
             if activeTab == tab {
                 activeTab = nil
                 sheetState = .menu
@@ -68,8 +72,18 @@ final class AppState {
     func selectClimb(_ climb: Climb) {
         withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
             selectedClimb = climb
+            tappedBlock = nil
             sheetState = .collapsed
             activeTab = nil
+        }
+    }
+
+    func selectBlock(_ block: Block) {
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+            selectedClimb = nil
+            tappedBlock = block
+            activeTab = nil
+            sheetState = .listOpen
         }
     }
 

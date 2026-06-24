@@ -6,6 +6,7 @@ struct SwisstopoMapView: UIViewRepresentable {
     var amenities: [AmenityPin]
     var selectedClimb: Climb?
     var layer: MapLayer
+    var onBlockTapped: ((UUID) -> Void)?
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -33,6 +34,8 @@ struct SwisstopoMapView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: MKMapView, context: Context) {
+        context.coordinator.onBlockTapped = onBlockTapped
+
         if context.coordinator.currentLayerId != layer.rawValue {
             uiView.removeOverlays(uiView.overlays.filter { $0 is MKTileOverlay })
             addTileOverlay(to: uiView, layerId: layer.rawValue)
@@ -100,6 +103,7 @@ struct SwisstopoMapView: UIViewRepresentable {
 
     class Coordinator: NSObject, MKMapViewDelegate {
         var currentLayerId: String = MapLayer.base.rawValue
+        var onBlockTapped: ((UUID) -> Void)?
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             if let tileOverlay = overlay as? MKTileOverlay {
@@ -140,6 +144,12 @@ struct SwisstopoMapView: UIViewRepresentable {
         }
 
         func mapView(_ mapView: MKMapView, didSelect annotation: MKAnnotation) {
+            if let blockAnnotation = annotation as? BlockAnnotation, let blockId = blockAnnotation.blockId {
+                onBlockTapped?(blockId)
+                mapView.deselectAnnotation(blockAnnotation, animated: false)
+                return
+            }
+
             if let cluster = annotation as? MKClusterAnnotation {
                 let region = MKCoordinateRegion(
                     center: cluster.coordinate,

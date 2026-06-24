@@ -28,7 +28,15 @@ struct MainScreen: View {
                             blocks: filteredBlocks,
                             amenities: appState.matchedAmenities,
                             selectedClimb: appState.selectedClimb,
-                            layer: appState.mapLayer
+                            layer: appState.mapLayer,
+                            onBlockTapped: { blockId in
+                                guard let block = blocks.first(where: { $0.id == blockId }) else { return }
+                                if block.climbs.count == 1, let climb = block.climbs.first {
+                                    appState.selectClimb(climb)
+                                } else {
+                                    appState.selectBlock(block)
+                                }
+                            }
                         )
                         .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
 
@@ -115,7 +123,10 @@ struct MainScreen: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 
-            if let tab = appState.activeTab {
+            if let block = appState.tappedBlock {
+                BlockClimbsView(appState: appState, block: block)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else if let tab = appState.activeTab {
                 tabContent(for: tab)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -142,6 +153,7 @@ struct MainScreen: View {
                 switch appState.sheetState {
                 case .listOpen:
                     appState.activeTab = nil
+                    appState.tappedBlock = nil
                     appState.sheetState = .menu
                 case .menu:
                     appState.collapse()
