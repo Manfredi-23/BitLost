@@ -42,10 +42,16 @@ struct SplashScreen: View {
 
                 Spacer()
 
-                Text("v2.2 — still figuring things out")
-                    .font(Theme.mono(10))
-                    .foregroundStyle(Theme.mocha.opacity(0.25))
-                    .padding(.bottom, 24)
+                VStack(spacing: 4) {
+                    Text("v2.2 — still figuring things out")
+                        .font(Theme.mono(10))
+                        .foregroundStyle(Theme.mocha.opacity(0.25))
+
+                    Text("Made with tendon pain by Racconnsthaus")
+                        .font(Theme.mono(9))
+                        .foregroundStyle(Theme.mocha.opacity(0.2))
+                }
+                .padding(.bottom, 24)
             }
         }
         .onAppear {
@@ -123,7 +129,7 @@ struct SplashScreen: View {
 
             Picker("Area", selection: $selectedAreaIndex) {
                 ForEach(0..<BoulderingArea.all.count, id: \.self) { i in
-                    Text(BoulderingArea.all[i].name.uppercased())
+                    Text(BoulderingArea.all[i].name)
                         .font(Theme.mono(20, weight: .bold))
                         .foregroundStyle(Theme.mocha)
                         .tag(i)
@@ -140,7 +146,7 @@ struct SplashScreen: View {
                 }
             } label: {
                 Text("LET'S GO")
-                    .font(Theme.mono(14, weight: .bold))
+                    .font(Theme.ojuju(18))
                     .foregroundStyle(Theme.chartreuse)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)

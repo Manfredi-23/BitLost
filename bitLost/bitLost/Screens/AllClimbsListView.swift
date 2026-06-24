@@ -5,14 +5,18 @@ struct AllClimbsListView: View {
     @Bindable var appState: AppState
     @Query var allClimbs: [Climb]
 
+    private var regionClimbs: [Climb] {
+        allClimbs.filter { $0.block?.region == appState.selectedArea.id }
+    }
+
     var sortedClimbs: [Climb] {
         switch appState.sortOrder {
         case .alphabetical:
-            return allClimbs.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+            return regionClimbs.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
         case .gradeAscending:
-            return allClimbs.sorted { $0.grade.localizedCompare($1.grade) == .orderedAscending }
+            return regionClimbs.sorted { $0.grade.localizedCompare($1.grade) == .orderedAscending }
         case .gradeDescending:
-            return allClimbs.sorted { $0.grade.localizedCompare($1.grade) == .orderedDescending }
+            return regionClimbs.sorted { $0.grade.localizedCompare($1.grade) == .orderedDescending }
         }
     }
 
