@@ -25,6 +25,8 @@ struct SearchBar: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Theme.mocha.opacity(0.6))
                 }
+                .buttonStyle(ScaleButtonStyle())
+                .transition(.scale.combined(with: .opacity))
             } else {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(Theme.mocha.opacity(0.6))

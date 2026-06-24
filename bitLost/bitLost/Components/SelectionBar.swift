@@ -32,11 +32,13 @@ struct SelectionBar: View {
                         .foregroundStyle(Theme.chartreuse)
                         .frame(width: 32, height: 32)
                 }
+                .buttonStyle(ScaleButtonStyle())
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 14)
             .background(Theme.mocha)
             .clipShape(RoundedRectangle(cornerRadius: 16))
+            .shadow(color: Theme.mocha.opacity(0.3), radius: 12, y: 4)
             .padding(.horizontal, 24)
             .offset(y: max(0, dragOffset))
             .gesture(
@@ -48,12 +50,16 @@ struct SelectionBar: View {
                         if value.translation.height > 60 {
                             appState.dismissSelection()
                         }
-                        withAnimation {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                             dragOffset = 0
                         }
                     }
             )
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .transition(
+                .move(edge: .bottom)
+                .combined(with: .opacity)
+                .combined(with: .scale(scale: 0.95, anchor: .bottom))
+            )
         }
     }
 }
