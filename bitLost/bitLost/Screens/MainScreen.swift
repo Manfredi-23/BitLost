@@ -8,56 +8,148 @@ struct MainScreen: View {
     var body: some View {
         GeometryReader { geo in
             let topInset = geo.safeAreaInsets.top
+            let bottomInset = geo.safeAreaInsets.bottom
 
-            ZStack(alignment: .bottom) {
+            ZStack {
                 Theme.chartreuse
                     .ignoresSafeArea()
 
-                SwisstopoMapView(
-                    blocks: blocks,
-                    amenities: appState.matchedAmenities,
-                    selectedClimb: appState.selectedClimb,
-                    layer: appState.mapLayer
-                )
-                .ignoresSafeArea(edges: .top)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
-                .padding(.horizontal, 8)
-
                 VStack(spacing: 0) {
-                    SearchBar(appState: appState)
-                        .padding(.top, topInset + 8)
-                    Spacer()
-                    HStack {
-                        Spacer()
-                        Text("© swisstopo")
-                            .font(Theme.mono(10))
-                            .foregroundStyle(Theme.mocha)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(.ultraThinMaterial)
-                            .clipShape(RoundedRectangle(cornerRadius: 4))
-                            .padding(.trailing, 16)
-                            .padding(.bottom, 8)
-                    }
-                }
-                .ignoresSafeArea(edges: .top)
+                    Spacer().frame(height: topInset)
 
-                BottomSheet(appState: appState) {
-                    VStack(spacing: 0) {
-                        MenuBar(appState: appState)
+                    Image("logo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 28)
+                        .padding(.vertical, 6)
 
-                        if let tab = appState.activeTab {
-                            tabContent(for: tab)
+                    ZStack(alignment: .top) {
+                        SwisstopoMapView(
+                            blocks: blocks,
+                            amenities: appState.matchedAmenities,
+                            selectedClimb: appState.selectedClimb,
+                            layer: appState.mapLayer
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
+
+                        SearchBar(appState: appState)
+                            .padding(.top, 8)
+
+                        VStack {
+                            Spacer()
+                            HStack {
+                                Spacer()
+                                Text("© swisstopo")
+                                    .font(Theme.mono(10))
+                                    .foregroundStyle(Theme.mocha)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(.ultraThinMaterial)
+                                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                                    .padding(.trailing, 8)
+                                    .padding(.bottom, 8)
+                            }
                         }
                     }
+                    .padding(.horizontal, 8)
+                    .frame(maxHeight: .infinity)
+
+                    bottomSection
+                        .frame(height: bottomHeight(screenHeight: geo.size.height, bottomInset: bottomInset))
+
+                    Spacer().frame(height: bottomInset)
                 }
 
                 if appState.isSelectionActive {
-                    SelectionBar(appState: appState)
-                        .padding(.bottom, 8)
+                    VStack {
+                        Spacer()
+                        SelectionBar(appState: appState)
+                            .padding(.bottom, bottomInset + 8)
+                    }
                 }
             }
             .ignoresSafeArea()
+        }
+    }
+
+    private func bottomHeight(screenHeight: CGFloat, bottomInset: CGFloat) -> CGFloat {
+        switch appState.sheetState {
+        case .collapsed:
+            return 44
+        case .menu:
+            return 44 + Theme.menuBarHeight
+        case .listOpen:
+            return screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset
+        }
+    }
+
+    @State private var dragOffset: CGFloat = 0
+
+    private var bottomSection: some View {
+        VStack(spacing: 0) {
+            ChevronHint(pointsUp: appState.sheetState == .collapsed)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    if appState.sheetState == .collapsed {
+                        appState.revealMenu()
+                    } else {
+                        appState.collapse()
+                    }
+                }
+
+            if appState.sheetState != .collapsed {
+                MenuBar(appState: appState)
+                    .overlay(alignment: .bottom) {
+                        Rectangle()
+                            .fill(Theme.mocha)
+                            .frame(height: 2)
+                    }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
+            if let tab = appState.activeTab {
+                tabContent(for: tab)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .offset(y: dragOffset)
+        .gesture(
+            DragGesture()
+                .onChanged { value in
+                    dragOffset = value.translation.height
+                }
+                .onEnded { value in
+                    handleDragEnd(translation: value.translation.height, velocity: value.predictedEndTranslation.height)
+                }
+        )
+    }
+
+    private func handleDragEnd(translation: CGFloat, velocity: CGFloat) {
+        let threshold: CGFloat = 80
+
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+            dragOffset = 0
+
+            if translation > threshold || velocity > 500 {
+                switch appState.sheetState {
+                case .listOpen:
+                    appState.activeTab = nil
+                    appState.sheetState = .menu
+                case .menu:
+                    appState.collapse()
+                case .collapsed:
+                    break
+                }
+            } else if translation < -threshold || velocity < -500 {
+                switch appState.sheetState {
+                case .collapsed:
+                    appState.revealMenu()
+                case .menu, .listOpen:
+                    break
+                }
+            }
         }
     }
 
