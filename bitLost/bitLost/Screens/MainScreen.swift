@@ -64,7 +64,7 @@ struct MainScreen: View {
                     VStack {
                         Spacer()
                         SelectionBar(appState: appState)
-                            .padding(.bottom, bottomInset + 16)
+                            .padding(.bottom, bottomInset + 52)
                     }
                 }
             }
@@ -101,11 +101,6 @@ struct MainScreen: View {
 
             if appState.sheetState != .collapsed {
                 MenuBar(appState: appState)
-                    .overlay(alignment: .bottom) {
-                        Rectangle()
-                            .fill(Theme.mocha)
-                            .frame(height: 2)
-                    }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 
