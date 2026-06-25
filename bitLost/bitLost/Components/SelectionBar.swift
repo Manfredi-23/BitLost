@@ -14,6 +14,12 @@ struct SelectionBar: View {
                             .font(Theme.mono(16, weight: .bold))
                             .foregroundStyle(Theme.chartreuse)
 
+                        if !climb.isVerified {
+                            Image(systemName: "questionmark.diamond")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Theme.chartreuse.opacity(0.4))
+                        }
+
                         if climb.isSent {
                             Image(systemName: "checkmark.seal.fill")
                                 .font(.system(size: 12))

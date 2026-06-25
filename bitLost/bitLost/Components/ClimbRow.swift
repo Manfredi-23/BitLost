@@ -22,6 +22,12 @@ struct ClimbRow: View {
 
             Spacer()
 
+            if !climb.isVerified {
+                Image(systemName: "questionmark.diamond")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.mocha.opacity(0.3))
+            }
+
             if climb.isSent {
                 Image(systemName: "checkmark.seal.fill")
                     .font(.system(size: 12))
@@ -48,7 +54,7 @@ struct ClimbRow: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(Theme.chartreuse)
-        .opacity(appeared ? 1 : 0)
+        .opacity(appeared ? (climb.isVerified ? 1 : 0.6) : 0)
         .offset(x: appeared ? 0 : 12)
         .onAppear {
             withAnimation(.easeOut(duration: 0.25)) {

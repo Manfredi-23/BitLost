@@ -44,7 +44,8 @@ struct SeedData {
                 blockCache[blockKey] = block
             }
 
-            let climb = Climb(name: climbName, grade: grade)
+            let verified = fields.count > 6 ? fields[6].lowercased() != "false" : true
+            let climb = Climb(name: climbName, grade: grade, isVerified: verified)
             climb.block = blockCache[blockKey]
             context.insert(climb)
         }

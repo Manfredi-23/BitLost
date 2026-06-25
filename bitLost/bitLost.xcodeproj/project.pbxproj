@@ -45,6 +45,7 @@
 		B1000001000000000000001A /* climbs.csv in Resources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000001A /* climbs.csv */; };
 		D10000010000000000000001 /* BoulderingArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000001 /* BoulderingArea.swift */; };
 		D10000010000000000000002 /* climbs_murgtal.csv in Resources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* climbs_murgtal.csv */; };
+		G10000010000000000000001 /* climbs_cresciano.csv in Resources */ = {isa = PBXBuildFile; fileRef = G10000020000000000000001 /* climbs_cresciano.csv */; };
 		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 /* End PBXBuildFile section */
 
@@ -89,6 +90,7 @@
 		B1000002000000000000001A /* climbs.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs.csv; sourceTree = "<group>"; };
 		D10000020000000000000001 /* BoulderingArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoulderingArea.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* climbs_murgtal.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_murgtal.csv; sourceTree = "<group>"; };
+		G10000020000000000000001 /* climbs_cresciano.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_cresciano.csv; sourceTree = "<group>"; };
 		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -208,6 +210,7 @@
 				B10000020000000000000019 /* IBMPlexMono-Bold.ttf */,
 				B1000002000000000000001A /* climbs.csv */,
 				D10000020000000000000002 /* climbs_murgtal.csv */,
+				G10000020000000000000001 /* climbs_cresciano.csv */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -277,6 +280,7 @@
 				B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */,
 				B1000001000000000000001A /* climbs.csv in Resources */,
 				D10000010000000000000002 /* climbs_murgtal.csv in Resources */,
+				G10000010000000000000001 /* climbs_cresciano.csv in Resources */,
 				C1000001000000000000001C /* BitLost_app-icon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
