@@ -53,5 +53,25 @@ struct BoulderingArea: Identifiable, Equatable {
         cameraBoundary: 6000
     )
 
-    static let all: [BoulderingArea] = [.chironico, .cresciano, .gotthard, .murgtal]
+    static let brione = BoulderingArea(
+        id: "brione",
+        name: "Brione",
+        tagline: "665 problems in the Valle Verzasca.\nBring tape. And humility.",
+        csvName: "climbs_brione",
+        center: CLLocationCoordinate2D(latitude: 46.2875, longitude: 8.7970),
+        span: 3000,
+        cameraBoundary: 8000
+    )
+
+    static let magicWood = BoulderingArea(
+        id: "magicwood",
+        name: "Magic Wood",
+        tagline: "1,159 problems in the enchanted forest.\nThe magic is mostly bruises.",
+        csvName: "climbs_magicwood",
+        center: CLLocationCoordinate2D(latitude: 46.3355, longitude: 9.2545),
+        span: 3000,
+        cameraBoundary: 8000
+    )
+
+    static let all: [BoulderingArea] = [.brione, .chironico, .cresciano, .gotthard, .magicWood, .murgtal]
 }

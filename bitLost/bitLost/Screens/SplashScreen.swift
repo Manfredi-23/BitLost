@@ -3,7 +3,10 @@ import SwiftUI
 struct SplashScreen: View {
     @State private var selectedAreaIndex = 0
     @State private var hasSelected = false
+    @State private var showDisclaimer = false
+    @State private var disclaimerAccepted = false
     @State private var revealed = false
+    @AppStorage("betaDisclaimerAccepted") private var previouslyAccepted = false
 
     @State private var jitterX: CGFloat = 0
     @State private var jitterY: CGFloat = 0
@@ -41,9 +44,17 @@ struct SplashScreen: View {
     let glitchTick = Timer.publish(every: 2.2, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        if hasSelected {
+        if hasSelected && (previouslyAccepted || disclaimerAccepted) {
             MainScreen(area: BoulderingArea.all[selectedAreaIndex])
                 .transition(.opacity)
+        } else if showDisclaimer {
+            BetaDisclaimerView(accepted: $disclaimerAccepted)
+                .transition(.opacity)
+                .onChange(of: disclaimerAccepted) { _, accepted in
+                    if accepted {
+                        previouslyAccepted = true
+                    }
+                }
         } else {
             splashView
                 .transition(.opacity)
@@ -69,7 +80,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.1 — now tracking your suffering")
+                    Text("v3.4 — 6 areas, still no excuses")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
@@ -168,7 +179,12 @@ struct SplashScreen: View {
 
             Button {
                 withAnimation(.easeInOut(duration: 0.4)) {
-                    hasSelected = true
+                    if previouslyAccepted {
+                        hasSelected = true
+                    } else {
+                        showDisclaimer = true
+                        hasSelected = true
+                    }
                 }
             } label: {
                 Text("LET'S GO")

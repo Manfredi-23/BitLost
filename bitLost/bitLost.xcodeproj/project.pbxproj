@@ -47,6 +47,9 @@
 		D10000010000000000000002 /* climbs_murgtal.csv in Resources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* climbs_murgtal.csv */; };
 		G10000010000000000000001 /* climbs_cresciano.csv in Resources */ = {isa = PBXBuildFile; fileRef = G10000020000000000000001 /* climbs_cresciano.csv */; };
 		H10000010000000000000001 /* climbs_gotthard.csv in Resources */ = {isa = PBXBuildFile; fileRef = H10000020000000000000001 /* climbs_gotthard.csv */; };
+		I10000010000000000000001 /* climbs_brione.csv in Resources */ = {isa = PBXBuildFile; fileRef = I10000020000000000000001 /* climbs_brione.csv */; };
+		J10000010000000000000001 /* climbs_magicwood.csv in Resources */ = {isa = PBXBuildFile; fileRef = J10000020000000000000001 /* climbs_magicwood.csv */; };
+		K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = K10000020000000000000001 /* BetaDisclaimerView.swift */; };
 		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 /* End PBXBuildFile section */
 
@@ -93,6 +96,9 @@
 		D10000020000000000000002 /* climbs_murgtal.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_murgtal.csv; sourceTree = "<group>"; };
 		G10000020000000000000001 /* climbs_cresciano.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_cresciano.csv; sourceTree = "<group>"; };
 		H10000020000000000000001 /* climbs_gotthard.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_gotthard.csv; sourceTree = "<group>"; };
+		I10000020000000000000001 /* climbs_brione.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_brione.csv; sourceTree = "<group>"; };
+		J10000020000000000000001 /* climbs_magicwood.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_magicwood.csv; sourceTree = "<group>"; };
+		K10000020000000000000001 /* BetaDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetaDisclaimerView.swift; sourceTree = "<group>"; };
 		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -200,6 +206,7 @@
 				B10000020000000000000015 /* AllClimbsListView.swift */,
 				B10000020000000000000016 /* UserPlaceholderView.swift */,
 				F10000020000000000000004 /* UserProfileView.swift */,
+				K10000020000000000000001 /* BetaDisclaimerView.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -214,6 +221,8 @@
 				D10000020000000000000002 /* climbs_murgtal.csv */,
 				G10000020000000000000001 /* climbs_cresciano.csv */,
 				H10000020000000000000001 /* climbs_gotthard.csv */,
+				I10000020000000000000001 /* climbs_brione.csv */,
+				J10000020000000000000001 /* climbs_magicwood.csv */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -285,6 +294,8 @@
 				D10000010000000000000002 /* climbs_murgtal.csv in Resources */,
 				G10000010000000000000001 /* climbs_cresciano.csv in Resources */,
 				H10000010000000000000001 /* climbs_gotthard.csv in Resources */,
+				I10000010000000000000001 /* climbs_brione.csv in Resources */,
+				J10000010000000000000001 /* climbs_magicwood.csv in Resources */,
 				C1000001000000000000001C /* BitLost_app-icon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -325,6 +336,7 @@
 				F10000010000000000000002 /* LogAscentSheet.swift in Sources */,
 				F10000010000000000000003 /* GradePyramid.swift in Sources */,
 				F10000010000000000000004 /* UserProfileView.swift in Sources */,
+				K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
