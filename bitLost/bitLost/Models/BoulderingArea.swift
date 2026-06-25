@@ -43,5 +43,15 @@ struct BoulderingArea: Identifiable, Equatable {
         cameraBoundary: 8000
     )
 
-    static let all: [BoulderingArea] = [.chironico, .cresciano, .murgtal]
+    static let gotthard = BoulderingArea(
+        id: "gotthard",
+        name: "Gotthard",
+        tagline: "478 problems at the pass.\nAltitude is not an excuse.",
+        csvName: "climbs_gotthard",
+        center: CLLocationCoordinate2D(latitude: 46.5595, longitude: 8.5571),
+        span: 2500,
+        cameraBoundary: 6000
+    )
+
+    static let all: [BoulderingArea] = [.chironico, .cresciano, .gotthard, .murgtal]
 }
