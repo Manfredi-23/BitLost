@@ -19,6 +19,17 @@ class BlockAnnotationView: MKAnnotationView {
         fatalError("init(coder:) not implemented")
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        clusteringIdentifier = "block-cluster"
+    }
+
+    override func prepareForDisplay() {
+        super.prepareForDisplay()
+        alpha = 0
+        UIView.animate(withDuration: 0.2) { self.alpha = 1 }
+    }
+
     static func diamondImage(size: CGFloat) -> UIImage {
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: size, height: size))
         return renderer.image { _ in

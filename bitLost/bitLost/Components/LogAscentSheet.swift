@@ -3,13 +3,25 @@ import SwiftData
 
 struct LogAscentSheet: View {
     let climb: Climb
+    var existingAscent: Ascent?
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
 
-    @State private var style: SendStyle = .redpoint
-    @State private var attempts: Int = 1
-    @State private var notes: String = ""
-    @State private var date: Date = .now
+    @State private var style: SendStyle
+    @State private var attempts: Int
+    @State private var notes: String
+    @State private var date: Date
+
+    private var isEditing: Bool { existingAscent != nil }
+
+    init(climb: Climb, ascent: Ascent? = nil) {
+        self.climb = climb
+        self.existingAscent = ascent
+        _style = State(initialValue: ascent?.sendStyle ?? .redpoint)
+        _attempts = State(initialValue: ascent?.attempts ?? 1)
+        _notes = State(initialValue: ascent?.notes ?? "")
+        _date = State(initialValue: ascent?.date ?? .now)
+    }
 
     var body: some View {
         NavigationStack {
@@ -130,9 +142,9 @@ struct LogAscentSheet: View {
                         .padding(.horizontal, 24)
 
                         Button {
-                            logAscent()
+                            saveAscent()
                         } label: {
-                            Text("LOG IT")
+                            Text(isEditing ? "UPDATE" : "LOG IT")
                                 .font(Theme.ojuju(18))
                                 .foregroundStyle(Theme.chartreuse)
                                 .frame(maxWidth: .infinity)
@@ -162,10 +174,17 @@ struct LogAscentSheet: View {
         }
     }
 
-    private func logAscent() {
-        let ascent = Ascent(date: date, style: style, attempts: attempts, notes: notes)
-        ascent.climb = climb
-        context.insert(ascent)
+    private func saveAscent() {
+        if let existing = existingAscent {
+            existing.sendStyle = style
+            existing.attempts = attempts
+            existing.notes = notes
+            existing.date = date
+        } else {
+            let ascent = Ascent(date: date, style: style, attempts: attempts, notes: notes)
+            ascent.climb = climb
+            context.insert(ascent)
+        }
         dismiss()
     }
 }

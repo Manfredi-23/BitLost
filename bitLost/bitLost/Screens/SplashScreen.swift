@@ -11,6 +11,32 @@ struct SplashScreen: View {
     @State private var glitchOpacity: Double = 1
     @State private var ghostOffset: CGFloat = 0
 
+    private static let taglines = [
+        "Where would you like to be humbled today?",
+        "Find somewhere beautiful to lose skin (and dignity).",
+        "Your next problem is probably nearby.",
+        "Where shall we overestimate ourselves today?",
+        "Locate the nearest humbling experience.",
+        "Find a rock that looks easier in photographs.",
+        "Choose a place to question your grade.",
+        "Something nearby is about to feel impossible.",
+        "Select an elegant way to fall off.",
+        "Go outdoors. Make a small, well-documented mistake.",
+        "Locate a practical reason to buy tape.",
+        "You could have been having brunch…",
+        "Padel was so bad, huh?",
+        "What are we running from today?",
+        "Where are we hiding from responsibilities?",
+        "You can't climb it if you can't find it.",
+        "Today's character-building event starts here.",
+        "Find a reason your shoes are suddenly the problem.",
+        "Find a place to improve your relationship with failure.",
+        "Maybe today is the day. Statistically, probably not.",
+        "Go validate your shoe purchase.",
+    ]
+
+    @State private var tagline = Self.taglines.randomElement()!
+
     let jitterTick = Timer.publish(every: 0.07, on: .main, in: .common).autoconnect()
     let glitchTick = Timer.publish(every: 2.2, on: .main, in: .common).autoconnect()
 
@@ -43,7 +69,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.0 — now tracking your suffering")
+                    Text("v3.1 — now tracking your suffering")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
@@ -121,7 +147,7 @@ struct SplashScreen: View {
 
     private var pickerContent: some View {
         VStack(spacing: 0) {
-            Text("Where do you want to be humbled today?")
+            Text(tagline)
                 .font(Theme.mono(12))
                 .foregroundStyle(Theme.mocha.opacity(0.5))
                 .multilineTextAlignment(.center)

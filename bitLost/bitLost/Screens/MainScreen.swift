@@ -115,6 +115,7 @@ struct MainScreen: View {
     }
 
     @State private var dragOffset: CGFloat = 0
+    @State private var climbToLog: Climb?
 
     private var bottomSection: some View {
         VStack(spacing: 0) {
@@ -221,6 +222,14 @@ struct MainScreen: View {
                             }
                             .tint(Theme.mocha)
                         }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button {
+                                climbToLog = climb
+                            } label: {
+                                Image(systemName: "checkmark")
+                            }
+                            .tint(Theme.mocha)
+                        }
                 }
             }
             .listStyle(.plain)
@@ -228,5 +237,9 @@ struct MainScreen: View {
             .background(Theme.chartreuse)
         }
         .background(Theme.chartreuse)
+        .sheet(item: $climbToLog) { climb in
+            LogAscentSheet(climb: climb)
+                .presentationDetents([.medium])
+        }
     }
 }

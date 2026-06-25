@@ -65,6 +65,7 @@ struct SwisstopoMapView: UIViewRepresentable {
 
         if existingBlockIds != targetIds {
             uiView.removeAnnotations(existingBlocks)
+            var newAnnotations: [BlockAnnotation] = []
             for block in targetBlocks {
                 let annotation = BlockAnnotation()
                 annotation.blockId = block.id
@@ -77,8 +78,9 @@ struct SwisstopoMapView: UIViewRepresentable {
                     ? "\(climbSummary) +\(climbs.count - 4) more"
                     : climbSummary
                 annotation.coordinate = CLLocationCoordinate2D(latitude: block.latitude, longitude: block.longitude)
-                uiView.addAnnotation(annotation)
+                newAnnotations.append(annotation)
             }
+            uiView.addAnnotations(newAnnotations)
         }
 
         let existingAmenities = uiView.annotations.compactMap { $0 as? AmenityAnnotation }
@@ -233,6 +235,13 @@ struct SwisstopoMapView: UIViewRepresentable {
 
         func mapView(_ mapView: MKMapView, clusterAnnotationForMemberAnnotations memberAnnotations: [MKAnnotation]) -> MKClusterAnnotation {
             MKClusterAnnotation(memberAnnotations: memberAnnotations)
+        }
+
+        func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
+            for annotation in mapView.annotations {
+                guard let view = mapView.view(for: annotation) as? BlockAnnotationView else { continue }
+                view.clusteringIdentifier = "block-cluster"
+            }
         }
 
         func mapView(_ mapView: MKMapView, didSelect annotation: MKAnnotation) {

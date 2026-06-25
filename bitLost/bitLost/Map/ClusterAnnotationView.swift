@@ -15,6 +15,12 @@ class ClusterAnnotationView: MKAnnotationView {
         fatalError("init(coder:) not implemented")
     }
 
+    override func prepareForDisplay() {
+        super.prepareForDisplay()
+        alpha = 0
+        UIView.animate(withDuration: 0.2) { self.alpha = 1 }
+    }
+
     override var annotation: MKAnnotation? {
         didSet { update() }
     }

@@ -3,8 +3,11 @@ import SwiftData
 
 struct UserProfileView: View {
     @Bindable var appState: AppState
+    @Environment(\.modelContext) private var context
     @Query(sort: \Ascent.date, order: .reverse) var allAscents: [Ascent]
     @Query var allClimbs: [Climb]
+
+    @State private var ascentToEdit: Ascent?
 
     private var regionAscents: [Ascent] {
         allAscents.filter { $0.climb?.block?.region == appState.selectedArea.id }
@@ -33,8 +36,13 @@ struct UserProfileView: View {
         regionAscents.filter { $0.sendStyle == .flash }.count
     }
 
-    private var recentAscents: [Ascent] {
-        Array(regionAscents.prefix(8))
+    private var sessionGroups: [(date: Date, ascents: [Ascent])] {
+        let grouped = Dictionary(grouping: regionAscents) { ascent in
+            Calendar.current.startOfDay(for: ascent.date)
+        }
+        return grouped
+            .sorted { $0.key > $1.key }
+            .map { (date: $0.key, ascents: $0.value) }
     }
 
     var body: some View {
@@ -48,13 +56,19 @@ struct UserProfileView: View {
                     VStack(spacing: 20) {
                         statsGrid
                         pyramidSection
-                        recentSection
+                        sessionsSection
                     }
                     .padding(.vertical, 16)
                 }
             }
         }
         .background(Theme.chartreuse)
+        .sheet(item: $ascentToEdit) { ascent in
+            if let climb = ascent.climb {
+                LogAscentSheet(climb: climb, ascent: ascent)
+                    .presentationDetents([.medium])
+            }
+        }
     }
 
     private var emptyState: some View {
@@ -128,17 +142,44 @@ struct UserProfileView: View {
         }
     }
 
-    private var recentSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("RECENT")
+    private var sessionsSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("SESSIONS")
                 .font(Theme.mono(11, weight: .bold))
                 .foregroundStyle(Theme.mocha.opacity(0.5))
                 .padding(.horizontal, 16)
 
-            ForEach(recentAscents) { ascent in
+            ForEach(sessionGroups, id: \.date) { group in
+                sessionCard(group)
+            }
+        }
+    }
+
+    private func sessionCard(_ group: (date: Date, ascents: [Ascent])) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(group.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                    .font(Theme.mono(12, weight: .bold))
+                    .foregroundStyle(Theme.mocha)
+
+                Spacer()
+
+                Text("\(group.ascents.count) send\(group.ascents.count == 1 ? "" : "s")")
+                    .font(Theme.mono(11))
+                    .foregroundStyle(Theme.mocha.opacity(0.5))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+
+            ForEach(group.ascents) { ascent in
                 ascentRow(ascent)
             }
         }
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Theme.mocha.opacity(0.04))
+        )
+        .padding(.horizontal, 12)
     }
 
     private func ascentRow(_ ascent: Ascent) -> some View {
@@ -154,7 +195,7 @@ struct UserProfileView: View {
                     .foregroundStyle(Theme.mocha)
                     .lineLimit(1)
 
-                Text("\(ascent.climb?.grade ?? "–") · \(ascent.date.formatted(.dateTime.month(.abbreviated).day()))")
+                Text(ascent.climb?.grade ?? "–")
                     .font(Theme.mono(11))
                     .foregroundStyle(Theme.mocha.opacity(0.5))
             }
@@ -166,8 +207,31 @@ struct UserProfileView: View {
                     .font(Theme.mono(12))
                     .foregroundStyle(Theme.mocha.opacity(0.4))
             }
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 10))
+                .foregroundStyle(Theme.mocha.opacity(0.25))
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 6)
+        .padding(.vertical, 8)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            ascentToEdit = ascent
+        }
+        .contextMenu {
+            Button(role: .destructive) {
+                withAnimation {
+                    context.delete(ascent)
+                }
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+
+            Button {
+                ascentToEdit = ascent
+            } label: {
+                Label("Edit", systemImage: "pencil")
+            }
+        }
     }
 }

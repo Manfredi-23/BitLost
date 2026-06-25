@@ -4,6 +4,7 @@ import SwiftData
 struct AllClimbsListView: View {
     @Bindable var appState: AppState
     @Query var allClimbs: [Climb]
+    @State private var climbToLog: Climb?
 
     private var regionClimbs: [Climb] {
         allClimbs.filter { $0.block?.region == appState.selectedArea.id }
@@ -71,6 +72,14 @@ struct AllClimbsListView: View {
                             }
                             .tint(Theme.mocha)
                         }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button {
+                                climbToLog = climb
+                            } label: {
+                                Image(systemName: "checkmark")
+                            }
+                            .tint(Theme.mocha)
+                        }
                 }
             }
             .listStyle(.plain)
@@ -78,5 +87,9 @@ struct AllClimbsListView: View {
             .background(Theme.chartreuse)
         }
         .background(Theme.chartreuse)
+        .sheet(item: $climbToLog) { climb in
+            LogAscentSheet(climb: climb)
+                .presentationDetents([.medium])
+        }
     }
 }
