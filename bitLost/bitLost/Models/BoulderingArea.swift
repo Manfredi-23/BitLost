@@ -48,7 +48,7 @@ struct BoulderingArea: Identifiable, Equatable {
         name: "Gotthard",
         tagline: "478 problems at the pass.\nAltitude is not an excuse.",
         csvName: "climbs_gotthard",
-        center: CLLocationCoordinate2D(latitude: 46.5595, longitude: 8.5571),
+        center: CLLocationCoordinate2D(latitude: 46.55857, longitude: 8.55474),
         span: 2500,
         cameraBoundary: 6000
     )
@@ -58,9 +58,9 @@ struct BoulderingArea: Identifiable, Equatable {
         name: "Brione",
         tagline: "665 problems in the Valle Verzasca.\nBring tape. And humility.",
         csvName: "climbs_brione",
-        center: CLLocationCoordinate2D(latitude: 46.2875, longitude: 8.7970),
+        center: CLLocationCoordinate2D(latitude: 46.28722, longitude: 8.79685),
         span: 3000,
-        cameraBoundary: 8000
+        cameraBoundary: 14000
     )
 
     static let magicWood = BoulderingArea(
@@ -68,9 +68,9 @@ struct BoulderingArea: Identifiable, Equatable {
         name: "Magic Wood",
         tagline: "1,159 problems in the enchanted forest.\nThe magic is mostly bruises.",
         csvName: "climbs_magicwood",
-        center: CLLocationCoordinate2D(latitude: 46.3355, longitude: 9.2545),
-        span: 3000,
-        cameraBoundary: 8000
+        center: CLLocationCoordinate2D(latitude: 46.56315, longitude: 9.43716),
+        span: 2000,
+        cameraBoundary: 6000
     )
 
     static let all: [BoulderingArea] = [.brione, .chironico, .cresciano, .gotthard, .magicWood, .murgtal]

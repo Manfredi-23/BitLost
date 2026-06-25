@@ -3,15 +3,25 @@ import SwiftData
 
 struct SeedData {
     static func seedIfNeeded(context: ModelContext) {
-        let descriptor = FetchDescriptor<Block>()
-        let existingCount = (try? context.fetchCount(descriptor)) ?? 0
-        guard existingCount == 0 else { return }
+        var didSeed = false
 
+        // Seed per-region so newly added areas load on upgrade, not only on a
+        // fresh install. Each area is checked independently: existing areas keep
+        // their data (and any favorites/ascents), missing areas get imported.
         for area in BoulderingArea.all {
+            let regionID = area.id
+            var descriptor = FetchDescriptor<Block>(predicate: #Predicate { $0.region == regionID })
+            descriptor.fetchLimit = 1
+            let existingCount = (try? context.fetchCount(descriptor)) ?? 0
+            guard existingCount == 0 else { continue }
+
             loadCSV(named: area.csvName, region: area.id, context: context)
+            didSeed = true
         }
 
-        try? context.save()
+        if didSeed {
+            try? context.save()
+        }
     }
 
     private static func loadCSV(named name: String, region: String, context: ModelContext) {
