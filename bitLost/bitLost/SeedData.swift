@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-struct SeedData {
+enum SeedData {
     static func seedIfNeeded(context: ModelContext) {
         var didSeed = false
 

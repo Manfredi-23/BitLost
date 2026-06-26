@@ -80,7 +80,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.5 — now with a blue dot")
+                    Text("v3.6 — tidied up, still messy outside")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
@@ -91,11 +91,10 @@ struct SplashScreen: View {
                 .padding(.bottom, 24)
             }
         }
-        .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
-                    revealed = true
-                }
+        .task {
+            try? await Task.sleep(for: .seconds(1.2))
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                revealed = true
             }
         }
     }

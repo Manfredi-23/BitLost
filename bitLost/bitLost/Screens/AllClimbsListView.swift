@@ -51,7 +51,6 @@ struct AllClimbsListView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
-            .background(Theme.chartreuse)
 
             List {
                 ForEach(sortedClimbs) { climb in
@@ -84,7 +83,6 @@ struct AllClimbsListView: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            .background(Theme.chartreuse)
         }
         .background(Theme.chartreuse)
         .sheet(item: $climbToLog) { climb in

@@ -24,6 +24,6 @@ class AmenityAnnotationView: MKAnnotationView {
         }
         image = resized
             .withRenderingMode(.alwaysTemplate)
-            .withTintColor(UIColor(red: 0.212, green: 0.173, blue: 0.157, alpha: 1))
+            .withTintColor(UIColor(named: "DeepMocha")!)
     }
 }

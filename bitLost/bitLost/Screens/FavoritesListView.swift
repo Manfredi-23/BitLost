@@ -53,7 +53,6 @@ struct FavoritesListView: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                .background(Theme.chartreuse)
             }
         }
         .background(Theme.chartreuse)

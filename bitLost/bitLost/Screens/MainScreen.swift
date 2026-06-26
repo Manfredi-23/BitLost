@@ -159,7 +159,7 @@ struct MainScreen: View {
     private func handleDragEnd(translation: CGFloat, velocity: CGFloat) {
         let threshold: CGFloat = 80
 
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withAnimation(Theme.sheetSpring) {
             dragOffset = 0
 
             if translation > threshold || velocity > 500 {
