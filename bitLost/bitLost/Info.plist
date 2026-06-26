@@ -2,9 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>bitLost needs your location to show where you are on the map.</string>
-	<key>UIAppFonts</key>
+<key>UIAppFonts</key>
 	<array>
 		<string>Ojuju-Bold.ttf</string>
 		<string>IBMPlexMono-Regular.ttf</string>
