@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>BitLost uses your location to show where you are on the map, so you can find your way to the boulders.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Ojuju-Bold.ttf</string>

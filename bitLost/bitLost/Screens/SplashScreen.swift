@@ -80,7 +80,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.4 — 6 areas, still no excuses")
+                    Text("v3.5 — now with a blue dot")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 

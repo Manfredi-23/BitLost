@@ -1,5 +1,6 @@
 import SwiftUI
 import MapKit
+import CoreLocation
 
 struct SwisstopoMapView: UIViewRepresentable {
     var blocks: [Block]
@@ -23,6 +24,8 @@ struct SwisstopoMapView: UIViewRepresentable {
 
         context.coordinator.currentLayerId = layer.rawValue
         context.coordinator.currentAreaId = area.id
+        context.coordinator.requestLocationPermission()
+        mapView.showsUserLocation = true
         addTileOverlay(to: mapView, layerId: layer.rawValue)
 
         let region = MKCoordinateRegion(center: area.center, latitudinalMeters: area.span, longitudinalMeters: area.span)
@@ -202,10 +205,22 @@ struct SwisstopoMapView: UIViewRepresentable {
         }
     }
 
-    class Coordinator: NSObject, MKMapViewDelegate {
+    class Coordinator: NSObject, MKMapViewDelegate, CLLocationManagerDelegate {
         var currentLayerId: String = MapLayer.base.rawValue
         var currentAreaId: String = ""
         var onBlockTapped: ((UUID) -> Void)?
+        private let locationManager = CLLocationManager()
+
+        override init() {
+            super.init()
+            locationManager.delegate = self
+        }
+
+        func requestLocationPermission() {
+            if locationManager.authorizationStatus == .notDetermined {
+                locationManager.requestWhenInUseAuthorization()
+            }
+        }
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             if let tileOverlay = overlay as? MKTileOverlay {
@@ -215,6 +230,8 @@ struct SwisstopoMapView: UIViewRepresentable {
         }
 
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+            if annotation is MKUserLocation { return nil }
+
             if let blockAnnotation = annotation as? BlockAnnotation {
                 return mapView.dequeueReusableAnnotationView(withIdentifier: BlockAnnotationView.reuseIdentifier, for: blockAnnotation) as? BlockAnnotationView
             }
