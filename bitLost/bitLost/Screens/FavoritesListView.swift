@@ -16,11 +16,22 @@ struct FavoritesListView: View {
             SectionTitle(title: "Favorites")
 
             if regionFavorites.isEmpty {
-                Text("No favorites yet. Swipe to add some.")
-                    .font(Theme.mono(14))
-                    .foregroundStyle(Theme.mocha.opacity(0.6))
-                    .padding(24)
-                    .frame(maxWidth: .infinity)
+                VStack(spacing: 12) {
+                    Image(systemName: "bookmark")
+                        .font(.system(size: 28))
+                        .foregroundStyle(Theme.mocha.opacity(0.35))
+
+                    Text("No favorites yet.")
+                        .font(Theme.mono(14, weight: .bold))
+                        .foregroundStyle(Theme.mocha.opacity(0.7))
+
+                    Text("Swipe right on any climb to bookmark it.")
+                        .font(Theme.mono(12))
+                        .foregroundStyle(Theme.mocha.opacity(0.45))
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, 24)
             } else {
                 List {
                     ForEach(regionFavorites) { climb in

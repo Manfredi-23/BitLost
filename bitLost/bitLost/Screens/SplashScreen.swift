@@ -80,7 +80,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.6 — tidied up, still messy outside")
+                    Text("v3.7 — found the missing margins")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 

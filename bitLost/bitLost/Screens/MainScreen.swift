@@ -93,6 +93,10 @@ struct MainScreen: View {
         blocks.filter { $0.region == appState.selectedArea.id }
     }
 
+    private var hasRegionFavorites: Bool {
+        regionBlocks.contains { block in block.climbs.contains(where: { $0.isFavorite }) }
+    }
+
     private var filteredBlocks: [Block] {
         let query = appState.searchQuery.lowercased().trimmingCharacters(in: .whitespaces)
         guard !query.isEmpty else { return regionBlocks }
@@ -110,6 +114,12 @@ struct MainScreen: View {
         case .menu:
             return 44 + Theme.menuBarHeight
         case .listOpen:
+            // An empty favorites list has nothing to fill the tall sheet, which
+            // leaves an awkward void and needlessly shrinks the map. Keep the
+            // sheet compact in that case so the map stays large.
+            if appState.activeTab == .favorites && !hasRegionFavorites {
+                return 44 + Theme.menuBarHeight + 150
+            }
             return max(44, screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset)
         }
     }
