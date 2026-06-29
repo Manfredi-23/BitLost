@@ -1,13 +1,31 @@
 import Foundation
 import SwiftData
 
-struct SeedData {
+enum SeedData {
     static func seedIfNeeded(context: ModelContext) {
-        let descriptor = FetchDescriptor<Block>()
-        let existingCount = (try? context.fetchCount(descriptor)) ?? 0
-        guard existingCount == 0 else { return }
+        var didSeed = false
 
-        guard let url = Bundle.main.url(forResource: "climbs", withExtension: "csv"),
+        // Seed per-region so newly added areas load on upgrade, not only on a
+        // fresh install. Each area is checked independently: existing areas keep
+        // their data (and any favorites/ascents), missing areas get imported.
+        for area in BoulderingArea.all {
+            let regionID = area.id
+            var descriptor = FetchDescriptor<Block>(predicate: #Predicate { $0.region == regionID })
+            descriptor.fetchLimit = 1
+            let existingCount = (try? context.fetchCount(descriptor)) ?? 0
+            guard existingCount == 0 else { continue }
+
+            loadCSV(named: area.csvName, region: area.id, context: context)
+            didSeed = true
+        }
+
+        if didSeed {
+            try? context.save()
+        }
+    }
+
+    private static func loadCSV(named name: String, region: String, context: ModelContext) {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "csv"),
               let content = try? String(contentsOf: url, encoding: .utf8) else {
             return
         }
@@ -28,20 +46,19 @@ struct SeedData {
 
             guard !climbName.isEmpty, !blockNumber.isEmpty, latitude != 0 else { continue }
 
-            let blockKey = "\(blockNumber)_\(latitude)_\(longitude)"
+            let blockKey = "\(region)_\(blockNumber)_\(latitude)_\(longitude)"
 
             if blockCache[blockKey] == nil {
-                let block = Block(number: blockNumber, name: area, latitude: latitude, longitude: longitude)
+                let block = Block(number: blockNumber, name: area, region: region, latitude: latitude, longitude: longitude)
                 context.insert(block)
                 blockCache[blockKey] = block
             }
 
-            let climb = Climb(name: climbName, grade: grade)
+            let verified = fields.count > 6 ? fields[6].lowercased() != "false" : true
+            let climb = Climb(name: climbName, grade: grade, isVerified: verified)
             climb.block = blockCache[blockKey]
             context.insert(climb)
         }
-
-        try? context.save()
     }
 
     private static func parseCSVLine(_ line: String) -> [String] {

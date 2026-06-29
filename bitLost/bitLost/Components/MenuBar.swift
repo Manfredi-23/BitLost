@@ -36,7 +36,10 @@ struct MenuBar: View {
                     Circle()
                         .fill(isActive ? Theme.mocha : Color.clear)
                 )
+                .scaleEffect(isActive ? 1.0 : 0.9)
+                .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isActive)
         }
+        .buttonStyle(ScaleButtonStyle())
     }
 
     private var mapToggle: some View {
@@ -65,6 +68,8 @@ struct MenuBar: View {
                     Capsule()
                         .fill(isActive ? Theme.mocha : Color.clear)
                 )
+                .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isActive)
         }
+        .buttonStyle(ScaleButtonStyle())
     }
 }

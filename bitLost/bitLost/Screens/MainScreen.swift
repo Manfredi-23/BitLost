@@ -2,62 +2,195 @@ import SwiftUI
 import SwiftData
 
 struct MainScreen: View {
+    let area: BoulderingArea
     @State private var appState = AppState()
     @Query var blocks: [Block]
+
+    init(area: BoulderingArea) {
+        self.area = area
+    }
 
     var body: some View {
         GeometryReader { geo in
             let topInset = geo.safeAreaInsets.top
+            let bottomInset = geo.safeAreaInsets.bottom
 
-            ZStack(alignment: .bottom) {
+            ZStack {
                 Theme.chartreuse
                     .ignoresSafeArea()
 
-                SwisstopoMapView(
-                    blocks: blocks,
-                    amenities: appState.matchedAmenities,
-                    selectedClimb: appState.selectedClimb,
-                    layer: appState.mapLayer
-                )
-                .ignoresSafeArea(edges: .top)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
-                .padding(.horizontal, 8)
-
                 VStack(spacing: 0) {
-                    SearchBar(appState: appState)
-                        .padding(.top, topInset + 8)
-                    Spacer()
-                    HStack {
-                        Spacer()
-                        Text("© swisstopo")
-                            .font(Theme.mono(10))
-                            .foregroundStyle(Theme.mocha)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(.ultraThinMaterial)
-                            .clipShape(RoundedRectangle(cornerRadius: 4))
-                            .padding(.trailing, 16)
-                            .padding(.bottom, 8)
-                    }
-                }
-                .ignoresSafeArea(edges: .top)
+                    Spacer().frame(height: topInset)
 
-                BottomSheet(appState: appState) {
-                    VStack(spacing: 0) {
-                        MenuBar(appState: appState)
+                    Image("logo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 28)
+                        .padding(.vertical, 6)
 
-                        if let tab = appState.activeTab {
-                            tabContent(for: tab)
+                    ZStack(alignment: .top) {
+                        SwisstopoMapView(
+                            blocks: filteredBlocks,
+                            amenities: appState.matchedAmenities,
+                            selectedClimb: appState.selectedClimb,
+                            layer: appState.mapLayer,
+                            area: appState.selectedArea,
+                            onBlockTapped: { blockId in
+                                guard let block = blocks.first(where: { $0.id == blockId }) else { return }
+                                if block.climbs.count == 1, let climb = block.climbs.first {
+                                    appState.selectClimb(climb)
+                                } else {
+                                    appState.selectBlock(block)
+                                }
+                            }
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
+
+                        SearchBar(appState: appState)
+                            .padding(.top, 8)
+
+                        VStack {
+                            Spacer()
+
+                            if appState.isSelectionActive {
+                                SelectionBar(appState: appState)
+                                    .padding(.bottom, 12)
+                            }
+
+                            HStack {
+                                Spacer()
+                                Text("© swisstopo")
+                                    .font(Theme.mono(10))
+                                    .foregroundStyle(Theme.mocha)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(.ultraThinMaterial)
+                                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                                    .padding(.trailing, 8)
+                                    .padding(.bottom, 8)
+                            }
                         }
                     }
+                    .padding([.horizontal, .top], 8)
+                    .frame(maxHeight: .infinity)
+
+                    bottomSection
+                        .frame(height: bottomHeight(screenHeight: geo.size.height, bottomInset: bottomInset))
+
+                    Spacer()
+                        .frame(height: appState.sheetState == .collapsed ? 4 : bottomInset)
                 }
 
-                if appState.isSelectionActive {
-                    SelectionBar(appState: appState)
-                        .padding(.bottom, 8)
-                }
             }
             .ignoresSafeArea()
+        }
+        .onAppear {
+            appState.selectedArea = area
+        }
+    }
+
+    private var regionBlocks: [Block] {
+        blocks.filter { $0.region == appState.selectedArea.id }
+    }
+
+    private var hasRegionFavorites: Bool {
+        regionBlocks.contains { block in block.climbs.contains(where: { $0.isFavorite }) }
+    }
+
+    private var filteredBlocks: [Block] {
+        let query = appState.searchQuery.lowercased().trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return regionBlocks }
+        return regionBlocks.filter { block in
+            if block.name?.lowercased().contains(query) == true { return true }
+            if block.number.lowercased().contains(query) { return true }
+            return block.climbs.contains { $0.name.lowercased().contains(query) }
+        }
+    }
+
+    private func bottomHeight(screenHeight: CGFloat, bottomInset: CGFloat) -> CGFloat {
+        switch appState.sheetState {
+        case .collapsed:
+            return 44
+        case .menu:
+            return 44 + Theme.menuBarHeight
+        case .listOpen:
+            // An empty favorites list has nothing to fill the tall sheet, which
+            // leaves an awkward void and needlessly shrinks the map. Keep the
+            // sheet compact in that case so the map stays large.
+            if appState.activeTab == .favorites && !hasRegionFavorites {
+                return 44 + Theme.menuBarHeight + 150
+            }
+            return max(44, screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset)
+        }
+    }
+
+    @State private var dragOffset: CGFloat = 0
+    @State private var climbToLog: Climb?
+
+    private var bottomSection: some View {
+        VStack(spacing: 0) {
+            ChevronHint(pointsUp: appState.sheetState == .collapsed)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    if appState.sheetState == .collapsed {
+                        appState.revealMenu()
+                    } else {
+                        appState.collapse()
+                    }
+                }
+
+            if appState.sheetState != .collapsed {
+                MenuBar(appState: appState)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
+            if let block = appState.tappedBlock {
+                blockClimbsContent(for: block)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else if let tab = appState.activeTab {
+                tabContent(for: tab)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .offset(y: dragOffset)
+        .gesture(
+            DragGesture()
+                .onChanged { value in
+                    dragOffset = value.translation.height
+                }
+                .onEnded { value in
+                    handleDragEnd(translation: value.translation.height, velocity: value.predictedEndTranslation.height)
+                }
+        )
+    }
+
+    private func handleDragEnd(translation: CGFloat, velocity: CGFloat) {
+        let threshold: CGFloat = 80
+
+        withAnimation(Theme.sheetSpring) {
+            dragOffset = 0
+
+            if translation > threshold || velocity > 500 {
+                switch appState.sheetState {
+                case .listOpen:
+                    appState.activeTab = nil
+                    appState.tappedBlock = nil
+                    appState.sheetState = .menu
+                case .menu:
+                    appState.collapse()
+                case .collapsed:
+                    break
+                }
+            } else if translation < -threshold || velocity < -500 {
+                switch appState.sheetState {
+                case .collapsed:
+                    appState.revealMenu()
+                case .menu, .listOpen:
+                    break
+                }
+            }
         }
     }
 
@@ -69,7 +202,54 @@ struct MainScreen: View {
         case .allClimbs:
             AllClimbsListView(appState: appState)
         case .user:
-            UserPlaceholderView()
+            UserProfileView(appState: appState)
+        }
+    }
+
+    @ViewBuilder
+    private func blockClimbsContent(for block: Block) -> some View {
+        let sortedClimbs = block.climbs.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+
+        VStack(spacing: 0) {
+            SectionTitle(title: "Block \(block.number)")
+
+            List {
+                ForEach(sortedClimbs) { climb in
+                    ClimbRow(climb: climb)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparatorTint(Theme.mocha.opacity(0.3))
+                        .listRowBackground(Theme.chartreuse)
+                        .onTapGesture {
+                            appState.selectClimb(climb)
+                        }
+                        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                            Button {
+                                withAnimation {
+                                    climb.isFavorite = true
+                                }
+                            } label: {
+                                Image(systemName: "bookmark.fill")
+                            }
+                            .tint(Theme.mocha)
+                        }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button {
+                                climbToLog = climb
+                            } label: {
+                                Image(systemName: "checkmark")
+                            }
+                            .tint(Theme.mocha)
+                        }
+                }
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Theme.chartreuse)
+        }
+        .background(Theme.chartreuse)
+        .sheet(item: $climbToLog) { climb in
+            LogAscentSheet(climb: climb)
+                .presentationDetents([.medium])
         }
     }
 }

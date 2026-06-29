@@ -26,6 +26,8 @@ enum ClimbSortOrder: String, CaseIterable {
 
 @Observable
 final class AppState {
+    var selectedArea: BoulderingArea = .chironico
+
     var sheetState: SheetState = .collapsed
     var activeTab: TabSelection? = nil
 
@@ -38,23 +40,27 @@ final class AppState {
     var selectedClimb: Climb? = nil
     var isSelectionActive: Bool { selectedClimb != nil }
 
+    var tappedBlock: Block? = nil
+
     var sortOrder: ClimbSortOrder = .alphabetical
 
     func revealMenu() {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withAnimation(Theme.sheetSpring) {
             sheetState = .menu
         }
     }
 
     func collapse() {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withAnimation(Theme.sheetSpring) {
             sheetState = .collapsed
             activeTab = nil
+            tappedBlock = nil
         }
     }
 
     func selectTab(_ tab: TabSelection) {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withAnimation(Theme.sheetSpring) {
+            tappedBlock = nil
             if activeTab == tab {
                 activeTab = nil
                 sheetState = .menu
@@ -66,15 +72,25 @@ final class AppState {
     }
 
     func selectClimb(_ climb: Climb) {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withAnimation(Theme.sheetSpring) {
             selectedClimb = climb
+            tappedBlock = nil
             sheetState = .collapsed
             activeTab = nil
         }
     }
 
+    func selectBlock(_ block: Block) {
+        withAnimation(Theme.sheetSpring) {
+            selectedClimb = nil
+            tappedBlock = block
+            activeTab = nil
+            sheetState = .listOpen
+        }
+    }
+
     func dismissSelection() {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withAnimation(Theme.sheetSpring) {
             selectedClimb = nil
         }
     }

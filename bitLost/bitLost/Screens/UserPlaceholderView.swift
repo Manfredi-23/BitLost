@@ -3,19 +3,13 @@ import SwiftUI
 struct UserPlaceholderView: View {
     var body: some View {
         VStack(spacing: 0) {
-            SectionTitle(title: "You")
+            SectionTitle(title: "User (you)")
 
             VStack(spacing: 16) {
                 Spacer()
 
-                Image("icon-user")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 64, height: 64)
-                    .foregroundStyle(Theme.mocha.opacity(0.3))
-
-                Text("Nothing here yet. Go climb something.")
-                    .font(Theme.mono(16))
+                Text("This would be your page...\nwe're still thinking\nif to include it or not.")
+                    .font(Theme.mono(14))
                     .foregroundStyle(Theme.mocha)
                     .multilineTextAlignment(.center)
 

@@ -1,7 +1,7 @@
 import Foundation
 import CoreLocation
 
-struct AmenityStore {
+enum AmenityStore {
     static let amenities: [AmenityPin] = [
         AmenityPin(
             type: .toilet,
