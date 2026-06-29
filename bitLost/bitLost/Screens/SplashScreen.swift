@@ -89,7 +89,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.8 — credit where credit is due")
+                    Text("v3.9 — paperwork and portrait mode")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
