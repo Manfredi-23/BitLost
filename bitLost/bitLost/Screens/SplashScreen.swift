@@ -3,8 +3,8 @@ import SwiftUI
 struct SplashScreen: View {
     @State private var selectedAreaIndex = 0
     @State private var hasSelected = false
-    @State private var showDisclaimer = false
     @State private var disclaimerAccepted = false
+    @State private var topoAcknowledged = false
     @State private var revealed = false
     @AppStorage("betaDisclaimerAccepted") private var previouslyAccepted = false
 
@@ -43,11 +43,16 @@ struct SplashScreen: View {
     let jitterTick = Timer.publish(every: 0.07, on: .main, in: .common).autoconnect()
     let glitchTick = Timer.publish(every: 2.2, on: .main, in: .common).autoconnect()
 
+    private var selectedArea: BoulderingArea {
+        BoulderingArea.all[selectedAreaIndex]
+    }
+
     var body: some View {
-        if hasSelected && (previouslyAccepted || disclaimerAccepted) {
-            MainScreen(area: BoulderingArea.all[selectedAreaIndex])
+        if !hasSelected {
+            splashView
                 .transition(.opacity)
-        } else if showDisclaimer {
+        } else if !previouslyAccepted && !disclaimerAccepted {
+            // First launch only: the beta disclaimer is shown once per install.
             BetaDisclaimerView(accepted: $disclaimerAccepted)
                 .transition(.opacity)
                 .onChange(of: disclaimerAccepted) { _, accepted in
@@ -55,8 +60,12 @@ struct SplashScreen: View {
                         previouslyAccepted = true
                     }
                 }
+        } else if !topoAcknowledged {
+            // Shown every time an area is entered, since the credit is per-area.
+            TopoCreditView(area: selectedArea, acknowledged: $topoAcknowledged)
+                .transition(.opacity)
         } else {
-            splashView
+            MainScreen(area: selectedArea)
                 .transition(.opacity)
         }
     }
@@ -80,7 +89,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.7 — found the missing margins")
+                    Text("v3.8 — credit where credit is due")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
@@ -178,12 +187,7 @@ struct SplashScreen: View {
 
             Button {
                 withAnimation(.easeInOut(duration: 0.4)) {
-                    if previouslyAccepted {
-                        hasSelected = true
-                    } else {
-                        showDisclaimer = true
-                        hasSelected = true
-                    }
+                    hasSelected = true
                 }
             } label: {
                 Text("LET'S GO")

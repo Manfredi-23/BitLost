@@ -50,6 +50,7 @@
 		I10000010000000000000001 /* climbs_brione.csv in Resources */ = {isa = PBXBuildFile; fileRef = I10000020000000000000001 /* climbs_brione.csv */; };
 		J10000010000000000000001 /* climbs_magicwood.csv in Resources */ = {isa = PBXBuildFile; fileRef = J10000020000000000000001 /* climbs_magicwood.csv */; };
 		K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = K10000020000000000000001 /* BetaDisclaimerView.swift */; };
+		L10000010000000000000001 /* TopoCreditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L10000020000000000000001 /* TopoCreditView.swift */; };
 		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 /* End PBXBuildFile section */
 
@@ -99,6 +100,7 @@
 		I10000020000000000000001 /* climbs_brione.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_brione.csv; sourceTree = "<group>"; };
 		J10000020000000000000001 /* climbs_magicwood.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_magicwood.csv; sourceTree = "<group>"; };
 		K10000020000000000000001 /* BetaDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetaDisclaimerView.swift; sourceTree = "<group>"; };
+		L10000020000000000000001 /* TopoCreditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopoCreditView.swift; sourceTree = "<group>"; };
 		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -207,6 +209,7 @@
 				B10000020000000000000016 /* UserPlaceholderView.swift */,
 				F10000020000000000000004 /* UserProfileView.swift */,
 				K10000020000000000000001 /* BetaDisclaimerView.swift */,
+				L10000020000000000000001 /* TopoCreditView.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -337,6 +340,7 @@
 				F10000010000000000000003 /* GradePyramid.swift in Sources */,
 				F10000010000000000000004 /* UserProfileView.swift in Sources */,
 				K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */,
+				L10000010000000000000001 /* TopoCreditView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
