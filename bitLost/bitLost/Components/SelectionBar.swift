@@ -40,6 +40,18 @@ struct SelectionBar: View {
                 Spacer()
 
                 Button {
+                    withAnimation {
+                        climb.isFavorite.toggle()
+                    }
+                } label: {
+                    Image(systemName: climb.isFavorite ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Theme.chartreuse)
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(ScaleButtonStyle())
+
+                Button {
                     showLogSheet = true
                 } label: {
                     Image(systemName: "checkmark")
