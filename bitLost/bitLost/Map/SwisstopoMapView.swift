@@ -81,9 +81,27 @@ struct SwisstopoMapView: UIViewRepresentable {
                     ? "\(climbSummary) +\(climbs.count - 4) more"
                     : climbSummary
                 annotation.coordinate = CLLocationCoordinate2D(latitude: block.latitude, longitude: block.longitude)
+                annotation.hasFavorite = climbs.contains { $0.isFavorite }
+                annotation.hasSent = climbs.contains { $0.isSent }
                 newAnnotations.append(annotation)
             }
             uiView.addAnnotations(newAnnotations)
+        }
+
+        // Keep favorite / sent badges current even when the set of blocks is
+        // unchanged (e.g. the user just favorited or logged a climb). The
+        // block-id set stays the same in that case, so the rebuild above is
+        // skipped and we refresh the existing pins in place instead.
+        let blocksById = Dictionary(targetBlocks.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for case let blockAnnotation as BlockAnnotation in uiView.annotations {
+            guard let id = blockAnnotation.blockId, let block = blocksById[id] else { continue }
+            let hasFavorite = block.climbs.contains { $0.isFavorite }
+            let hasSent = block.climbs.contains { $0.isSent }
+            if blockAnnotation.hasFavorite != hasFavorite || blockAnnotation.hasSent != hasSent {
+                blockAnnotation.hasFavorite = hasFavorite
+                blockAnnotation.hasSent = hasSent
+                (uiView.view(for: blockAnnotation) as? BlockAnnotationView)?.refresh()
+            }
         }
 
         let existingAmenities = uiView.annotations.compactMap { $0 as? AmenityAnnotation }
@@ -269,13 +287,23 @@ struct SwisstopoMapView: UIViewRepresentable {
             }
 
             if let cluster = annotation as? MKClusterAnnotation {
-                let region = MKCoordinateRegion(
-                    center: cluster.coordinate,
-                    latitudinalMeters: 500,
-                    longitudinalMeters: 500
-                )
-                mapView.setRegion(region, animated: true)
                 mapView.deselectAnnotation(cluster, animated: false)
+
+                // Zoom to fit all of the cluster's members so one tap always
+                // breaks the cluster apart, instead of a fixed zoom that may
+                // leave tightly-packed pins still clustered.
+                let memberRect = cluster.memberAnnotations.reduce(MKMapRect.null) { rect, member in
+                    let point = MKMapPoint(member.coordinate)
+                    return rect.union(MKMapRect(x: point.x, y: point.y, width: 0, height: 0))
+                }
+                guard !memberRect.isNull else { return }
+
+                // Fit the members' bounding box exactly; the point-based edge
+                // padding keeps pins off the screen edge while still zooming in
+                // far enough to separate them. The map's camera zoom range caps
+                // how close this can get for very tightly-packed clusters.
+                let edgePadding = UIEdgeInsets(top: 100, left: 80, bottom: 100, right: 80)
+                mapView.setVisibleMapRect(memberRect, edgePadding: edgePadding, animated: true)
             }
         }
     }
