@@ -21,8 +21,6 @@
 		B10000010000000000000008 /* BlockAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000008 /* BlockAnnotation.swift */; };
 		B10000010000000000000009 /* BlockAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000009 /* BlockAnnotationView.swift */; };
 		B1000001000000000000000A /* AmenityAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000A /* AmenityAnnotationView.swift */; };
-		E1000001000000000000000B /* ClusterAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000002000000000000000B /* ClusterAnnotationView.swift */; };
-
 		B1000001000000000000000C /* ChevronHint.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000C /* ChevronHint.swift */; };
 		B1000001000000000000000D /* MenuBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000D /* MenuBar.swift */; };
 		B1000001000000000000000E /* SearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000000E /* SearchBar.swift */; };
@@ -34,24 +32,24 @@
 		B10000010000000000000014 /* FavoritesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000014 /* FavoritesListView.swift */; };
 		B10000010000000000000015 /* AllClimbsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000015 /* AllClimbsListView.swift */; };
 		B10000010000000000000016 /* UserPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000016 /* UserPlaceholderView.swift */; };
-		F10000010000000000000001 /* Ascent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000001 /* Ascent.swift */; };
-		F10000010000000000000002 /* LogAscentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* LogAscentSheet.swift */; };
-		F10000010000000000000003 /* GradePyramid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000003 /* GradePyramid.swift */; };
-		F10000010000000000000004 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000004 /* UserProfileView.swift */; };
-
 		B10000010000000000000017 /* Ojuju-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000017 /* Ojuju-Bold.ttf */; };
 		B10000010000000000000018 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000018 /* IBMPlexMono-Regular.ttf */; };
 		B10000010000000000000019 /* IBMPlexMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000019 /* IBMPlexMono-Bold.ttf */; };
 		B1000001000000000000001A /* climbs.csv in Resources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000001A /* climbs.csv */; };
+		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 		D10000010000000000000001 /* BoulderingArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000001 /* BoulderingArea.swift */; };
 		D10000010000000000000002 /* climbs_murgtal.csv in Resources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* climbs_murgtal.csv */; };
+		E1000001000000000000000B /* ClusterAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000002000000000000000B /* ClusterAnnotationView.swift */; };
+		F10000010000000000000001 /* Ascent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000001 /* Ascent.swift */; };
+		F10000010000000000000002 /* LogAscentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* LogAscentSheet.swift */; };
+		F10000010000000000000003 /* GradePyramid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000003 /* GradePyramid.swift */; };
+		F10000010000000000000004 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000004 /* UserProfileView.swift */; };
 		G10000010000000000000001 /* climbs_cresciano.csv in Resources */ = {isa = PBXBuildFile; fileRef = G10000020000000000000001 /* climbs_cresciano.csv */; };
 		H10000010000000000000001 /* climbs_gotthard.csv in Resources */ = {isa = PBXBuildFile; fileRef = H10000020000000000000001 /* climbs_gotthard.csv */; };
 		I10000010000000000000001 /* climbs_brione.csv in Resources */ = {isa = PBXBuildFile; fileRef = I10000020000000000000001 /* climbs_brione.csv */; };
 		J10000010000000000000001 /* climbs_magicwood.csv in Resources */ = {isa = PBXBuildFile; fileRef = J10000020000000000000001 /* climbs_magicwood.csv */; };
 		K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = K10000020000000000000001 /* BetaDisclaimerView.swift */; };
 		L10000010000000000000001 /* TopoCreditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L10000020000000000000001 /* TopoCreditView.swift */; };
-		C1000001000000000000001C /* BitLost_app-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C1000002000000000000001C /* BitLost_app-icon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -71,8 +69,6 @@
 		B10000020000000000000008 /* BlockAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockAnnotation.swift; sourceTree = "<group>"; };
 		B10000020000000000000009 /* BlockAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockAnnotationView.swift; sourceTree = "<group>"; };
 		B1000002000000000000000A /* AmenityAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmenityAnnotationView.swift; sourceTree = "<group>"; };
-		E1000002000000000000000B /* ClusterAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClusterAnnotationView.swift; sourceTree = "<group>"; };
-
 		B1000002000000000000000C /* ChevronHint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChevronHint.swift; sourceTree = "<group>"; };
 		B1000002000000000000000D /* MenuBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBar.swift; sourceTree = "<group>"; };
 		B1000002000000000000000E /* SearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBar.swift; sourceTree = "<group>"; };
@@ -84,24 +80,24 @@
 		B10000020000000000000014 /* FavoritesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesListView.swift; sourceTree = "<group>"; };
 		B10000020000000000000015 /* AllClimbsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllClimbsListView.swift; sourceTree = "<group>"; };
 		B10000020000000000000016 /* UserPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPlaceholderView.swift; sourceTree = "<group>"; };
-		F10000020000000000000001 /* Ascent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ascent.swift; sourceTree = "<group>"; };
-		F10000020000000000000002 /* LogAscentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogAscentSheet.swift; sourceTree = "<group>"; };
-		F10000020000000000000003 /* GradePyramid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradePyramid.swift; sourceTree = "<group>"; };
-		F10000020000000000000004 /* UserProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileView.swift; sourceTree = "<group>"; };
-
 		B10000020000000000000017 /* Ojuju-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Ojuju-Bold.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000018 /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
 		B10000020000000000000019 /* IBMPlexMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Bold.ttf"; sourceTree = "<group>"; };
 		B1000002000000000000001A /* climbs.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs.csv; sourceTree = "<group>"; };
+		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 		D10000020000000000000001 /* BoulderingArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoulderingArea.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* climbs_murgtal.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_murgtal.csv; sourceTree = "<group>"; };
+		E1000002000000000000000B /* ClusterAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClusterAnnotationView.swift; sourceTree = "<group>"; };
+		F10000020000000000000001 /* Ascent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ascent.swift; sourceTree = "<group>"; };
+		F10000020000000000000002 /* LogAscentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogAscentSheet.swift; sourceTree = "<group>"; };
+		F10000020000000000000003 /* GradePyramid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradePyramid.swift; sourceTree = "<group>"; };
+		F10000020000000000000004 /* UserProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileView.swift; sourceTree = "<group>"; };
 		G10000020000000000000001 /* climbs_cresciano.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_cresciano.csv; sourceTree = "<group>"; };
 		H10000020000000000000001 /* climbs_gotthard.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_gotthard.csv; sourceTree = "<group>"; };
 		I10000020000000000000001 /* climbs_brione.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_brione.csv; sourceTree = "<group>"; };
 		J10000020000000000000001 /* climbs_magicwood.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_magicwood.csv; sourceTree = "<group>"; };
 		K10000020000000000000001 /* BetaDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetaDisclaimerView.swift; sourceTree = "<group>"; };
 		L10000020000000000000001 /* TopoCreditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopoCreditView.swift; sourceTree = "<group>"; };
-		C1000002000000000000001C /* BitLost_app-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BitLost_app-icon.icon"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,7 +111,7 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A10000050000000000000001 /* Root */ = {
+		A10000050000000000000001 = {
 			isa = PBXGroup;
 			children = (
 				A10000050000000000000002 /* bitLost */,
@@ -273,7 +269,7 @@
 				en,
 				Base,
 			);
-			mainGroup = A10000050000000000000001 /* Root */;
+			mainGroup = A10000050000000000000001;
 			productRefGroup = A10000050000000000000004 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -410,6 +406,47 @@
 			};
 			name = Debug;
 		};
+		A1000008D000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "BitLost_app-icon";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"bitLost/Preview Content\"";
+				DEVELOPMENT_TEAM = 5HJBP9J85B;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = bitLost/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BitLost;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "BitLost uses your location to show where you are on the map, so you can find your way to the boulders.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bitlost.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		A1000008R000000000000001 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -466,51 +503,30 @@
 			};
 			name = Release;
 		};
-		A1000008D000000000000002 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"bitLost/Preview Content\"";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = bitLost/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bitlost.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
-			};
-			name = Debug;
-		};
 		A1000008R000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "BitLost_app-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"bitLost/Preview Content\"";
+				DEVELOPMENT_TEAM = 5HJBP9J85B;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = bitLost/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BitLost;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "BitLost uses your location to show where you are on the map, so you can find your way to the boulders.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UILaunchStoryboardName = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -518,9 +534,13 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bitlost.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -546,7 +566,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = A10000090000000000000001 /* Project object */;
 }
