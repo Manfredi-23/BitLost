@@ -82,7 +82,7 @@ struct SwisstopoMapView: UIViewRepresentable {
                     : climbSummary
                 annotation.coordinate = CLLocationCoordinate2D(latitude: block.latitude, longitude: block.longitude)
                 annotation.hasFavorite = climbs.contains { $0.isFavorite }
-                annotation.hasSent = climbs.contains { $0.isSent }
+                annotation.allSent = !climbs.isEmpty && climbs.allSatisfy { $0.isSent }
                 newAnnotations.append(annotation)
             }
             uiView.addAnnotations(newAnnotations)
@@ -96,10 +96,10 @@ struct SwisstopoMapView: UIViewRepresentable {
         for case let blockAnnotation as BlockAnnotation in uiView.annotations {
             guard let id = blockAnnotation.blockId, let block = blocksById[id] else { continue }
             let hasFavorite = block.climbs.contains { $0.isFavorite }
-            let hasSent = block.climbs.contains { $0.isSent }
-            if blockAnnotation.hasFavorite != hasFavorite || blockAnnotation.hasSent != hasSent {
+            let allSent = !block.climbs.isEmpty && block.climbs.allSatisfy { $0.isSent }
+            if blockAnnotation.hasFavorite != hasFavorite || blockAnnotation.allSent != allSent {
                 blockAnnotation.hasFavorite = hasFavorite
-                blockAnnotation.hasSent = hasSent
+                blockAnnotation.allSent = allSent
                 (uiView.view(for: blockAnnotation) as? BlockAnnotationView)?.refresh()
             }
         }

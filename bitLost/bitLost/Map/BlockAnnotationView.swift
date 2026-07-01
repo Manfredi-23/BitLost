@@ -6,6 +6,8 @@ class BlockAnnotationView: MKAnnotationView {
 
     private static let mocha = UIColor(red: 0.212, green: 0.173, blue: 0.157, alpha: 1)
     private static let chartreuse = UIColor(red: 0.886, green: 0.949, blue: 0.047, alpha: 1)
+    /// Opacity for a block whose climbs have all been logged.
+    private static let dimmedAlpha: CGFloat = 0.5
 
     override init(annotation: MKAnnotation?, reuseIdentifier: String?) {
         super.init(annotation: annotation, reuseIdentifier: reuseIdentifier)
@@ -14,7 +16,7 @@ class BlockAnnotationView: MKAnnotationView {
         displayPriority = .defaultHigh
         canShowCallout = false
         backgroundColor = .clear
-        updateImage()
+        updateAppearance()
     }
 
     required init?(coder aDecoder: NSCoder) {
@@ -22,7 +24,7 @@ class BlockAnnotationView: MKAnnotationView {
     }
 
     override var annotation: MKAnnotation? {
-        didSet { updateImage() }
+        didSet { updateAppearance() }
     }
 
     override func prepareForReuse() {
@@ -32,31 +34,36 @@ class BlockAnnotationView: MKAnnotationView {
 
     override func prepareForDisplay() {
         super.prepareForDisplay()
-        updateImage()
+        updateAppearance()
+        let target = alpha
         alpha = 0
-        UIView.animate(withDuration: 0.2) { self.alpha = 1 }
+        UIView.animate(withDuration: 0.2) { self.alpha = target }
     }
 
-    /// Redraw badges after the underlying annotation's favorite/sent flags
-    /// were mutated in place (the annotation object identity is unchanged, so
+    /// Redraw after the underlying annotation's favorite/sent flags were
+    /// mutated in place (the annotation object identity is unchanged, so
     /// `annotation`'s `didSet` does not fire).
     func refresh() {
-        updateImage()
-    }
-
-    private func updateImage() {
         let block = annotation as? BlockAnnotation
-        image = Self.pinImage(hasFavorite: block?.hasFavorite ?? false,
-                              hasSent: block?.hasSent ?? false)
+        image = Self.pinImage(hasFavorite: block?.hasFavorite ?? false)
+        UIView.animate(withDuration: 0.2) {
+            self.alpha = (block?.allSent ?? false) ? Self.dimmedAlpha : 1
+        }
     }
 
-    static func pinImage(hasFavorite: Bool, hasSent: Bool) -> UIImage? {
+    private func updateAppearance() {
+        let block = annotation as? BlockAnnotation
+        image = Self.pinImage(hasFavorite: block?.hasFavorite ?? false)
+        alpha = (block?.allSent ?? false) ? Self.dimmedAlpha : 1
+    }
+
+    static func pinImage(hasFavorite: Bool) -> UIImage? {
         guard let base = UIImage(named: "pin-star") else { return nil }
-        guard hasFavorite || hasSent else { return base }
+        guard hasFavorite else { return base }
 
         let pinSize: CGFloat = 24
         let badgeSize: CGFloat = 14
-        // Expand the canvas so corner badges aren't clipped; the pin stays
+        // Expand the canvas so the corner badge isn't clipped; the pin stays
         // centered so its anchor point still lines up with the coordinate.
         let canvas = CGSize(width: pinSize + badgeSize, height: pinSize + badgeSize)
 
@@ -66,15 +73,8 @@ class BlockAnnotationView: MKAnnotationView {
                                     y: (canvas.height - pinSize) / 2)
             base.draw(in: CGRect(origin: pinOrigin, size: CGSize(width: pinSize, height: pinSize)))
 
-            if hasSent {
-                drawBadge(symbol: "checkmark",
-                          in: CGRect(x: canvas.width - badgeSize, y: 0,
-                                     width: badgeSize, height: badgeSize))
-            }
-            if hasFavorite {
-                drawBadge(symbol: "bookmark.fill",
-                          in: CGRect(x: 0, y: 0, width: badgeSize, height: badgeSize))
-            }
+            drawBadge(symbol: "bookmark.fill",
+                      in: CGRect(x: 0, y: 0, width: badgeSize, height: badgeSize))
         }
     }
 

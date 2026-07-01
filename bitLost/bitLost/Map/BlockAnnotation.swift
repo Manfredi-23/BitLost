@@ -5,7 +5,9 @@ class BlockAnnotation: MKPointAnnotation {
     var blockNumber: String = ""
     var climbNames: [String] = []
     var hasFavorite: Bool = false
-    var hasSent: Bool = false
+    /// True when the block has climbs and every one of them has been logged.
+    /// Used to dim the pin (a fully-ticked block), not to draw a badge.
+    var allSent: Bool = false
 }
 
 class AmenityAnnotation: MKPointAnnotation {

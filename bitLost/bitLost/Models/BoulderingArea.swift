@@ -23,7 +23,7 @@ struct BoulderingArea: Identifiable, Equatable {
         center: CLLocationCoordinate2D(latitude: 46.4217, longitude: 8.8518),
         span: 4000,
         cameraBoundary: 10000,
-        topoTitle: "Ticino Boulder",
+        topoTitle: "Chironico Boulder",
         topoCredit: "Ticino Boulder"
     )
 
@@ -47,7 +47,7 @@ struct BoulderingArea: Identifiable, Equatable {
         center: CLLocationCoordinate2D(latitude: 46.2892, longitude: 9.0049),
         span: 3000,
         cameraBoundary: 8000,
-        topoTitle: "Ticino Boulder",
+        topoTitle: "Cresciano Boulder",
         topoCredit: "Ticino Boulder"
     )
 
@@ -59,8 +59,8 @@ struct BoulderingArea: Identifiable, Equatable {
         center: CLLocationCoordinate2D(latitude: 46.55857, longitude: 8.55474),
         span: 2500,
         cameraBoundary: 6000,
-        topoTitle: "Ticino Boulder",
-        topoCredit: "Ticino Boulder"
+        topoTitle: "Gottardo Boulder",
+        topoCredit: "Claudio Cameroni · Progetto Grafico"
     )
 
     static let brione = BoulderingArea(
@@ -71,7 +71,7 @@ struct BoulderingArea: Identifiable, Equatable {
         center: CLLocationCoordinate2D(latitude: 46.28722, longitude: 8.79685),
         span: 3000,
         cameraBoundary: 14000,
-        topoTitle: "Ticino Boulder",
+        topoTitle: "Verzasca Boulder",
         topoCredit: "Ticino Boulder"
     )
 
