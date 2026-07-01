@@ -60,7 +60,7 @@ struct BoulderingArea: Identifiable, Equatable {
         span: 2500,
         cameraBoundary: 6000,
         topoTitle: "Gottardo Boulder",
-        topoCredit: "Claudio Cameroni · Progetto Grafico"
+        topoCredit: "Ticino Boulder"
     )
 
     static let brione = BoulderingArea(
