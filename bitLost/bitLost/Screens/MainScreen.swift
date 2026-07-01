@@ -29,22 +29,32 @@ struct MainScreen: View {
                         .padding(.vertical, 6)
 
                     ZStack(alignment: .top) {
-                        SwisstopoMapView(
-                            blocks: filteredBlocks,
-                            amenities: appState.matchedAmenities,
-                            selectedClimb: appState.selectedClimb,
-                            layer: appState.mapLayer,
-                            area: appState.selectedArea,
-                            onBlockTapped: { blockId in
-                                guard let block = blocks.first(where: { $0.id == blockId }) else { return }
-                                if block.climbs.count == 1, let climb = block.climbs.first {
-                                    appState.selectClimb(climb)
-                                } else {
-                                    appState.selectBlock(block)
-                                }
+                        // Only mount the map once its container has a real size.
+                        // Instantiating MKMapView at 0×0 (which happens for a
+                        // frame during the splash→map transition) makes the
+                        // simulator's Metal validation layer abort on an invalid
+                        // 0-size drawable. Gating on a non-zero size avoids it.
+                        GeometryReader { mapGeo in
+                            if mapGeo.size.width > 0, mapGeo.size.height > 0 {
+                                SwisstopoMapView(
+                                    blocks: filteredBlocks,
+                                    amenities: appState.matchedAmenities,
+                                    selectedClimb: appState.selectedClimb,
+                                    layer: appState.mapLayer,
+                                    area: appState.selectedArea,
+                                    onBlockTapped: { blockId in
+                                        guard let block = blocks.first(where: { $0.id == blockId }) else { return }
+                                        if block.climbs.count == 1, let climb = block.climbs.first {
+                                            appState.selectClimb(climb)
+                                        } else {
+                                            appState.selectBlock(block)
+                                        }
+                                    }
+                                )
+                                .frame(width: mapGeo.size.width, height: mapGeo.size.height)
+                                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
                             }
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius))
+                        }
 
                         SearchBar(appState: appState)
                             .padding(.top, 8)
