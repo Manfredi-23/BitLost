@@ -89,7 +89,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.9 — paperwork and portrait mode")
+                    Text("v3.10 — field-checked coordinates")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
