@@ -86,7 +86,7 @@ Required before any external testing. TestFlight tab → Test Information:
 | Field | Value |
 |---|---|
 | Beta App Description | *(text below)* |
-| Feedback Email | `manfredi.calamai@gmail.com` |
+| Feedback Email | `manfredi@raccoonsthaus.com` |
 | Marketing URL | `https://www.raccoonsthaus.com/bitlost` |
 | Privacy Policy URL | `https://www.raccoonsthaus.com/bitlost-privacy` |
 
@@ -110,7 +110,7 @@ TestFlight tab → Test Information → Beta App Review Information:
 | First Name | Manfredi |
 | Last Name | Calamai |
 | Phone | *(your reachable number, with country code)* |
-| Email | `manfredi.calamai@gmail.com` |
+| Email | `manfredi@raccoonsthaus.com` |
 | Sign-in required | **Off** — the app has no accounts |
 
 **Review Notes — copy/paste:**
@@ -145,7 +145,7 @@ Testers see this in TestFlight for the build. For build 3 / v3.10:
 > When you're at a boulder: does the pin match where you're standing? Also
 > worth exercising: favorites (swipe in All Climbs), logging ascents, both
 > map layers (base/aerial), and search. Report anything odd to
-> manfredi.calamai@gmail.com or via TestFlight feedback.
+> manfredi@raccoonsthaus.com or via TestFlight feedback.
 
 ## 8. Final checks
 
