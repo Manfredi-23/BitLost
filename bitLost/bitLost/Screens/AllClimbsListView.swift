@@ -32,16 +32,22 @@ struct AllClimbsListView: View {
     /// Region climbs matching the query, closest match first.
     private var searchResults: [Climb] {
         let query = folded(trimmedQuery)
-        return regionClimbs
-            .compactMap { climb in
-                matchScore(for: climb, query: query).map { (climb: climb, score: $0) }
+
+        var scored: [(climb: Climb, score: Int)] = []
+        for climb in regionClimbs {
+            if let score = matchScore(for: climb, query: query) {
+                scored.append((climb: climb, score: score))
             }
-            .sorted {
-                $0.score != $1.score
-                    ? $0.score > $1.score
-                    : $0.climb.name.localizedCompare($1.climb.name) == .orderedAscending
+        }
+
+        scored.sort { lhs, rhs in
+            if lhs.score != rhs.score {
+                return lhs.score > rhs.score
             }
-            .map { $0.climb }
+            return lhs.climb.name.localizedCompare(rhs.climb.name) == .orderedAscending
+        }
+
+        return scored.map { $0.climb }
     }
 
     private var displayedClimbs: [Climb] {
