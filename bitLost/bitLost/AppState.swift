@@ -44,6 +44,10 @@ final class AppState {
 
     var sortOrder: ClimbSortOrder = .alphabetical
 
+    /// True while the climb list is open only because the user is typing a
+    /// search, so clearing the query can collapse it again.
+    private var searchOpenedList = false
+
     func revealMenu() {
         withAnimation(Theme.sheetSpring) {
             sheetState = .menu
@@ -51,6 +55,7 @@ final class AppState {
     }
 
     func collapse() {
+        searchOpenedList = false
         withAnimation(Theme.sheetSpring) {
             sheetState = .collapsed
             activeTab = nil
@@ -59,6 +64,7 @@ final class AppState {
     }
 
     func selectTab(_ tab: TabSelection) {
+        searchOpenedList = false
         withAnimation(Theme.sheetSpring) {
             tappedBlock = nil
             if activeTab == tab {
@@ -72,6 +78,7 @@ final class AppState {
     }
 
     func selectClimb(_ climb: Climb) {
+        searchOpenedList = false
         withAnimation(Theme.sheetSpring) {
             selectedClimb = climb
             tappedBlock = nil
@@ -81,6 +88,7 @@ final class AppState {
     }
 
     func selectBlock(_ block: Block) {
+        searchOpenedList = false
         withAnimation(Theme.sheetSpring) {
             selectedClimb = nil
             tappedBlock = block
@@ -98,12 +106,32 @@ final class AppState {
     func updateSearch(_ query: String) {
         searchQuery = query
         matchedAmenities = AmenityStore.search(query: query)
+
+        // Typing surfaces the climb list live, ranked by closest match.
+        // Remember when search opened it, so clearing the query closes it
+        // again — but never auto-close a list the user opened themselves.
+        let hasQuery = !query.trimmingCharacters(in: .whitespaces).isEmpty
+        if hasQuery {
+            if activeTab != .allClimbs || sheetState != .listOpen || tappedBlock != nil {
+                searchOpenedList = true
+                withAnimation(Theme.sheetSpring) {
+                    tappedBlock = nil
+                    activeTab = .allClimbs
+                    sheetState = .listOpen
+                }
+            }
+        } else if searchOpenedList {
+            collapse()
+        }
     }
 
     func clearSearch() {
         searchQuery = ""
         matchedAmenities = []
         isSearchActive = false
+        if searchOpenedList {
+            collapse()
+        }
     }
 
     func toggleMapLayer() {

@@ -94,6 +94,7 @@ struct MainScreen: View {
             }
             .ignoresSafeArea()
         }
+        .sensoryFeedback(.impact(flexibility: .soft), trigger: appState.sheetState)
         .onAppear {
             appState.selectedArea = area
         }

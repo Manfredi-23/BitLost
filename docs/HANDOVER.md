@@ -1,6 +1,6 @@
 # BitLost — Complete Handover
 
-**Date:** 2026-07-02 · **App version:** v3.10 (App Store marketing version 1.0)
+**Date:** 2026-07-02 · **App version:** v3.11 (App Store marketing version 1.0)
 **Contact:** Manfredi Calamai · manfredi@raccoonsthaus.com
 
 This document is the single entry point for a team with zero prior context.
@@ -211,9 +211,11 @@ up revealing the area wheel picker (iPhone-alarm style) → "LET'S GO" →
 first launch only: beta disclaimer ("I'LL TAKE MY CHANCES") → per-area topo
 credit screen → MainScreen. Splash footer shows the version line.
 
-**Finding a climb:** search bar (matches climb names, block numbers,
-sectors, amenity keywords) · All Climbs tab (sortable: grade ↑/↓, A–Z) ·
-tapping a map pin (block's climbs in the sheet) · Favorites tab.
+**Finding a climb:** search bar (typing opens the climb list live, ranked
+closest-match first — names, grades, block numbers, sectors, amenity
+keywords; clearing the query closes a list that search opened) · All Climbs
+tab (sortable: grade ↑/↓, A–Z) · tapping a map pin (block's climbs in the
+sheet) · Favorites tab.
 
 **Favorites:** swipe a row left to bookmark; favorites tab lists them;
 blocks containing favorites get a badge on the map. Empty favorites keeps
@@ -262,6 +264,7 @@ interaction spec with wireframes:
 | v3.8 | Per-area topo credit screen |
 | v3.9 | App Store prep: iPhone-only, portrait lock, hosted privacy policy, encryption exemption, iOS 17 target, beta-feedback fixes (favorites badge, cluster zoom, map-mount race) |
 | v3.10 | Field-surveyed coordinates for all 1,390 blocks + in-place coordinate-refresh migration |
+| v3.11 | Fluid sheet animation (morphing chevron, staggered menu cascade, soft haptics) + live search that opens the climb list ranked by closest match |
 
 Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 

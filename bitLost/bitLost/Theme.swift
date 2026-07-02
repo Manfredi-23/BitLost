@@ -13,7 +13,12 @@ enum Theme {
         return .custom(name, size: size)
     }
 
-    static let sheetSpring = Animation.spring(response: 0.4, dampingFraction: 0.85)
+    static let sheetSpring = Animation.spring(response: 0.5, dampingFraction: 0.78)
+
+    /// Staggered spring for items cascading into view (menu bar icons).
+    static func cascade(_ index: Int) -> Animation {
+        .spring(response: 0.45, dampingFraction: 0.7).delay(0.05 + Double(index) * 0.05)
+    }
     static let cornerRadius: CGFloat = 24
     static let mapMinHeightFraction: CGFloat = 0.33
     static let menuBarHeight: CGFloat = 56
