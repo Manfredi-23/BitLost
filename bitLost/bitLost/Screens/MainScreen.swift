@@ -400,17 +400,21 @@ private struct LiquidEdgeBlob: View {
     let pull: CGFloat
     let centerY: CGFloat
 
+    // Explicit mocha (not the named asset) so the Canvas filter always resolves.
+    private let mocha = Color(red: 0.212, green: 0.173, blue: 0.157)
+
     var body: some View {
         Canvas { ctx, size in
-            ctx.addFilter(.alphaThreshold(min: 0.5, color: Theme.mocha))
-            ctx.addFilter(.blur(radius: 8))
+            ctx.addFilter(.alphaThreshold(min: 0.4, color: mocha))
+            ctx.addFilter(.blur(radius: 7))
             ctx.drawLayer { layer in
                 let edgeX: CGFloat = leading ? 0 : size.width
                 let active = pull > 2
 
-                // Anchor bump at the edge (half off-screen).
-                let anchorW: CGFloat = active ? 24 : 13
-                let anchorH: CGFloat = active ? 66 : 46
+                // Anchor bump at the edge (half off-screen). Visible at rest
+                // so the drawer is discoverable.
+                let anchorW: CGFloat = active ? 26 : 20
+                let anchorH: CGFloat = active ? 70 : 60
                 layer.fill(
                     Capsule().path(in: CGRect(x: edgeX - anchorW, y: centerY - anchorH / 2,
                                               width: anchorW * 2, height: anchorH)),
