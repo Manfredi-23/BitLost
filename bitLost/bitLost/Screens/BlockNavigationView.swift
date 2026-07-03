@@ -284,70 +284,34 @@ struct BlockNavigationView: View {
     }
 }
 
-// MARK: - Placeholder compass + soft chevron arrow (swapped for SVG art later)
-
-/// Chunky rounded chevron pointing up, ported from the approved mockup.
-private struct NavArrowShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let pts: [(CGFloat, CGFloat)] = [(150, 86), (243, 196), (212, 220), (150, 152), (88, 220), (57, 196)]
-        let sx = rect.width / 300, sy = rect.height / 300
-        var p = Path()
-        p.move(to: CGPoint(x: pts[0].0 * sx, y: pts[0].1 * sy))
-        for pt in pts.dropFirst() { p.addLine(to: CGPoint(x: pt.0 * sx, y: pt.1 * sy)) }
-        p.closeSubpath()
-        return p
-    }
-}
+// MARK: - Compass + arrow (Nav_assets SVG art, tilted into 2.5D perspective)
 
 private struct NavCompass: View {
-    var ringRotation: Double   // rotate the ring so N points to true north
+    var ringRotation: Double   // rotate the rose so N tracks true north
     var arrowAngle: Double     // rotate the arrow toward the target
     var hasFix: Bool
-    private let cardinals = ["N", "E", "S", "W"]
+
+    /// Tilt the flat art back into the ground plane for a 2.5D perspective.
+    private let tilt: Double = 52
 
     var body: some View {
-        GeometryReader { geo in
-            let s = min(geo.size.width, geo.size.height)
-            ZStack {
-                // Ring + cardinals turn with the device so N tracks north.
-                ZStack {
-                    Circle()
-                        .stroke(Theme.mocha.opacity(0.22), lineWidth: 3)
-
-                    ForEach(cardinals, id: \.self) { label in
-                        Text(label)
-                            .font(Theme.mono(13, weight: .bold))
-                            .foregroundStyle(Theme.mocha.opacity(label == "N" ? 1 : 0.4))
-                            .offset(y: -s / 2 + 2)
-                            .rotationEffect(.degrees(Double(cardinals.firstIndex(of: label) ?? 0) * 90))
-                    }
-                }
+        ZStack {
+            // Compass rose (its own SVG) turns with the device.
+            Image("nav-compass")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Theme.mocha.opacity(0.85))
                 .rotationEffect(.degrees(ringRotation))
 
-                arrow
-                    .frame(width: s * 0.62, height: s * 0.62)
-                    .rotationEffect(.degrees(arrowAngle))
-                    .opacity(hasFix ? 1 : 0.35)
-            }
-            .frame(width: geo.size.width, height: geo.size.height)
+            // Arrow (isolated SVG) spins toward the target, independent of the rose.
+            Image("nav-arrow")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Theme.mocha)
+                .rotationEffect(.degrees(arrowAngle))
+                .opacity(hasFix ? 1 : 0.35)
         }
-    }
-
-    private var arrow: some View {
-        ZStack {
-            // mocha extrusion
-            NavArrowShape()
-                .fill(Theme.mocha)
-                .offset(y: 10)
-            NavArrowShape()
-                .stroke(Theme.mocha, style: StrokeStyle(lineWidth: 9, lineJoin: .round))
-                .offset(y: 10)
-            // outline top face
-            NavArrowShape()
-                .fill(Theme.chartreuse)
-            NavArrowShape()
-                .stroke(Theme.mocha, style: StrokeStyle(lineWidth: 9, lineJoin: .round))
-        }
+        .rotation3DEffect(.degrees(tilt), axis: (x: 1, y: 0, z: 0), anchor: .center, perspective: 0.5)
     }
 }
 
