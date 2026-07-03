@@ -1,4 +1,4 @@
-# BitLost — Feature Study: Liquid Edge Drawers
+# BitLost — Feature Study: Liquid Edge Drawers + 3D Block Navigation
 
 **Date:** 2026-07-03 · **Author:** Claude (feasibility study for Manfredi)
 **Status:** Exploration — no code written, no branch. A thinking document.
@@ -10,194 +10,254 @@
 Inspired by the way iOS deforms the screen's black edge — a liquid "blob"
 bulging inward — near the volume buttons when you touch them.
 
-The pitch: use the touchscreen's sensing to detect where a finger **hovers**
-near an edge, and when it nears the **middle of the right edge**, a little
-**yellow blob/arrow** oozes out from that edge to signal "you can tap here."
-Tapping opens a **new page sliding in from the right** (settings, disclaimers,
-whatever we decide).
+The original pitch used **finger hover** to reveal an edge blob. Hover isn't
+possible on iPhone (see §2), so the mechanic is **touch-driven liquid edge
+drawers** instead. Two edges, decided:
 
-**Extension (added later):** mirror the same mechanic on the **left edge**,
-where dragging it open **returns to the area-selection screen** — a more
-discoverable path than tapping the BitLost logo (which isn't obvious).
+- **Right edge → 3D block navigation** — a 3D arrow giving **direction and
+  elevation** to a selected block (see the sketch: heading arrow, a big
+  "340 mt" readout, a compass ring, and a "selected block" card). **This is now
+  the confirmed content of the right page.** Full design in §4.
+- **Left edge → back to area selection** — a more discoverable path than the
+  logo tap (left = back, right = forward/more).
 
-This document answers: *is the hover part possible, and if not, what's the
-best version we can actually ship?*
+**Topo credits stay on the map, full stop** — they are *not* moving into a
+drawer. (Supersedes the earlier suggestion in this doc.)
 
 ---
 
 ## 2. Can an iPhone detect a hovering finger? — **No.**
 
-Not on iPhone, and not by any App Store-legal route. This is the load-bearing
-finding, so here's the full picture:
+Not on iPhone, and not by any App Store-legal route. The load-bearing finding:
 
 - **The hardware can, but the OS won't tell us.** A capacitive digitizer can
-  physically sense a finger a few millimetres off the glass (near-field mutual
-  capacitance). A few old Android phones exposed this — Samsung "Air View,"
-  Synaptics "floating touch." **Apple surfaces none of that raw capacitance to
-  apps.** A `UITouch` is only created once the finger actually contacts the
-  glass and crosses the detection threshold. The near-field signal exists in
-  the hardware and is discarded in firmware.
+  physically sense a finger a few millimetres off the glass (near-field
+  capacitance). Some old Android phones exposed this ("Air View," "floating
+  touch"). **Apple surfaces none of that raw capacitance to apps.** A `UITouch`
+  is created only once the finger contacts the glass.
 - **The "hover" APIs that exist are for pointers, not bare fingers:**
-  - `UIHoverGestureRecognizer` / SwiftUI `.onHover` / `.hoverEffect` — fire for
-    a **trackpad/mouse pointer** (iPad + Magic Keyboard, Mac Catalyst) or an
-    Apple Pencil. On a normal iPhone with no pointer device, they never fire.
-  - **Apple Pencil hover** — iPad Pro M2+/Air M2 only. Pencil, not finger;
-    iPad, not iPhone.
-  - **Vision Pro** — eye-gaze provides hover, but that's a different platform.
-- **BitLost is iPhone-only, portrait.** None of the above apply.
-- **Any workaround would need private APIs** to read raw capacitance =
-  **guaranteed App Store rejection.**
+  `UIHoverGestureRecognizer` / `.onHover` / `.hoverEffect` fire for a
+  trackpad/mouse pointer (iPad + Magic Keyboard, Mac Catalyst) or Apple Pencil;
+  **Apple Pencil hover** is iPad Pro M2+/Air M2 only; Vision Pro uses eye-gaze.
+  BitLost is **iPhone-only, portrait** — none apply.
+- Any workaround needs **private APIs = App Store rejection.**
 
-**Conclusion:** the "finger approaches → blob emerges" *trigger* cannot be
-built. We drop hover as an input. Everything else in the idea survives.
+**Conclusion:** drop hover as an input. Everything else survives.
 
 ### Bonus: what the volume-button effect actually is
 
-That gooey edge deformation is iOS 26's **Liquid Glass** system rendering, and
-it is triggered by the **physical button press** — a touch/press event, **not
-proximity**. It's system-level; apps can't invoke that specific effect. Note
-the inspiration itself is press-driven, so re-basing our feature on **touch**
-is faithful to what was admired, not a downgrade.
+That gooey deformation is iOS 26's **Liquid Glass** system rendering, triggered
+by the **physical button press** (a touch event, not proximity). System-level;
+apps can't invoke it. The inspiration is press-driven, so re-basing on touch is
+faithful, not a downgrade.
 
 ---
 
-## 3. The buildable design: touch-driven liquid edge drawers
+## 3. The buildable shell: touch-driven liquid edge drawers
 
-Same delight, different (and better-supported) input. Instead of hover, the
-blob reacts to **touch and edge-drag**.
+Instead of hover, the blob reacts to **touch and edge-drag**.
 
-### Right edge — utility drawer
+- A thin (~20 pt) invisible strip down each active edge is the gesture target.
+- **Drag-in** from the edge → a **yellow metaball blob** stretches out and
+  follows the finger (rubber-band, gooey, snaps) — same liquid family as the
+  v3.11 morphing chevron, dialled up.
+- Past a threshold (or a tap on the blob) → the page slides in.
+- Haptics at peek → snap → open (vocabulary already in `Theme`).
 
-- A thin (~20 pt) invisible strip down the right edge is the gesture target.
-- **Touch-down or drag-in** from the edge → a **yellow metaball blob** stretches
-  out and **follows the finger** (rubber-band, gooey, snaps). Same liquid
-  family as the morphing chevron already shipped in v3.11, dialled up.
-- Past a drag threshold (or a tap on the blob) → a **page slides in from the
-  right**.
-- Haptics at peek → snap → open (we already have the vocabulary in `Theme`).
-- **Content: TBD** (Manfredi to decide). Strong candidates: Settings, About,
-  the beta disclaimer, and the **swisstopo / topo credits** — the credits home
-  would also resolve audit finding #1 (a calm permanent place for credit
-  instead of a gate on every area entry).
+**Right edge → 3D navigation** (§4). **Left edge → area selection** (keep the
+logo tap too, as a redundant + accessible fallback).
 
-### Left edge — "back to areas" drawer
-
-- Same mechanic, mirrored. Dragging the **left** edge open → **returns to the
-  area-selection screen**.
-- Mental model is natural: **left = back, right = forward/more.**
-- More discoverable than the logo tap. **Keep the logo tap too** as a redundant
-  affordance (and for accessibility) — the drawer is the discoverable path, the
-  logo is the fallback.
-
-### Discoverability (the real job "hover" was doing)
-
-Hover was really about *signalling "you can tap here."* We solve that without it:
-
-- A subtle, always-present **edge handle that breathes/pulses** (like
-  `ChevronHint`), one per active edge; or
-- The blob **peeks out once** on first launch as a coach hint, then tucks away; or
-- Contextual auto-peek (e.g., the left "areas" handle peeks the first time you
-  land on the map).
+**Discoverability** (the real job hover was doing): a subtle always-present
+edge handle that **breathes/pulses** (like `ChevronHint`), and/or a one-time
+**peek** on first launch.
 
 ---
 
-## 4. How the liquid blob works (technical sketch)
+## 4. The right drawer in depth: 3D block navigation
 
-Four ways to render the goo, cheapest → richest:
+A compass-style "point me to the boulder" view. Not a map — a **wayfinder**.
 
-1. **Custom `Shape` "liquid pull"** *(recommended starting point).* A path of two
-   circles joined by a smooth bezier "neck" — the classic dragged-bubble /
-   chat-head shape. Parameterise by pull distance; the neck thins as you drag and
-   **detaches (snaps)** past a threshold. Fully deterministic, animatable via
-   `animatableData` — exactly the technique behind our `ChevronShape` morph, so
-   it's familiar ground.
-2. **`Canvas` metaball** *(gooiest look).* Draw circles into a `Canvas`, apply
-   `GraphicsContext` `.blur(radius:)` then `addFilter(.alphaThreshold(...))` —
-   the standard metaball recipe where overlapping blurs fuse into one liquid
-   mass. More organic, slightly less controllable.
-3. **Metal shader** via `.distortionEffect(_:)` / `.layerEffect(_:)` (iOS 17+)
-   for true liquid refraction that bends the map behind the blob. Most premium,
-   most work, needs a small MSL shader.
-4. **Real Liquid Glass** — `.glassEffect()` / `GlassEffectContainer` with shape
-   morphing. **iOS 26+ only** (see §5).
+### 4.1 What it shows (from the sketch)
 
-**Interaction:** `UIScreenEdgePanGestureRecognizer` (purpose-built for edge
-pulls) or a SwiftUI `DragGesture` scoped to the edge strip. Rubber-band with the
-`pow(distance, 0.72)` damping already used on the bottom sheet; snap on a
-distance **or** velocity threshold; haptics at each state change. The page can
-be an **interactive transition** driven by drag progress (the blob "becomes" the
-page) or, simpler, a `.transition(.move(edge: .trailing/.leading))`.
+- **A 3D directional arrow** that points, in real space, toward the selected
+  block — it swings as you rotate the phone, like Find My pointing at an AirTag.
+- **A large readout** ("340 mt") — the **distance** to the block, and an
+  **elevation delta** (e.g. "↑ 40 m" — the boulder is above/below you).
+- **A compass ring** the arrow floats over (the horizontal plane).
+- **A "selected block" card** naming the current target (block + sector), with a
+  way to change it.
+
+### 4.2 Entry points (your UX)
+
+- **Block already selected → swipe right** → nav opens straight to that block.
+- **Swipe right with nothing selected** → a **chooser** first: a search bar to
+  pick a **block or a line** (reusing the v3.11/3.12 ranked search we already
+  built; picking a line navigates to its block, since coordinates are
+  block-level). Then nav.
+- From nav, a tap on the "selected block" card returns to the chooser to
+  re-target.
+
+### 4.3 Sensors & math — all already within reach
+
+| Need | Source | Status |
+|---|---|---|
+| User position | `CLLocationManager` (when-in-use) | **already used** for the blue dot |
+| Phone heading (which way it faces) | `CLLocationManager.startUpdatingHeading()` → `CLHeading.trueHeading` | new, no extra permission |
+| Bearing user→block | great-circle formula from two lat/lon | trivial math |
+| Horizontal distance | `CLLocation.distance(from:)` | trivial — this is the "340 mt" |
+| Elevation delta | block altitude − device altitude | **needs block elevations** (see 4.4) |
+
+The arrow's on-screen angle = `bearing(user→block) − deviceHeading`. Rotate the
+phone, the arrow keeps pointing at the boulder. Tilt it up/down by the vertical
+angle `atan2(elevationDelta, distance)`, or just surface the "↑ 40 m" readout.
+
+### 4.4 Elevation data — the one new dependency
+
+Our CSVs have lat/lon but **no elevation**. Two clean options:
+
+- **Bake it (recommended).** swisstopo publishes a free **height service**
+  (`api3.geo.admin.ch` height endpoint over their DEM). A one-time script looks
+  up every block's altitude and writes a new `elevation` CSV column. Keeps the
+  app **fully offline at runtime** and preserves the "Data Not Collected"
+  posture (no runtime network calls). Nice swisstopo synergy again.
+- Device altitude comes from `CLLocation.altitude` (GPS, ±10–30 m) or barometric
+  relative change via `CMAltimeter`. GPS altitude is the weak link, but for
+  "≈40 m up" it's directionally fine.
+
+### 4.5 Rendering the 3D arrow
+
+Cheapest → richest:
+
+1. **SwiftUI `.rotation3DEffect` on a stylised 2D arrow** — fast MVP to validate
+   the sensor UX; won't have the extruded/ridged look in the sketch.
+2. **SceneKit (`SCNView`) — recommended.** Real 3D: an extruded arrow
+   (`SCNGeometry` or a bundled `.usdz`), a `SCNTorus` ring, lighting,
+   mocha/chartreuse materials. Rotate the arrow node by bearing, tilt by
+   elevation. This is exactly the sketch, and it's tractable — the classic
+   "compass arrow in 3D" use case. **No AR, no ARKit** — works anywhere,
+   battery-friendly.
+3. **RealityKit / ARKit (AR mode)** — arrow composited over the live camera,
+   AR-walking-directions style. Cooler, but heavier: camera permission, world
+   tracking that wobbles under canopy/cliffs, more battery, more failure modes.
+   **Recommend as a later optional mode, not v1.**
+4. **Metal** — full control, most work. Only if we want custom liquid/refraction
+   on the arrow itself.
+
+Optional flourish: `CoreMotion` device attitude (pitch/roll) so the arrow feels
+gravity-aware. Not required for a flat compass.
+
+### 4.6 Accuracy & honesty (important for a climbing app)
+
+Bouldering areas sit in **forested valleys under cliffs** — the worst case for
+both sensors:
+
+- **GPS** can be ±10–30 m and jumpy there → the arrow will wobble. Smooth
+  heading + location with low-pass filters.
+- **Compass** needs calibration and is thrown off by metal (via ferrata,
+  MagSafe/magnet cases). Watch `CLHeading.headingAccuracy`; show the figure-8
+  calibration prompt when it's poor.
+- **Frame it as a directional aid, not turn-by-turn** — "the boulder is that
+  way, ~340 m, ~40 m up." It gets you to the block; the topo does the rest.
+  This matches BitLost's whole ethos and honest voice.
+- **Degrade gracefully:** no/low-accuracy location → show distance-only or a
+  friendly "can't get a fix here" state instead of a confidently-wrong arrow.
+
+### 4.7 Privacy
+
+No posture change: heading needs **no new permission** beyond the location we
+already have; everything stays **on-device**; baking elevations (4.4) keeps
+runtime **fully offline**. The "Data Not Collected" label still holds.
 
 ---
 
-## 5. iOS version / availability strategy
+## 5. How the liquid blob works (edge-drawer shell tech)
 
-The one real gotcha, and the "availability" question to decide:
+Rendering the goo, cheapest → richest:
 
-- **BitLost deployment target: iOS 17.** Real Liquid Glass APIs
-  (`.glassEffect`, `GlassEffectContainer`): **iOS 26+.**
-- **Options:**
-  1. **Hand-roll the goo on iOS 17** *(recommended).* Options 1–3 above all work
-     on iOS 17, so **every tester gets the identical look.** Full control.
-  2. **Availability-gate:** `if #available(iOS 26, *)` → real Liquid Glass, else
-     hand-rolled fallback. More work; two divergent looks to maintain.
-  3. **Raise the deployment floor to iOS 26** — **no**, it would cut off most of
-     the install base for a cosmetic API.
-- **Recommendation:** ship #1 now. Optionally layer #2 later if the real glass
-  proves worth the divergence.
+1. **Custom `Shape` "liquid pull"** *(recommended start).* Two circles joined by
+   a smooth bezier "neck" that thins and **snaps** past a threshold — the
+   dragged-bubble shape. Deterministic, animatable via `animatableData`; same
+   technique as our `ChevronShape`.
+2. **`Canvas` metaball** — blurred circles + `addFilter(.alphaThreshold(...))`
+   fuse into one liquid mass. Gooiest look, less controllable.
+3. **Metal shader** via `.distortionEffect`/`.layerEffect` (iOS 17+) for true
+   refraction that bends the map behind the blob. Most premium, most work.
+4. **Real Liquid Glass** (`.glassEffect`) — iOS 26+ only (see §6).
+
+**Interaction:** `UIScreenEdgePanGestureRecognizer` or an edge-scoped
+`DragGesture`; rubber-band with the `pow(distance, 0.72)` damping already used
+on the bottom sheet; snap on distance/velocity; haptics per state change.
 
 ---
 
-## 6. Integration risks & requirements
+## 6. iOS version / availability strategy
 
-- **Map gesture conflict.** The edge strips overlap `MKMapView`, which greedily
-  consumes pans. The edge-pan recogniser must win **only** in the thin edge
-  strip and yield everywhere else. `UIScreenEdgePanGestureRecognizer` is designed
-  for exactly this and coexists with other recognisers — but it needs testing so
-  it never steals the map's panning.
+- **Deployment target: iOS 17.** Real Liquid Glass (`.glassEffect`,
+  `GlassEffectContainer`): **iOS 26+.** SceneKit for the 3D arrow: **iOS 17 fine.**
+- **Options:** (1) **hand-roll the goo on iOS 17** so every tester gets the same
+  look *(recommended)*; (2) `if #available(iOS 26, *)` real glass with a
+  hand-rolled fallback (two looks to maintain); (3) raise the floor to iOS 26 —
+  **no**, cuts off the install base for a cosmetic API.
+
+---
+
+## 7. Integration risks & requirements
+
+- **Map gesture conflict.** Edge strips overlap `MKMapView`, which greedily
+  eats pans. The edge-pan recogniser must win **only** in the thin strip.
+  `UIScreenEdgePanGestureRecognizer` is built for this but needs device testing.
 - **System gestures.** Bottom edge = Home indicator (reserved). Left/right
-  vertical edges are free on this screen (no navigation stack to trigger the
-  system back-swipe). The new drawers move on the **horizontal** axis, so they
-  don't fight the vertical bottom sheet, search, or selection bar.
-- **Accessibility.** Edge gestures are invisible to VoiceOver, so each drawer
-  **must** also be a real accessible element/button (e.g. keep the logo tap for
-  areas; add a visible control for the right page). Hit targets ≥ 44 pt.
-- **Reduce Motion.** Fall back to a plain slide with no goo, consistent with the
-  rest of the app.
+  vertical edges are free here (no nav stack). Drawers move horizontally, so
+  they don't fight the vertical bottom sheet / search / selection bar.
+- **Sensors & battery.** Heading + location updates while the nav view is open;
+  stop them when it closes. Non-AR keeps battery reasonable; AR would not.
+- **Accessibility.** Edge gestures are invisible to VoiceOver → each drawer must
+  also be a real accessible control. The 3D arrow needs a **text equivalent**
+  ("Head north-east, 340 m, 40 m up"). Hit targets ≥ 44 pt.
+- **Reduce Motion.** Blob → plain slide; the nav arrow is *functional* motion so
+  it stays, but offer the numeric/text readout as the calm alternative.
 
 ---
 
-## 7. Effort estimate
+## 8. Effort estimate
 
 | Piece | Effort |
 |---|---|
-| Side page + slide-in transition | Low (≈ a day) |
-| Liquid blob that stretches with the finger (option 1) | Moderate — the "juice" |
-| Left/right edge-pan wiring without breaking the map | Moderate — needs device testing |
-| Metal-shader refraction (option 3) | Higher — optional polish |
-| Discoverability handle + first-run peek | Low |
+| Edge-drawer shell (blob + slide + haptics), option 1 | Moderate — the "juice" |
+| Left edge → area selection | Low (logic exists via logo tap) |
+| Right chooser (reuse existing ranked search) | Low–Moderate |
+| Bake block elevations from swisstopo DEM (one-time script + CSV column) | Low–Moderate (data task) |
+| Sensor fusion: heading + bearing + distance + smoothing + calibration UX | Moderate |
+| 3D arrow in SceneKit (arrow, ring, materials, rotate/tilt) | Moderate–Substantial |
+| Optional AR mode (ARKit) | Substantial — later |
 
-Nothing here is research-risky; it's all standard UIKit/SwiftUI plus animation
-craft in the same family as work already shipped.
-
----
-
-## 8. Open questions for Manfredi
-
-1. **What goes in the right page?** (Settings? About? Credits? Disclaimer? A mix?)
-2. **Both edges at once, or right-first?** Left = area selection is well-defined;
-   right is waiting on Q1.
-3. **Keep the logo tap** as well as the left drawer? (Recommended: yes, for
-   redundancy + accessibility.)
-4. **Availability:** hand-roll for all (recommended) or gate real Liquid Glass
-   for iOS 26? (See §5.)
+**Suggested phasing** (de-risks the big one):
+- **Phase 1:** edge-drawer shell + left=areas + right chooser + a **flat**
+  rotating arrow with distance & elevation readouts (SwiftUI, no SceneKit).
+  Validates the sensor UX cheaply.
+- **Phase 2:** upgrade the flat arrow to the **SceneKit 3D** arrow + ring.
+- **Phase 3 (optional):** AR camera mode.
 
 ---
 
-## 9. Recommendation
+## 9. Open questions for Manfredi
 
-Drop "hover," keep everything else. Build **touch-driven liquid edge drawers**:
-**left = back to areas**, **right = utility page**, each with a breathing handle
-for discoverability, hand-rolled so every tester sees the same thing on iOS 17.
-You keep 100% of the delight you're chasing and lose only an input method the
-iPhone fundamentally cannot provide.
+1. **Elevation readout:** show it as arrow **tilt**, a **"↑ 40 m" number**, or
+   both? (Recommend both.)
+2. **Bake elevations** offline (recommended) — OK to add a one-time build script
+   + `elevation` CSV column?
+3. **AR mode** — worth planning for later, or firmly out of scope?
+4. **Phasing** — flat-arrow Phase 1 first (recommended), or straight to SceneKit?
+5. **Both edges at once**, or right (nav) first?
+
+---
+
+## 10. Recommendation
+
+Build **touch-driven liquid edge drawers** with **left = back to areas** and
+**right = 3D block navigation**, hand-rolled for iOS 17 so every tester sees the
+same thing. For the nav view, start with a **flat compass arrow** (distance +
+elevation) to prove the sensor feel, then upgrade to the **SceneKit 3D arrow**
+from the sketch. Bake block elevations from the swisstopo DEM to stay offline
+and private. Frame it honestly as a *directional aid* — it points you at the
+block; the topo (still credited on the map) does the rest.
