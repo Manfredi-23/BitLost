@@ -307,32 +307,36 @@ private struct NavCompass: View {
                 .rotationEffect(.degrees(ringRotation))
 
             // Extruded arrow spins toward the target, independent of the rose.
-            extrudedArrow
-                .rotationEffect(.degrees(arrowAngle))
+            extrudedArrow(angle: arrowAngle)
                 .opacity(hasFix ? 1 : 0.35)
         }
         .rotation3DEffect(.degrees(tilt), axis: (x: 1, y: 0, z: 0), anchor: .center, perspective: 0.5)
     }
 
-    /// Mocha extruded body (stacked filled copies) + a chartreuse top face +
-    /// your outline on top — recentred for the added depth.
-    private var extrudedArrow: some View {
+    /// Mocha extruded body + chartreuse top face + your outline. Each layer is
+    /// rotated to the heading, but the extrusion offset is applied *after* the
+    /// rotation — a constant screen direction — so the depth always falls the
+    /// same way, like a real 3D object, instead of spinning with the arrow.
+    private func extrudedArrow(angle: Double) -> some View {
         ZStack {
             ForEach(0..<extrudeLayers, id: \.self) { i in
                 Image("nav-arrow-fill")
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Theme.mocha)
+                    .rotationEffect(.degrees(angle))
                     .offset(y: CGFloat(extrudeLayers - i) * extrudeStep)
             }
             Image("nav-arrow-fill")
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Theme.chartreuse)
+                .rotationEffect(.degrees(angle))
             Image("nav-arrow")
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Theme.mocha)
+                .rotationEffect(.degrees(angle))
         }
         .offset(y: -CGFloat(extrudeLayers) * extrudeStep / 2)
     }

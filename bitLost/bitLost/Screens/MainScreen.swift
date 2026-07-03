@@ -195,12 +195,16 @@ struct MainScreen: View {
                         // Rubber-band past the break so the pull has heft.
                         let eased = raw <= 90 ? raw : 90 + CGFloat(pow(Double(raw - 90), 0.6))
                         let broke = eased >= LiquidEdgeBlob.breakPoint
+                        // Vertical position follows the finger directly; only the
+                        // stretch (pull) springs, so it lags elastically and bounces.
+                        if leading { leftY = value.location.y } else { rightY = value.location.y }
+                        withAnimation(.interactiveSpring(response: 0.2, dampingFraction: 0.6)) {
+                            if leading { leftPull = eased } else { rightPull = eased }
+                        }
                         if leading {
-                            leftPull = eased; leftY = value.location.y
                             if broke && !leftBroken { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
                             leftBroken = broke
                         } else {
-                            rightPull = eased; rightY = value.location.y
                             if broke && !rightBroken { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
                             rightBroken = broke
                         }
@@ -216,9 +220,11 @@ struct MainScreen: View {
                                 appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
                             }
                         }
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
-                            if leading { leftPull = 0; leftBroken = false } else { rightPull = 0; rightBroken = false }
+                        // Bouncy snap-back (low damping = a little overshoot).
+                        withAnimation(.spring(response: 0.4, dampingFraction: 0.48)) {
+                            if leading { leftPull = 0 } else { rightPull = 0 }
                         }
+                        if leading { leftBroken = false } else { rightBroken = false }
                     }
             )
     }
@@ -406,10 +412,19 @@ struct MainScreen: View {
 /// layer fuse into one liquid mass (the classic metaball recipe): a resting
 /// bump at the edge, and — while dragging — a neck of tapering bulbs pulling
 /// out to the finger.
-private struct LiquidEdgeBlob: View {
+private struct LiquidEdgeBlob: View, Animatable {
     let leading: Bool
-    let pull: CGFloat
+    var pull: CGFloat
     let centerY: CGFloat
+
+    // Conform to Animatable so SwiftUI interpolates `pull` under withAnimation
+    // and redraws the Canvas each step — the spring then makes the stretch lag,
+    // overshoot and bounce instead of snapping rigidly. (centerY tracks the
+    // finger directly, no spring, so the blob never flies in from the top.)
+    var animatableData: CGFloat {
+        get { pull }
+        set { pull = newValue }
+    }
 
     // Chartreuse blob: subtle at rest, a liquid pull that stretches, thins,
     // and — past breakPoint — snaps the neck so a bubble floats free.
