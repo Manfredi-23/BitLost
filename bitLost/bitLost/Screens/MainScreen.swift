@@ -400,42 +400,46 @@ private struct LiquidEdgeBlob: View {
     let pull: CGFloat
     let centerY: CGFloat
 
-    // Explicit mocha (not the named asset) so the Canvas filter always resolves.
-    private let mocha = Color(red: 0.212, green: 0.173, blue: 0.157)
+    // Chartreuse blob: subtle (near-invisible on the chartreuse border) at
+    // rest, a clean liquid pull over the map while dragging.
+    private let chartreuse = Color(red: 0.886, green: 0.949, blue: 0.047)
 
     var body: some View {
         Canvas { ctx, size in
-            ctx.addFilter(.alphaThreshold(min: 0.4, color: mocha))
-            ctx.addFilter(.blur(radius: 7))
+            ctx.addFilter(.alphaThreshold(min: 0.45, color: chartreuse))
+            ctx.addFilter(.blur(radius: 11))
             ctx.drawLayer { layer in
                 let edgeX: CGFloat = leading ? 0 : size.width
+                let dir: CGFloat = leading ? 1 : -1
                 let active = pull > 2
 
-                // Anchor bump at the edge (half off-screen). Visible at rest
-                // so the drawer is discoverable.
-                let anchorW: CGFloat = active ? 26 : 20
-                let anchorH: CGFloat = active ? 70 : 60
-                layer.fill(
-                    Capsule().path(in: CGRect(x: edgeX - anchorW, y: centerY - anchorH / 2,
-                                              width: anchorW * 2, height: anchorH)),
-                    with: .color(.black)
-                )
-
-                guard active else { return }
-
-                // Tapering bulbs form the gooey neck out to the finger.
-                let steps = 4
-                for i in 1...steps {
-                    let t = CGFloat(i) / CGFloat(steps)
-                    let x = leading ? t * pull : size.width - t * pull
-                    let r = 20 - 8 * t
-                    layer.fill(Circle().path(in: CGRect(x: x - r, y: centerY - r, width: r * 2, height: r * 2)),
+                // Resting: a slim, low-key sliver hugging the edge.
+                if !active {
+                    let w: CGFloat = 6, h: CGFloat = 34
+                    layer.fill(Capsule().path(in: CGRect(x: edgeX - w, y: centerY - h / 2, width: w * 2, height: h)),
                                with: .color(.black))
+                    return
                 }
-                let tipX = leading ? pull : size.width - pull
-                let tr: CGFloat = 15
-                layer.fill(Circle().path(in: CGRect(x: tipX - tr, y: centerY - tr, width: tr * 2, height: tr * 2)),
+
+                // Active: anchor bulb + a solid tapering neck + finger bulb.
+                // Blur + threshold fuse them into one smooth teardrop (no
+                // discrete "finger" bumps).
+                let anchorR: CGFloat = 30
+                let tipR: CGFloat = 17
+                let tipX = edgeX + dir * pull
+
+                layer.fill(Circle().path(in: CGRect(x: edgeX - anchorR, y: centerY - anchorR, width: anchorR * 2, height: anchorR * 2)),
                            with: .color(.black))
+                layer.fill(Circle().path(in: CGRect(x: tipX - tipR, y: centerY - tipR, width: tipR * 2, height: tipR * 2)),
+                           with: .color(.black))
+
+                var neck = Path()
+                neck.move(to: CGPoint(x: edgeX, y: centerY - anchorR * 0.78))
+                neck.addLine(to: CGPoint(x: tipX, y: centerY - tipR * 0.85))
+                neck.addLine(to: CGPoint(x: tipX, y: centerY + tipR * 0.85))
+                neck.addLine(to: CGPoint(x: edgeX, y: centerY + anchorR * 0.78))
+                neck.closeSubpath()
+                layer.fill(neck, with: .color(.black))
             }
         }
     }
