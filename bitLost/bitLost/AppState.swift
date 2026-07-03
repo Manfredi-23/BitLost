@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreLocation
+import UIKit
 
 enum SheetState: Equatable {
     case collapsed
@@ -24,6 +25,19 @@ enum ClimbSortOrder: String, CaseIterable {
     case alphabetical = "A–Z"
 }
 
+/// A one-shot request to fly the map camera somewhere (e.g. a sector picked
+/// from search results). The map performs each request exactly once, keyed
+/// by `id`, so it never fights the user's own panning afterwards.
+struct MapFocus: Equatable {
+    let id: UUID
+    let center: CLLocationCoordinate2D
+    let span: Double
+
+    static func == (lhs: MapFocus, rhs: MapFocus) -> Bool {
+        lhs.id == rhs.id
+    }
+}
+
 @Observable
 final class AppState {
     var selectedArea: BoulderingArea = .chironico
@@ -41,6 +55,8 @@ final class AppState {
     var isSelectionActive: Bool { selectedClimb != nil }
 
     var tappedBlock: Block? = nil
+
+    var mapFocus: MapFocus? = nil
 
     var sortOrder: ClimbSortOrder = .alphabetical
 
@@ -89,12 +105,38 @@ final class AppState {
 
     func selectBlock(_ block: Block) {
         searchOpenedList = false
+        hideKeyboard()
         withAnimation(Theme.sheetSpring) {
             selectedClimb = nil
             tappedBlock = block
             activeTab = nil
             sheetState = .listOpen
         }
+    }
+
+    /// Flies the map to fit the given blocks (a sector picked from search)
+    /// and collapses the sheet so the map takes the stage.
+    func focusMap(on blocks: [Block]) {
+        guard !blocks.isEmpty else { return }
+
+        let latitudes = blocks.map { $0.latitude }
+        let longitudes = blocks.map { $0.longitude }
+        let center = CLLocationCoordinate2D(
+            latitude: (latitudes.min()! + latitudes.max()!) / 2,
+            longitude: (longitudes.min()! + longitudes.max()!) / 2
+        )
+        let latitudeMeters = (latitudes.max()! - latitudes.min()!) * 111_320
+        let longitudeMeters = (longitudes.max()! - longitudes.min()!) * 111_320 * cos(center.latitude * .pi / 180)
+        let span = max(500, max(latitudeMeters, longitudeMeters) * 1.4)
+
+        hideKeyboard()
+        selectedClimb = nil
+        mapFocus = MapFocus(id: UUID(), center: center, span: span)
+        collapse()
+    }
+
+    private func hideKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
     func dismissSelection() {

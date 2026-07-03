@@ -56,7 +56,12 @@ struct ClimbRow: View {
         .background(Theme.chartreuse)
         .opacity(appeared ? (climb.isVerified ? 1 : 0.6) : 0)
         .offset(x: appeared ? 0 : 12)
-        .onAppear {
+        // .task, not .onAppear: when a List reuses an on-screen cell for a
+        // different climb (live search re-ranking on every keystroke), the
+        // fresh identity resets `appeared` to false but onAppear never fires
+        // again — leaving the row permanently invisible. A task is tied to
+        // the view's identity, so it runs for every new climb in the cell.
+        .task {
             withAnimation(.easeOut(duration: 0.25)) {
                 appeared = true
             }

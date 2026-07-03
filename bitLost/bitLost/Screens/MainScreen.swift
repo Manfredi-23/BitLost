@@ -1,9 +1,11 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct MainScreen: View {
     let area: BoulderingArea
     @State private var appState = AppState()
+    @State private var keyboardHeight: CGFloat = 0
     @Query var blocks: [Block]
 
     init(area: BoulderingArea) {
@@ -40,6 +42,7 @@ struct MainScreen: View {
                                     blocks: filteredBlocks,
                                     amenities: appState.matchedAmenities,
                                     selectedClimb: appState.selectedClimb,
+                                    focus: appState.mapFocus,
                                     layer: appState.mapLayer,
                                     area: appState.selectedArea,
                                     onBlockTapped: { blockId in
@@ -85,19 +88,34 @@ struct MainScreen: View {
                     .frame(maxHeight: .infinity)
 
                     bottomSection
-                        .frame(height: bottomHeight(screenHeight: geo.size.height, bottomInset: bottomInset))
+                        .frame(height: bottomHeight(screenHeight: geo.size.height, topInset: topInset, bottomInset: bottomInset))
 
                     Spacer()
-                        .frame(height: appState.sheetState == .collapsed ? 4 : bottomInset)
+                        .frame(height: bottomSpacerHeight(bottomInset: bottomInset))
                 }
 
             }
             .ignoresSafeArea()
         }
         .sensoryFeedback(.impact(flexibility: .soft), trigger: appState.sheetState)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+            guard let endFrame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            let overlap = max(0, UIScreen.main.bounds.height - endFrame.origin.y)
+            withAnimation(Theme.sheetSpring) {
+                keyboardHeight = overlap
+            }
+        }
         .onAppear {
             appState.selectedArea = area
         }
+    }
+
+    private func bottomSpacerHeight(bottomInset: CGFloat) -> CGFloat {
+        if appState.sheetState == .collapsed {
+            return 4
+        }
+        // The keyboard covers the home indicator inset, so swap rather than add.
+        return keyboardHeight > 0 ? keyboardHeight : bottomInset
     }
 
     private var regionBlocks: [Block] {
@@ -118,7 +136,7 @@ struct MainScreen: View {
         }
     }
 
-    private func bottomHeight(screenHeight: CGFloat, bottomInset: CGFloat) -> CGFloat {
+    private func bottomHeight(screenHeight: CGFloat, topInset: CGFloat, bottomInset: CGFloat) -> CGFloat {
         switch appState.sheetState {
         case .collapsed:
             return 44
@@ -131,7 +149,13 @@ struct MainScreen: View {
             if appState.activeTab == .favorites && !hasRegionFavorites {
                 return 44 + Theme.menuBarHeight + 150
             }
-            return max(44, screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset)
+            let full = max(44, screenHeight * (1 - Theme.mapMinHeightFraction) - 40 - bottomInset)
+            guard keyboardHeight > 0 else { return full }
+            // While typing, cap the sheet so it ends at the keyboard top with
+            // the logo strip and a slice of map still visible above — the top
+            // search matches must never hide behind the keyboard.
+            let available = screenHeight - keyboardHeight - topInset - 44 - 120
+            return min(full, max(44 + Theme.menuBarHeight + 120, available))
         }
     }
 

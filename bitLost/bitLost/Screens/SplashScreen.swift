@@ -89,7 +89,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.11 — smooth moves and live search")
+                    Text("v3.12 — search finds sectors too")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 

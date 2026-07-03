@@ -1,6 +1,6 @@
 # BitLost — Complete Handover
 
-**Date:** 2026-07-02 · **App version:** v3.11 (App Store marketing version 1.0)
+**Date:** 2026-07-03 · **App version:** v3.12 (App Store marketing version 1.0)
 **Contact:** Manfredi Calamai · manfredi@raccoonsthaus.com
 
 This document is the single entry point for a team with zero prior context.
@@ -265,6 +265,7 @@ interaction spec with wireframes:
 | v3.9 | App Store prep: iPhone-only, portrait lock, hosted privacy policy, encryption exemption, iOS 17 target, beta-feedback fixes (favorites badge, cluster zoom, map-mount race) |
 | v3.10 | Field-surveyed coordinates for all 1,390 blocks + in-place coordinate-refresh migration |
 | v3.11 | Fluid sheet animation (morphing chevron, staggered menu cascade, soft haptics) + live search that opens the climb list ranked by closest match |
+| v3.12 | Search results include sector/block entity rows (sector tap flies the map there via one-shot `MapFocus`), results list fits above the keyboard, fix List cell reuse leaving re-ranked rows invisible |
 
 Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 

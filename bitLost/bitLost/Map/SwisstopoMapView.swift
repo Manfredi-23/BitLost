@@ -6,6 +6,7 @@ struct SwisstopoMapView: UIViewRepresentable {
     var blocks: [Block]
     var amenities: [AmenityPin]
     var selectedClimb: Climb?
+    var focus: MapFocus?
     var layer: MapLayer
     var area: BoulderingArea
     var onBlockTapped: ((UUID) -> Void)?
@@ -122,6 +123,13 @@ struct SwisstopoMapView: UIViewRepresentable {
             )
             uiView.setRegion(region, animated: true)
         }
+
+        // One-shot camera request (sector picked from search results).
+        if let focus, context.coordinator.lastFocusId != focus.id {
+            context.coordinator.lastFocusId = focus.id
+            let region = MKCoordinateRegion(center: focus.center, latitudinalMeters: focus.span, longitudinalMeters: focus.span)
+            uiView.setRegion(region, animated: true)
+        }
     }
 
     private func addTileOverlay(to mapView: MKMapView, layerId: String) {
@@ -226,6 +234,7 @@ struct SwisstopoMapView: UIViewRepresentable {
     class Coordinator: NSObject, MKMapViewDelegate, CLLocationManagerDelegate {
         var currentLayerId: String = MapLayer.base.rawValue
         var currentAreaId: String = ""
+        var lastFocusId: UUID?
         var onBlockTapped: ((UUID) -> Void)?
         private let locationManager = CLLocationManager()
 

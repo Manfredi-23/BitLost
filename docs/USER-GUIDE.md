@@ -34,7 +34,7 @@ The map uses official **Swisstopo** tiles (the same maps the Swiss government pu
 
 There are several ways to find what you're looking for:
 
-- **Search** — Use the search bar at the top of the map. As soon as you start typing, the climb list opens with the closest matches first, updating live with every keystroke. It searches climb names, grades, block numbers, and area/sector names. Clear the search to close the list again.
+- **Search** — Use the search bar at the top of the map. As soon as you start typing, the climb list opens with the closest matches first, updating live with every keystroke. It searches climb names, grades, block numbers, and area/sector names. Matching sectors and blocks appear as their own tappable results: tap a **SECTOR** row to fly the map to it, or a **BLOCK** row to open that block's climbs. Clear the search to close the list again.
 - **All Climbs** — Tap the list icon in the menu bar to browse every climb in the current area, sorted alphabetically.
 - **Tap a pin** — Tap a block pin on the map to see all climbs on that block in the bottom sheet.
 - **Favorites** — Swipe a climb row **left** to bookmark it. Access your favorites from the bookmark icon in the menu bar.
