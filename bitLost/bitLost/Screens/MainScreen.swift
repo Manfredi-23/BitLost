@@ -153,6 +153,8 @@ struct MainScreen: View {
     @State private var rightPull: CGFloat = 0
     @State private var leftY: CGFloat = 0
     @State private var rightY: CGFloat = 0
+    @State private var leftBroken = false
+    @State private var rightBroken = false
 
     private var edgeHandles: some View {
         GeometryReader { geo in
@@ -190,14 +192,23 @@ struct MainScreen: View {
                     .onChanged { value in
                         let inward = leading ? value.translation.width : -value.translation.width
                         let raw = max(0, inward)
-                        // Rubber-band past the open threshold so the pull has heft.
+                        // Rubber-band past the break so the pull has heft.
                         let eased = raw <= 90 ? raw : 90 + CGFloat(pow(Double(raw - 90), 0.6))
-                        if leading { leftPull = eased; leftY = value.location.y }
-                        else { rightPull = eased; rightY = value.location.y }
+                        let broke = eased >= LiquidEdgeBlob.breakPoint
+                        if leading {
+                            leftPull = eased; leftY = value.location.y
+                            if broke && !leftBroken { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+                            leftBroken = broke
+                        } else {
+                            rightPull = eased; rightY = value.location.y
+                            if broke && !rightBroken { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+                            rightBroken = broke
+                        }
                     }
                     .onEnded { value in
                         let inward = leading ? value.translation.width : -value.translation.width
-                        if inward > 60 {
+                        // Opens only once the neck has snapped — the break is the commit.
+                        if inward >= LiquidEdgeBlob.breakPoint {
                             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                             if leading {
                                 onLogoTap?()
@@ -206,7 +217,7 @@ struct MainScreen: View {
                             }
                         }
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
-                            if leading { leftPull = 0 } else { rightPull = 0 }
+                            if leading { leftPull = 0; leftBroken = false } else { rightPull = 0; rightBroken = false }
                         }
                     }
             )
@@ -400,8 +411,9 @@ private struct LiquidEdgeBlob: View {
     let pull: CGFloat
     let centerY: CGFloat
 
-    // Chartreuse blob: subtle (near-invisible on the chartreuse border) at
-    // rest, a clean liquid pull over the map while dragging.
+    // Chartreuse blob: subtle at rest, a liquid pull that stretches, thins,
+    // and — past breakPoint — snaps the neck so a bubble floats free.
+    static let breakPoint: CGFloat = 74
     private let chartreuse = Color(red: 0.886, green: 0.949, blue: 0.047)
 
     var body: some View {
@@ -412,6 +424,7 @@ private struct LiquidEdgeBlob: View {
                 let edgeX: CGFloat = leading ? 0 : size.width
                 let dir: CGFloat = leading ? 1 : -1
                 let active = pull > 2
+                let tipX = edgeX + dir * pull
 
                 // Resting: a slim, low-key sliver hugging the edge.
                 if !active {
@@ -421,23 +434,31 @@ private struct LiquidEdgeBlob: View {
                     return
                 }
 
-                // Active: anchor bulb + a solid tapering neck + finger bulb.
-                // Blur + threshold fuse them into one smooth teardrop (no
-                // discrete "finger" bumps).
-                let anchorR: CGFloat = 30
-                let tipR: CGFloat = 17
-                let tipX = edgeX + dir * pull
+                // Snapped: the neck breaks — anchor recoils to a small bump, a
+                // round bubble floats free at the finger, a droplet left behind.
+                if pull >= Self.breakPoint {
+                    layer.fill(Circle().path(in: CGRect(x: edgeX - 15, y: centerY - 15, width: 30, height: 30)), with: .color(.black))
+                    layer.fill(Circle().path(in: CGRect(x: tipX - 23, y: centerY - 23, width: 46, height: 46)), with: .color(.black))
+                    let midX = edgeX + dir * pull * 0.55
+                    layer.fill(Circle().path(in: CGRect(x: midX - 4, y: centerY - 4, width: 8, height: 8)), with: .color(.black))
+                    return
+                }
 
-                layer.fill(Circle().path(in: CGRect(x: edgeX - anchorR, y: centerY - anchorR, width: anchorR * 2, height: anchorR * 2)),
-                           with: .color(.black))
-                layer.fill(Circle().path(in: CGRect(x: tipX - tipR, y: centerY - tipR, width: tipR * 2, height: tipR * 2)),
-                           with: .color(.black))
+                // Connected: anchor + tapering neck (thins as it stretches) + finger.
+                let stretch = pull / Self.breakPoint
+                let thin = 1 - stretch * 0.55
+                let anchorR: CGFloat = 30 - 6 * stretch
+                let tipR: CGFloat = 17
+                layer.fill(Circle().path(in: CGRect(x: edgeX - anchorR, y: centerY - anchorR, width: anchorR * 2, height: anchorR * 2)), with: .color(.black))
+                layer.fill(Circle().path(in: CGRect(x: tipX - tipR, y: centerY - tipR, width: tipR * 2, height: tipR * 2)), with: .color(.black))
 
                 var neck = Path()
-                neck.move(to: CGPoint(x: edgeX, y: centerY - anchorR * 0.78))
-                neck.addLine(to: CGPoint(x: tipX, y: centerY - tipR * 0.85))
-                neck.addLine(to: CGPoint(x: tipX, y: centerY + tipR * 0.85))
-                neck.addLine(to: CGPoint(x: edgeX, y: centerY + anchorR * 0.78))
+                let aH = anchorR * 0.78 * thin
+                let tH = tipR * 0.85 * thin
+                neck.move(to: CGPoint(x: edgeX, y: centerY - aH))
+                neck.addLine(to: CGPoint(x: tipX, y: centerY - tH))
+                neck.addLine(to: CGPoint(x: tipX, y: centerY + tH))
+                neck.addLine(to: CGPoint(x: edgeX, y: centerY + aH))
                 neck.closeSubpath()
                 layer.fill(neck, with: .color(.black))
             }

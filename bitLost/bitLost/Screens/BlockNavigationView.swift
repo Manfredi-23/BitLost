@@ -293,6 +293,9 @@ private struct NavCompass: View {
 
     /// Tilt the flat art back into the ground plane for a 2.5D perspective.
     private let tilt: Double = 52
+    /// Fake extrusion: copies of the filled arrow stacked with a small offset.
+    private let extrudeLayers = 8
+    private let extrudeStep: CGFloat = 2
 
     var body: some View {
         ZStack {
@@ -303,15 +306,35 @@ private struct NavCompass: View {
                 .foregroundStyle(Theme.mocha.opacity(0.85))
                 .rotationEffect(.degrees(ringRotation))
 
-            // Arrow (isolated SVG) spins toward the target, independent of the rose.
-            Image("nav-arrow")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Theme.mocha)
+            // Extruded arrow spins toward the target, independent of the rose.
+            extrudedArrow
                 .rotationEffect(.degrees(arrowAngle))
                 .opacity(hasFix ? 1 : 0.35)
         }
         .rotation3DEffect(.degrees(tilt), axis: (x: 1, y: 0, z: 0), anchor: .center, perspective: 0.5)
+    }
+
+    /// Mocha extruded body (stacked filled copies) + a chartreuse top face +
+    /// your outline on top — recentred for the added depth.
+    private var extrudedArrow: some View {
+        ZStack {
+            ForEach(0..<extrudeLayers, id: \.self) { i in
+                Image("nav-arrow-fill")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Theme.mocha)
+                    .offset(y: CGFloat(extrudeLayers - i) * extrudeStep)
+            }
+            Image("nav-arrow-fill")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Theme.chartreuse)
+            Image("nav-arrow")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Theme.mocha)
+        }
+        .offset(y: -CGFloat(extrudeLayers) * extrudeStep / 2)
     }
 }
 
