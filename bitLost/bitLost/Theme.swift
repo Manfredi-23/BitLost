@@ -13,7 +13,11 @@ enum Theme {
         return .custom(name, size: size)
     }
 
+    // Motion vocabulary: navigation is calm (sheetSpring, pillSpring),
+    // payoffs celebrate with a touch of overshoot (payoffSpring).
     static let sheetSpring = Animation.spring(response: 0.5, dampingFraction: 0.78)
+    static let pillSpring = Animation.spring(response: 0.35, dampingFraction: 0.8)
+    static let payoffSpring = Animation.spring(response: 0.45, dampingFraction: 0.6)
 
     /// Staggered spring for items cascading into view (menu bar icons).
     static func cascade(_ index: Int) -> Animation {

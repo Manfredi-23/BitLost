@@ -6,6 +6,7 @@ import SwiftUI
 struct ChevronHint: View {
     let pointsUp: Bool
     @State private var breathing = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var direction: CGFloat { pointsUp ? 1 : -1 }
 
@@ -16,7 +17,9 @@ struct ChevronHint: View {
             .frame(width: 44, height: 28)
             .offset(y: direction * (breathing ? -3 : 0))
             .contentShape(Rectangle())
+            .accessibilityLabel(pointsUp ? "Open menu" : "Close menu")
             .onAppear {
+                guard !reduceMotion else { return }
                 withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
                     breathing = true
                 }

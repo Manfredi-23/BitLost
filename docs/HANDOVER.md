@@ -1,6 +1,6 @@
 # BitLost — Complete Handover
 
-**Date:** 2026-07-03 · **App version:** v3.12 (App Store marketing version 1.0)
+**Date:** 2026-07-03 · **App version:** v3.13 (App Store marketing version 1.0)
 **Contact:** Manfredi Calamai · manfredi@raccoonsthaus.com
 
 This document is the single entry point for a team with zero prior context.
@@ -209,7 +209,9 @@ versioned migration instead of relying on that fallback.
 **Launch:** chartreuse splash → logo glitch animation (~1.2s) → logo slides
 up revealing the area wheel picker (iPhone-alarm style) → "LET'S GO" →
 first launch only: beta disclaimer ("I'LL TAKE MY CHANCES") → per-area topo
-credit screen → MainScreen. Splash footer shows the version line.
+credit screen → MainScreen. Splash footer shows the version line. Tapping
+the BitLost logo on the map returns to the picker (no glitch replay) for
+area switching; the per-area credit screen shows again on entry.
 
 **Finding a climb:** search bar (typing opens the climb list live, ranked
 closest-match first — names, grades, block numbers, sectors, amenity
@@ -239,10 +241,12 @@ interaction spec with wireframes:
 - **Type:** Ojuju Bold (display/titles), IBM Plex Mono regular+bold (body,
   data, UI chrome). Registered via `UIAppFonts` in `Info.plist`; helpers
   `Theme.ojuju(_:)` / `Theme.mono(_:weight:)`.
-- **Motion:** one shared spring (`response 0.4, damping 0.85`) for sheet
-  and selection transitions; `ScaleButtonStyle` for press feedback; small
-  purposeful micro-interactions (chevron bounce, row fade-in, divider
-  sweep).
+- **Motion & haptics:** a small vocabulary in `Theme` — `sheetSpring` and
+  `pillSpring` for calm navigation, `payoffSpring` (overshoot) for payoffs
+  (logging, favoriting); `ScaleButtonStyle` for presses; haptics only at
+  meaningful moments (sheet snaps, favorite, send logged = success, area
+  arrival, selection ticks). Decorative motion (glitch, breathing chevron,
+  cascades, pyramid growth) is disabled under Reduce Motion.
 - **Voice:** dry, self-aware, climber-humored. See area taglines in
   `BoulderingArea.swift` and the splash footer. Keep new copy in that voice.
 - Source assets (SVG logo, icon exports, fonts, reference screens) live in
@@ -266,6 +270,7 @@ interaction spec with wireframes:
 | v3.10 | Field-surveyed coordinates for all 1,390 blocks + in-place coordinate-refresh migration |
 | v3.11 | Fluid sheet animation (morphing chevron, staggered menu cascade, soft haptics) + live search that opens the climb list ranked by closest match |
 | v3.12 | Search results include sector/block entity rows (sector tap flies the map there via one-shot `MapFocus`), results list fits above the keyboard, fix List cell reuse leaving re-ranked rows invisible |
+| v3.13 | Logo tap returns to the area picker; premium motion/haptics pass (motion vocabulary in `Theme`, sliding pills, payoff pops, meaningful haptics, Reduce Motion respected); UX audit delivered as `UX-AUDIT-2026-07-03.md` |
 
 Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 
@@ -304,6 +309,7 @@ Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 | Doc | What it is |
 |---|---|
 | [`USER-GUIDE.md`](./USER-GUIDE.md) | End-user manual |
+| [`UX-AUDIT-2026-07-03.md`](./UX-AUDIT-2026-07-03.md) | Ranked UX findings awaiting Manfredi's pick |
 | [`TESTFLIGHT-PUBLIC-BETA.md`](./TESTFLIGHT-PUBLIC-BETA.md) | App Store Connect pre-fill walkthrough |
 | [`PRIVACY.md`](./PRIVACY.md) | Pointer to canonical hosted policy |
 | [`rights/`](./rights/README.md) | Content-rights paper trail + open items |

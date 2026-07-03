@@ -5,6 +5,8 @@ struct AllClimbsListView: View {
     @Bindable var appState: AppState
     @Query var allClimbs: [Climb]
     @State private var climbToLog: Climb?
+    @Namespace private var sortPill
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var regionClimbs: [Climb] {
         allClimbs.filter { $0.block?.region == appState.selectedArea.id }
@@ -241,20 +243,25 @@ struct AllClimbsListView: View {
     private var browseContent: some View {
         HStack(spacing: 8) {
             ForEach(ClimbSortOrder.allCases, id: \.self) { order in
+                let isActive = appState.sortOrder == order
                 Button {
-                    withAnimation {
+                    withAnimation(reduceMotion ? nil : Theme.pillSpring) {
                         appState.sortOrder = order
                     }
                 } label: {
                     Text(order.rawValue)
-                        .font(Theme.mono(12, weight: appState.sortOrder == order ? .bold : .regular))
-                        .foregroundStyle(appState.sortOrder == order ? Theme.chartreuse : Theme.mocha)
+                        .font(Theme.mono(12, weight: isActive ? .bold : .regular))
+                        .foregroundStyle(isActive ? Theme.chartreuse : Theme.mocha)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(
-                            Capsule()
-                                .fill(appState.sortOrder == order ? Theme.mocha : Color.clear)
-                        )
+                        .background {
+                            // One pill slides between the chips.
+                            if isActive {
+                                Capsule()
+                                    .fill(Theme.mocha)
+                                    .matchedGeometryEffect(id: "sort-pill", in: sortPill)
+                            }
+                        }
                         .overlay(
                             Capsule()
                                 .stroke(Theme.mocha, lineWidth: 1)

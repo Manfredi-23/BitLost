@@ -4,12 +4,14 @@ import UIKit
 
 struct MainScreen: View {
     let area: BoulderingArea
+    let onLogoTap: (() -> Void)?
     @State private var appState = AppState()
     @State private var keyboardHeight: CGFloat = 0
     @Query var blocks: [Block]
 
-    init(area: BoulderingArea) {
+    init(area: BoulderingArea, onLogoTap: (() -> Void)? = nil) {
         self.area = area
+        self.onLogoTap = onLogoTap
     }
 
     var body: some View {
@@ -24,11 +26,20 @@ struct MainScreen: View {
                 VStack(spacing: 0) {
                     Spacer().frame(height: topInset)
 
-                    Image("logo")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 28)
-                        .padding(.vertical, 6)
+                    Button {
+                        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                        onLogoTap?()
+                    } label: {
+                        Image("logo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 28)
+                            .padding(.vertical, 6)
+                            .padding(.horizontal, 24)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(ScaleButtonStyle())
+                    .accessibilityLabel("Switch area")
 
                     ZStack(alignment: .top) {
                         // Only mount the map once its container has a real size.
@@ -98,6 +109,7 @@ struct MainScreen: View {
             .ignoresSafeArea()
         }
         .sensoryFeedback(.impact(flexibility: .soft), trigger: appState.sheetState)
+        .sensoryFeedback(.selection, trigger: appState.isSelectionActive)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
             guard let endFrame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
             let overlap = max(0, UIScreen.main.bounds.height - endFrame.origin.y)
@@ -107,6 +119,8 @@ struct MainScreen: View {
         }
         .onAppear {
             appState.selectedArea = area
+            // Arrival moment: a soft tap as the area's map lands.
+            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
         }
     }
 
@@ -189,7 +203,7 @@ struct MainScreen: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .offset(y: dragOffset)
+        .offset(y: dampedDragOffset)
         .gesture(
             DragGesture()
                 .onChanged { value in
@@ -199,6 +213,14 @@ struct MainScreen: View {
                     handleDragEnd(translation: value.translation.height, velocity: value.predictedEndTranslation.height)
                 }
         )
+    }
+
+    /// Upward drags rubber-band (the sheet can't open further), downward
+    /// drags track the finger 1:1 — the resistance itself communicates the
+    /// boundary.
+    private var dampedDragOffset: CGFloat {
+        if dragOffset >= 0 { return dragOffset }
+        return -CGFloat(pow(Double(-dragOffset), 0.72))
     }
 
     private func handleDragEnd(translation: CGFloat, velocity: CGFloat) {

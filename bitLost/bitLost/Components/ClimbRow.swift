@@ -32,6 +32,7 @@ struct ClimbRow: View {
                 Image(systemName: "checkmark.seal.fill")
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.mocha.opacity(0.35))
+                    .transition(.scale.combined(with: .opacity))
             }
 
             if climb.isFavorite {
@@ -56,6 +57,11 @@ struct ClimbRow: View {
         .background(Theme.chartreuse)
         .opacity(appeared ? (climb.isVerified ? 1 : 0.6) : 0)
         .offset(x: appeared ? 0 : 12)
+        // Payoff moments: the seal and bookmark pop in with overshoot, and
+        // favoriting gives a soft tactile tap wherever the row is visible.
+        .animation(Theme.payoffSpring, value: climb.isSent)
+        .animation(Theme.payoffSpring, value: climb.isFavorite)
+        .sensoryFeedback(.impact(flexibility: .soft), trigger: climb.isFavorite)
         // .task, not .onAppear: when a List reuses an on-screen cell for a
         // different climb (live search re-ranking on every keystroke), the
         // fresh identity resets `appeared` to false but onAppear never fires

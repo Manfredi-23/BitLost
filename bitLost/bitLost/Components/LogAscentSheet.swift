@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct LogAscentSheet: View {
     let climb: Climb
@@ -159,6 +160,8 @@ struct LogAscentSheet: View {
                     .padding(.bottom, 32)
                 }
             }
+            .sensoryFeedback(.selection, trigger: style)
+            .sensoryFeedback(.selection, trigger: attempts)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -185,6 +188,9 @@ struct LogAscentSheet: View {
             ascent.climb = climb
             context.insert(ascent)
         }
+        // The payoff: a send deserves a success tap, not silence. Fired
+        // directly (not sensoryFeedback) so dismissal can't swallow it.
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
         dismiss()
     }
 }

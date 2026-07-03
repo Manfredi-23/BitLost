@@ -17,7 +17,7 @@ It currently covers **6 areas** and roughly **5,984 climbs**:
 
 ## Getting started
 
-1. **Pick an area** — On launch, scroll the picker and tap **LET'S GO**.
+1. **Pick an area** — On launch, scroll the picker and tap **LET'S GO**. To switch areas later, tap the **BitLost logo** at the top of the map to return to the picker.
 2. **Allow location** — The app will ask for location permission so it can show a blue dot on the map. This helps you find your way to the boulders. The app does not track, store, or share your location.
 3. **First launch only** — You'll see a brief beta disclaimer. Tap **I'LL TAKE MY CHANCES** to continue. It won't appear again.
 

@@ -3,26 +3,29 @@ import SwiftUI
 struct MenuBar: View {
     @Bindable var appState: AppState
     @State private var revealed = false
+    @Namespace private var layerPill
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack {
             HStack(spacing: 16) {
                 tabButton(.favorites, icon: "icon-favorites")
-                    .cascade(0, revealed: revealed)
+                    .cascade(0, revealed: revealed, reduceMotion: reduceMotion)
                 tabButton(.allClimbs, icon: "icon-list")
-                    .cascade(1, revealed: revealed)
+                    .cascade(1, revealed: revealed, reduceMotion: reduceMotion)
                 tabButton(.user, icon: "icon-user")
-                    .cascade(2, revealed: revealed)
+                    .cascade(2, revealed: revealed, reduceMotion: reduceMotion)
             }
 
             Spacer()
 
             mapToggle
-                .cascade(3, revealed: revealed)
+                .cascade(3, revealed: revealed, reduceMotion: reduceMotion)
         }
         .padding(.horizontal, 16)
         .frame(height: Theme.menuBarHeight)
         .background(Theme.chartreuse)
+        .sensoryFeedback(.selection, trigger: appState.activeTab)
         .onAppear {
             revealed = true
         }
@@ -53,16 +56,22 @@ struct MenuBar: View {
     private var mapToggle: some View {
         HStack(spacing: 0) {
             toggleSegment("Aerial", isActive: appState.mapLayer == .aerial) {
-                appState.mapLayer = .aerial
+                setLayer(.aerial)
             }
             toggleSegment("Base", isActive: appState.mapLayer == .base) {
-                appState.mapLayer = .base
+                setLayer(.base)
             }
         }
         .background(
             Capsule()
                 .stroke(Theme.mocha, lineWidth: 2)
         )
+    }
+
+    private func setLayer(_ layer: MapLayer) {
+        withAnimation(reduceMotion ? nil : Theme.pillSpring) {
+            appState.mapLayer = layer
+        }
     }
 
     private func toggleSegment(_ label: String, isActive: Bool, action: @escaping () -> Void) -> some View {
@@ -72,24 +81,30 @@ struct MenuBar: View {
                 .foregroundStyle(isActive ? Theme.chartreuse : Theme.mocha)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(
-                    Capsule()
-                        .fill(isActive ? Theme.mocha : Color.clear)
-                )
-                .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isActive)
+                .background {
+                    // One shared pill slides between the active segments
+                    // instead of each capsule fading independently.
+                    if isActive {
+                        Capsule()
+                            .fill(Theme.mocha)
+                            .matchedGeometryEffect(id: "layer-pill", in: layerPill)
+                    }
+                }
         }
         .buttonStyle(ScaleButtonStyle())
+        .accessibilityLabel("\(label) map layer")
     }
 }
 
 private extension View {
     /// Rises, fades, and settles into place with a per-item delay, so the menu
     /// items ripple in behind the sheet instead of appearing as one slab.
-    func cascade(_ index: Int, revealed: Bool) -> some View {
+    /// With Reduce Motion the items simply appear.
+    func cascade(_ index: Int, revealed: Bool, reduceMotion: Bool) -> some View {
         self
             .opacity(revealed ? 1 : 0)
-            .scaleEffect(revealed ? 1 : 0.8, anchor: .bottom)
-            .offset(y: revealed ? 0 : 14)
-            .animation(Theme.cascade(index), value: revealed)
+            .scaleEffect(reduceMotion ? 1 : (revealed ? 1 : 0.8), anchor: .bottom)
+            .offset(y: reduceMotion ? 0 : (revealed ? 0 : 14))
+            .animation(reduceMotion ? nil : Theme.cascade(index), value: revealed)
     }
 }

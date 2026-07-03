@@ -40,7 +40,7 @@ struct SelectionBar: View {
                 Spacer()
 
                 Button {
-                    withAnimation {
+                    withAnimation(Theme.payoffSpring) {
                         climb.isFavorite.toggle()
                     }
                 } label: {
@@ -48,8 +48,11 @@ struct SelectionBar: View {
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(Theme.chartreuse)
                         .frame(width: 32, height: 32)
+                        .contentTransition(.symbolEffect(.replace))
                 }
                 .buttonStyle(ScaleButtonStyle())
+                .sensoryFeedback(.impact(flexibility: .soft), trigger: climb.isFavorite)
+                .accessibilityLabel(climb.isFavorite ? "Remove favorite" : "Add favorite")
 
                 Button {
                     showLogSheet = true
@@ -60,6 +63,7 @@ struct SelectionBar: View {
                         .frame(width: 32, height: 32)
                 }
                 .buttonStyle(ScaleButtonStyle())
+                .accessibilityLabel("Log ascent")
 
                 Button {
                     appState.dismissSelection()
@@ -70,6 +74,7 @@ struct SelectionBar: View {
                         .frame(width: 32, height: 32)
                 }
                 .buttonStyle(ScaleButtonStyle())
+                .accessibilityLabel("Dismiss selection")
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 14)
