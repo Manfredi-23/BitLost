@@ -58,6 +58,11 @@ final class AppState {
 
     var mapFocus: MapFocus? = nil
 
+    // Right drawer: 3D block navigation. A nil target shows the chooser
+    // (pick a block or line) instead of the compass.
+    var showNavigation: Bool = false
+    var navTarget: Block? = nil
+
     // Persisted so a climber's preferred sort survives app restarts.
     var sortOrder: ClimbSortOrder = ClimbSortOrder(rawValue: UserDefaults.standard.string(forKey: "climbSortOrder") ?? "") ?? .alphabetical {
         didSet { UserDefaults.standard.set(sortOrder.rawValue, forKey: "climbSortOrder") }
@@ -145,6 +150,22 @@ final class AppState {
     func dismissSelection() {
         withAnimation(Theme.sheetSpring) {
             selectedClimb = nil
+        }
+    }
+
+    /// Opens the right-edge navigation drawer. A nil target lands on the
+    /// block/line chooser; a non-nil target goes straight to the compass.
+    func openNavigation(target: Block?) {
+        hideKeyboard()
+        navTarget = target
+        withAnimation(Theme.sheetSpring) {
+            showNavigation = true
+        }
+    }
+
+    func closeNavigation() {
+        withAnimation(Theme.sheetSpring) {
+            showNavigation = false
         }
     }
 

@@ -105,6 +105,18 @@ struct MainScreen: View {
                         .frame(height: bottomSpacerHeight(bottomInset: bottomInset))
                 }
 
+                edgeHandles
+
+                if appState.showNavigation {
+                    BlockNavigationView(
+                        appState: appState,
+                        topInset: topInset,
+                        bottomInset: bottomInset,
+                        onBackToMap: { appState.closeNavigation() }
+                    )
+                    .transition(.move(edge: .trailing))
+                    .zIndex(3)
+                }
             }
             .ignoresSafeArea()
         }
@@ -130,6 +142,50 @@ struct MainScreen: View {
         }
         // The keyboard covers the home indicator inset, so swap rather than add.
         return keyboardHeight > 0 ? keyboardHeight : bottomInset
+    }
+
+    // MARK: Edge drawers
+    // Thin edge strips: drag the left edge back to the area picker, drag the
+    // right edge in to open block navigation. The liquid-blob visual and
+    // tighter direction filtering (so map pans at the very edge aren't caught)
+    // land in the next slices.
+
+    private var edgeHandles: some View {
+        HStack {
+            edgeHandle(leading: true)
+            Spacer()
+            edgeHandle(leading: false)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(!appState.showNavigation)
+    }
+
+    private func edgeHandle(leading: Bool) -> some View {
+        ZStack {
+            Color.clear
+            RoundedRectangle(cornerRadius: 4)
+                .fill(Theme.mocha.opacity(0.16))
+                .frame(width: 5, height: 66)
+                .frame(maxWidth: .infinity, alignment: leading ? .leading : .trailing)
+        }
+        .frame(width: 26)
+        .frame(maxHeight: .infinity)
+        .contentShape(Rectangle())
+        // Simultaneous so a vertical scroll/pan starting at the edge still
+        // reaches the map/list underneath; we only act on a horizontal pull.
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 14)
+                .onEnded { value in
+                    let dx = value.translation.width
+                    if leading, dx > 50 {
+                        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                        onLogoTap?()
+                    } else if !leading, dx < -50 {
+                        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                        appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
+                    }
+                }
+        )
     }
 
     private var regionBlocks: [Block] {

@@ -49,6 +49,7 @@
 		J10000010000000000000001 /* climbs_magicwood.csv in Resources */ = {isa = PBXBuildFile; fileRef = J10000020000000000000001 /* climbs_magicwood.csv */; };
 		K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = K10000020000000000000001 /* BetaDisclaimerView.swift */; };
 		L10000010000000000000001 /* TopoCreditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = L10000020000000000000001 /* TopoCreditView.swift */; };
+		B100000100000000000000A1 /* BlockNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000200000000000000A1 /* BlockNavigationView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -96,6 +97,7 @@
 		J10000020000000000000001 /* climbs_magicwood.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = climbs_magicwood.csv; sourceTree = "<group>"; };
 		K10000020000000000000001 /* BetaDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetaDisclaimerView.swift; sourceTree = "<group>"; };
 		L10000020000000000000001 /* TopoCreditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopoCreditView.swift; sourceTree = "<group>"; };
+		B100000200000000000000A1 /* BlockNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockNavigationView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -203,6 +205,7 @@
 				F10000020000000000000004 /* UserProfileView.swift */,
 				K10000020000000000000001 /* BetaDisclaimerView.swift */,
 				L10000020000000000000001 /* TopoCreditView.swift */,
+				B100000200000000000000A1 /* BlockNavigationView.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -333,6 +336,7 @@
 				F10000010000000000000004 /* UserProfileView.swift in Sources */,
 				K10000010000000000000001 /* BetaDisclaimerView.swift in Sources */,
 				L10000010000000000000001 /* TopoCreditView.swift in Sources */,
+				B100000100000000000000A1 /* BlockNavigationView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
