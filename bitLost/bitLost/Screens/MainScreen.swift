@@ -198,7 +198,7 @@ struct MainScreen: View {
                         // Vertical position follows the finger directly; only the
                         // stretch (pull) springs, so it lags elastically and bounces.
                         if leading { leftY = value.location.y } else { rightY = value.location.y }
-                        withAnimation(.interactiveSpring(response: 0.2, dampingFraction: 0.6)) {
+                        withAnimation(.interactiveSpring(response: 0.26, dampingFraction: 0.5)) {
                             if leading { leftPull = eased } else { rightPull = eased }
                         }
                         if leading {
@@ -220,8 +220,8 @@ struct MainScreen: View {
                                 appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
                             }
                         }
-                        // Bouncy snap-back (low damping = a little overshoot).
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.48)) {
+                        // Bouncy snap-back (low damping = a lively overshoot/wobble).
+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.4)) {
                             if leading { leftPull = 0 } else { rightPull = 0 }
                         }
                         if leading { leftBroken = false } else { rightBroken = false }
@@ -433,49 +433,53 @@ private struct LiquidEdgeBlob: View, Animatable {
 
     var body: some View {
         Canvas { ctx, size in
-            ctx.addFilter(.alphaThreshold(min: 0.45, color: chartreuse))
-            ctx.addFilter(.blur(radius: 11))
+            // Higher blur = gooier merge; the thin neck pinches off on its own.
+            ctx.addFilter(.alphaThreshold(min: 0.42, color: chartreuse))
+            ctx.addFilter(.blur(radius: 13))
             ctx.drawLayer { layer in
                 let edgeX: CGFloat = leading ? 0 : size.width
                 let dir: CGFloat = leading ? 1 : -1
-                let active = pull > 2
                 let tipX = edgeX + dir * pull
+                let t = min(pull / Self.breakPoint, 1.3)   // stretch factor
 
-                // Resting: a slim, low-key sliver hugging the edge.
-                if !active {
-                    let w: CGFloat = 6, h: CGFloat = 34
-                    layer.fill(Capsule().path(in: CGRect(x: edgeX - w, y: centerY - h / 2, width: w * 2, height: h)),
-                               with: .color(.black))
-                    return
+                // Squash & stretch along the pull axis, like a real droplet.
+                let sx = 1 + 0.38 * t
+                let sy = 1 - 0.16 * t
+
+                // Anchor: grows from a small rest bump, then recoils as it
+                // stretches — continuous, so it never abruptly disappears.
+                let grow = min(pull / 16, 1)
+                let recoil = max(0, min((t - 0.6) / 0.4, 1))
+                let anchorR = max(5, (6 + 22 * grow) * (1 - 0.5 * recoil))
+                let arx = anchorR * sx, ary = anchorR * sy
+                layer.fill(Ellipse().path(in: CGRect(x: edgeX - arx, y: centerY - ary, width: arx * 2, height: ary * 2)),
+                           with: .color(.black))
+
+                // Just the resting bump until there's real travel.
+                guard pull > 3 else { return }
+
+                // Finger droplet.
+                let tipR = 15 + 5 * min(t, 1)
+                let frx = tipR * sx, fry = tipR * sy
+                layer.fill(Ellipse().path(in: CGRect(x: tipX - frx, y: centerY - fry, width: frx * 2, height: fry * 2)),
+                           with: .color(.black))
+
+                // Curved neck that thins toward a waist; near the break it fades
+                // and the blur completes the pinch-off organically.
+                let neckStrength = max(0, 1 - t * 1.08)
+                if neckStrength > 0.03 {
+                    let aH = anchorR * sy * 0.8 * neckStrength
+                    let tH = tipR * sy * 0.7 * neckStrength
+                    let midX = edgeX + dir * pull * 0.5
+                    let midH = min(aH, tH) * 0.5
+                    var neck = Path()
+                    neck.move(to: CGPoint(x: edgeX, y: centerY - aH))
+                    neck.addQuadCurve(to: CGPoint(x: tipX, y: centerY - tH), control: CGPoint(x: midX, y: centerY - midH))
+                    neck.addLine(to: CGPoint(x: tipX, y: centerY + tH))
+                    neck.addQuadCurve(to: CGPoint(x: edgeX, y: centerY + aH), control: CGPoint(x: midX, y: centerY + midH))
+                    neck.closeSubpath()
+                    layer.fill(neck, with: .color(.black))
                 }
-
-                // Snapped: the neck breaks — anchor recoils to a small bump, a
-                // round bubble floats free at the finger, a droplet left behind.
-                if pull >= Self.breakPoint {
-                    layer.fill(Circle().path(in: CGRect(x: edgeX - 15, y: centerY - 15, width: 30, height: 30)), with: .color(.black))
-                    layer.fill(Circle().path(in: CGRect(x: tipX - 23, y: centerY - 23, width: 46, height: 46)), with: .color(.black))
-                    let midX = edgeX + dir * pull * 0.55
-                    layer.fill(Circle().path(in: CGRect(x: midX - 4, y: centerY - 4, width: 8, height: 8)), with: .color(.black))
-                    return
-                }
-
-                // Connected: anchor + tapering neck (thins as it stretches) + finger.
-                let stretch = pull / Self.breakPoint
-                let thin = 1 - stretch * 0.55
-                let anchorR: CGFloat = 30 - 6 * stretch
-                let tipR: CGFloat = 17
-                layer.fill(Circle().path(in: CGRect(x: edgeX - anchorR, y: centerY - anchorR, width: anchorR * 2, height: anchorR * 2)), with: .color(.black))
-                layer.fill(Circle().path(in: CGRect(x: tipX - tipR, y: centerY - tipR, width: tipR * 2, height: tipR * 2)), with: .color(.black))
-
-                var neck = Path()
-                let aH = anchorR * 0.78 * thin
-                let tH = tipR * 0.85 * thin
-                neck.move(to: CGPoint(x: edgeX, y: centerY - aH))
-                neck.addLine(to: CGPoint(x: tipX, y: centerY - tH))
-                neck.addLine(to: CGPoint(x: tipX, y: centerY + tH))
-                neck.addLine(to: CGPoint(x: edgeX, y: centerY + aH))
-                neck.closeSubpath()
-                layer.fill(neck, with: .color(.black))
             }
         }
     }
