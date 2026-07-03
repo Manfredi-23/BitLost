@@ -93,6 +93,7 @@ struct LogAscentSheet: View {
                                         .background(Circle().stroke(Theme.mocha, lineWidth: 1.5))
                                 }
                                 .buttonStyle(ScaleButtonStyle())
+                                .accessibilityLabel("Fewer attempts")
 
                                 Text("\(attempts)")
                                     .font(Theme.ojuju(36))
@@ -109,6 +110,8 @@ struct LogAscentSheet: View {
                                         .background(Circle().stroke(Theme.mocha, lineWidth: 1.5))
                                 }
                                 .buttonStyle(ScaleButtonStyle())
+                                .accessibilityLabel("More attempts")
+                                .accessibilityValue("\(attempts)")
                             }
                         }
                         .padding(.horizontal, 24)

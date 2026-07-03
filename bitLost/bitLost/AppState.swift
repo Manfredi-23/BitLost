@@ -58,7 +58,10 @@ final class AppState {
 
     var mapFocus: MapFocus? = nil
 
-    var sortOrder: ClimbSortOrder = .alphabetical
+    // Persisted so a climber's preferred sort survives app restarts.
+    var sortOrder: ClimbSortOrder = ClimbSortOrder(rawValue: UserDefaults.standard.string(forKey: "climbSortOrder") ?? "") ?? .alphabetical {
+        didSet { UserDefaults.standard.set(sortOrder.rawValue, forKey: "climbSortOrder") }
+    }
 
     /// True while the climb list is open only because the user is typing a
     /// search, so clearing the query can collapse it again.

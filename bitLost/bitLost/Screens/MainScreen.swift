@@ -268,7 +268,7 @@ struct MainScreen: View {
         let sortedClimbs = block.climbs.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
 
         VStack(spacing: 0) {
-            SectionTitle(title: "Block \(block.number)")
+            SectionTitle(title: "Block \(block.number)", subtitle: block.name)
 
             List {
                 ForEach(sortedClimbs) { climb in

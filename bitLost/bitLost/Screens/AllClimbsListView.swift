@@ -217,11 +217,12 @@ struct AllClimbsListView: View {
                     .font(.system(size: 28))
                     .foregroundStyle(Theme.mocha.opacity(0.35))
 
-                Text("Nothing matches \u{201C}\(trimmedQuery)\u{201D}.")
+                Text("Nothing matches \u{201C}\(trimmedQuery)\u{201D}\nin \(appState.selectedArea.name).")
                     .font(Theme.mono(14, weight: .bold))
                     .foregroundStyle(Theme.mocha.opacity(0.7))
+                    .multilineTextAlignment(.center)
 
-                Text("Try a climb name, grade, block number, or sector.")
+                Text("Search covers this area only. Try a climb name, grade, block number, or sector — or switch areas from the logo.")
                     .font(Theme.mono(12))
                     .foregroundStyle(Theme.mocha.opacity(0.45))
                     .multilineTextAlignment(.center)

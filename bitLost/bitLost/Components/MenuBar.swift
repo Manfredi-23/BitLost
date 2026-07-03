@@ -51,6 +51,16 @@ struct MenuBar: View {
                 .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isActive)
         }
         .buttonStyle(ScaleButtonStyle())
+        .accessibilityLabel(tabLabel(tab))
+        .accessibilityAddTraits(isActive ? .isSelected : [])
+    }
+
+    private func tabLabel(_ tab: TabSelection) -> String {
+        switch tab {
+        case .favorites: return "Favorites"
+        case .allClimbs: return "All climbs"
+        case .user: return "Logbook"
+        }
     }
 
     private var mapToggle: some View {

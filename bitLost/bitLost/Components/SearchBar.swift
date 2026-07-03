@@ -12,6 +12,7 @@ struct SearchBar: View {
             ))
             .font(Theme.mono(15))
             .foregroundStyle(Theme.mocha)
+            .submitLabel(.search)
             .focused($isFocused)
             .onChange(of: isFocused) { _, focused in
                 appState.isSearchActive = focused

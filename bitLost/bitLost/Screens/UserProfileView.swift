@@ -36,6 +36,13 @@ struct UserProfileView: View {
         regionAscents.filter { $0.sendStyle == .flash }.count
     }
 
+    private var sendsThisMonth: Int {
+        let calendar = Calendar.current
+        return regionAscents.filter {
+            calendar.isDate($0.date, equalTo: .now, toGranularity: .month)
+        }.count
+    }
+
     private var sessionGroups: [(date: Date, ascents: [Ascent])] {
         let grouped = Dictionary(grouping: regionAscents) { ascent in
             Calendar.current.startOfDay(for: ascent.date)
@@ -101,12 +108,9 @@ struct UserProfileView: View {
                 statCard(value: hardest, label: "Hardest")
             }
             statCard(value: "\(flashCount)", label: "Flashes")
-            statCard(
-                value: totalClimbs > 0
-                    ? "\(Int(Double(uniqueSends) / Double(totalClimbs) * 100))%"
-                    : "0%",
-                label: "Complete"
-            )
+            // "This month" is always earnable — unlike a completion % that
+            // reads ~0% against thousands of climbs and only demotivates.
+            statCard(value: "\(sendsThisMonth)", label: "This Month")
         }
         .padding(.horizontal, 16)
     }

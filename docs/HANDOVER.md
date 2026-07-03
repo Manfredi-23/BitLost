@@ -1,6 +1,6 @@
 # BitLost — Complete Handover
 
-**Date:** 2026-07-03 · **App version:** v3.13 (App Store marketing version 1.0)
+**Date:** 2026-07-03 · **App version:** v3.14 (App Store marketing version 1.0)
 **Contact:** Manfredi Calamai · manfredi@raccoonsthaus.com
 
 This document is the single entry point for a team with zero prior context.
@@ -271,6 +271,7 @@ interaction spec with wireframes:
 | v3.11 | Fluid sheet animation (morphing chevron, staggered menu cascade, soft haptics) + live search that opens the climb list ranked by closest match |
 | v3.12 | Search results include sector/block entity rows (sector tap flies the map there via one-shot `MapFocus`), results list fits above the keyboard, fix List cell reuse leaving re-ranked rows invisible |
 | v3.13 | Logo tap returns to the area picker; premium motion/haptics pass (motion vocabulary in `Theme`, sliding pills, payoff pops, meaningful haptics, Reduce Motion respected); UX audit delivered as `UX-AUDIT-2026-07-03.md` |
+| v3.14 | Audit fixes: map camera restores on selection dismiss, persisted sort order, block-sheet sector subtitle, search empty-state names the area + `.search` key, "This Month" replaces demotivating completion %, more VoiceOver labels, dead `UserPlaceholderView` removed, user-guide swipe directions corrected |
 
 Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 
