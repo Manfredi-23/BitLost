@@ -1,5 +1,7 @@
 import SwiftUI
 import SwiftData
+import CoreLocation
+import Combine
 
 /// The right-edge drawer: a compass-style wayfinder to a chosen block.
 ///
@@ -16,6 +18,7 @@ struct BlockNavigationView: View {
     @Query private var allBlocks: [Block]
     @State private var query: String = ""
     @State private var dragX: CGFloat = 0
+    @StateObject private var sensors = NavigationSensors()
 
     private var regionBlocks: [Block] {
         allBlocks
@@ -70,6 +73,8 @@ struct BlockNavigationView: View {
                     withAnimation(Theme.sheetSpring) { dragX = 0 }
                 }
         )
+        .onAppear { sensors.start() }
+        .onDisappear { sensors.stop() }
     }
 
     // MARK: Header
@@ -160,37 +165,92 @@ struct BlockNavigationView: View {
     // MARK: Navigator (target set)
 
     private func navigator(for block: Block) -> some View {
-        VStack(spacing: 0) {
+        let target = CLLocationCoordinate2D(latitude: block.latitude, longitude: block.longitude)
+        let user = sensors.userLocation
+        let heading = sensors.heading
+        let hasFix = user != nil
+
+        let bearing = user.map { bearingDeg(from: $0, to: target) }
+        let metres = user.map { distanceMeters(from: $0, to: target) }
+        let arrowAngle = (bearing ?? 0) - (heading ?? 0)
+        let ringRotation = -(heading ?? 0)
+        let needsCalibration = hasFix && (heading == nil || sensors.headingAccuracy < 0 || sensors.headingAccuracy > 25)
+
+        return VStack(spacing: 0) {
             Spacer(minLength: 8)
 
-            // Placeholder readout — live heading & distance arrive with the
-            // sensor slice. Kept honest rather than faking values.
-            VStack(spacing: 4) {
-                Text("NAVIGATING TO")
-                    .font(Theme.mono(10, weight: .bold))
-                    .tracking(3)
-                    .foregroundStyle(Theme.mocha.opacity(0.45))
-                Text(block.name ?? "Block \(block.number)")
-                    .font(Theme.ojuju(30))
+            VStack(spacing: 2) {
+                Text(bearing.map { cardinal(for: $0) } ?? "—")
+                    .font(Theme.ojuju(54))
                     .foregroundStyle(Theme.mocha)
-                    .multilineTextAlignment(.center)
+                Text(metres.map(formatDistance) ?? "Locating…")
+                    .font(Theme.ojuju(44))
+                    .foregroundStyle(Theme.mocha)
+                Text("TO \(block.name?.uppercased() ?? "BLOCK \(block.number)")")
+                    .font(Theme.mono(10, weight: .bold))
+                    .tracking(2)
+                    .foregroundStyle(Theme.mocha.opacity(0.45))
+                    .padding(.top, 4)
             }
 
             Spacer(minLength: 8)
 
-            NavCompass()
+            NavCompass(ringRotation: ringRotation, arrowAngle: arrowAngle, hasFix: hasFix)
                 .frame(width: 280, height: 280)
 
             Spacer(minLength: 8)
 
-            Label("Acquiring GPS…", systemImage: "location.circle")
-                .font(Theme.mono(12))
-                .foregroundStyle(Theme.mocha.opacity(0.5))
+            statusLine(hasFix: hasFix, needsCalibration: needsCalibration)
 
             Spacer(minLength: 8)
 
             blockCard(block)
         }
+    }
+
+    @ViewBuilder
+    private func statusLine(hasFix: Bool, needsCalibration: Bool) -> some View {
+        if !hasFix {
+            Label("Acquiring GPS…", systemImage: "location.circle")
+                .font(Theme.mono(12))
+                .foregroundStyle(Theme.mocha.opacity(0.5))
+        } else if needsCalibration {
+            Label("Wave your phone in a figure-8 to calibrate", systemImage: "safari")
+                .font(Theme.mono(12))
+                .foregroundStyle(Theme.mocha.opacity(0.5))
+                .multilineTextAlignment(.center)
+        } else {
+            Text("Points to the block, not the line — bring a topo.")
+                .font(Theme.mono(11))
+                .foregroundStyle(Theme.mocha.opacity(0.4))
+        }
+    }
+
+    // MARK: Geo helpers
+
+    private func bearingDeg(from: CLLocationCoordinate2D, to: CLLocationCoordinate2D) -> Double {
+        let lat1 = from.latitude * .pi / 180, lat2 = to.latitude * .pi / 180
+        let dLon = (to.longitude - from.longitude) * .pi / 180
+        let y = sin(dLon) * cos(lat2)
+        let x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon)
+        return (atan2(y, x) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+    }
+
+    private func distanceMeters(from: CLLocationCoordinate2D, to: CLLocationCoordinate2D) -> Double {
+        CLLocation(latitude: from.latitude, longitude: from.longitude)
+            .distance(from: CLLocation(latitude: to.latitude, longitude: to.longitude))
+    }
+
+    private func cardinal(for bearing: Double) -> String {
+        let dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+                    "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+        let idx = Int((bearing.truncatingRemainder(dividingBy: 360) / 22.5).rounded())
+        return dirs[(idx % 16 + 16) % 16]
+    }
+
+    private func formatDistance(_ metres: Double) -> String {
+        if metres < 1000 { return "\(Int(metres.rounded())) m" }
+        return String(format: "%.1f km", metres / 1000)
     }
 
     private func blockCard(_ block: Block) -> some View {
@@ -240,25 +300,34 @@ private struct NavArrowShape: Shape {
 }
 
 private struct NavCompass: View {
+    var ringRotation: Double   // rotate the ring so N points to true north
+    var arrowAngle: Double     // rotate the arrow toward the target
+    var hasFix: Bool
     private let cardinals = ["N", "E", "S", "W"]
 
     var body: some View {
         GeometryReader { geo in
             let s = min(geo.size.width, geo.size.height)
             ZStack {
-                Circle()
-                    .stroke(Theme.mocha.opacity(0.22), lineWidth: 3)
+                // Ring + cardinals turn with the device so N tracks north.
+                ZStack {
+                    Circle()
+                        .stroke(Theme.mocha.opacity(0.22), lineWidth: 3)
 
-                ForEach(cardinals, id: \.self) { label in
-                    Text(label)
-                        .font(Theme.mono(13, weight: .bold))
-                        .foregroundStyle(Theme.mocha.opacity(label == "N" ? 1 : 0.4))
-                        .offset(y: -s / 2 + 2)
-                        .rotationEffect(.degrees(Double(cardinals.firstIndex(of: label) ?? 0) * 90))
+                    ForEach(cardinals, id: \.self) { label in
+                        Text(label)
+                            .font(Theme.mono(13, weight: .bold))
+                            .foregroundStyle(Theme.mocha.opacity(label == "N" ? 1 : 0.4))
+                            .offset(y: -s / 2 + 2)
+                            .rotationEffect(.degrees(Double(cardinals.firstIndex(of: label) ?? 0) * 90))
+                    }
                 }
+                .rotationEffect(.degrees(ringRotation))
 
                 arrow
                     .frame(width: s * 0.62, height: s * 0.62)
+                    .rotationEffect(.degrees(arrowAngle))
+                    .opacity(hasFix ? 1 : 0.35)
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }
@@ -279,5 +348,66 @@ private struct NavCompass: View {
             NavArrowShape()
                 .stroke(Theme.mocha, style: StrokeStyle(lineWidth: 9, lineJoin: .round))
         }
+    }
+}
+
+// MARK: - Sensors
+
+/// Wraps CoreLocation for the wayfinder: the user's position and a smoothed
+/// device heading. A second CLLocationManager alongside the map's is fine;
+/// this one only runs while the nav drawer is open (start/stop on appear).
+/// ObservableObject (not @Observable) so the CLLocationManagerDelegate
+/// callbacks publish cleanly to the view via @StateObject.
+final class NavigationSensors: NSObject, ObservableObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+
+    @Published var userLocation: CLLocationCoordinate2D?
+    /// Smoothed device true heading in degrees, or nil until a valid fix.
+    @Published var heading: Double?
+    /// Latest heading accuracy in degrees (negative = invalid/uncalibrated).
+    @Published var headingAccuracy: Double = -1
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.headingFilter = 1
+    }
+
+    func start() {
+        if manager.authorizationStatus == .notDetermined {
+            manager.requestWhenInUseAuthorization()
+        }
+        manager.startUpdatingLocation()
+        if CLLocationManager.headingAvailable() {
+            manager.startUpdatingHeading()
+        }
+    }
+
+    func stop() {
+        manager.stopUpdatingLocation()
+        manager.stopUpdatingHeading()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        if let loc = locations.last {
+            userLocation = loc.coordinate
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+        headingAccuracy = newHeading.headingAccuracy
+        guard newHeading.headingAccuracy >= 0 else { return }
+        let raw = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
+        heading = smooth(previous: heading, next: raw)
+    }
+
+    /// Low-pass filter that respects the 0/360 wrap-around, so the arrow
+    /// glides instead of jittering with raw compass noise.
+    private func smooth(previous: Double?, next: Double) -> Double {
+        guard let previous else { return next }
+        var delta = next - previous
+        if delta > 180 { delta -= 360 } else if delta < -180 { delta += 360 }
+        return (previous + delta * 0.2 + 360).truncatingRemainder(dividingBy: 360)
     }
 }

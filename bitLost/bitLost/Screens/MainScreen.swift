@@ -144,48 +144,72 @@ struct MainScreen: View {
         return keyboardHeight > 0 ? keyboardHeight : bottomInset
     }
 
-    // MARK: Edge drawers
-    // Thin edge strips: drag the left edge back to the area picker, drag the
-    // right edge in to open block navigation. The liquid-blob visual and
-    // tighter direction filtering (so map pans at the very edge aren't caught)
-    // land in the next slices.
+    // MARK: Edge drawers (liquid)
+    // Drag the left edge back to the area picker, drag the right edge in to
+    // open block navigation. A gooey metaball blob stretches from the edge and
+    // follows the finger; past a threshold it snaps and opens.
+
+    @State private var leftPull: CGFloat = 0
+    @State private var rightPull: CGFloat = 0
+    @State private var leftY: CGFloat = 0
+    @State private var rightY: CGFloat = 0
 
     private var edgeHandles: some View {
-        HStack {
-            edgeHandle(leading: true)
-            Spacer()
-            edgeHandle(leading: false)
+        GeometryReader { geo in
+            let h = geo.size.height
+            ZStack(alignment: .topLeading) {
+                LiquidEdgeBlob(leading: true, pull: leftPull, centerY: leftY == 0 ? h / 2 : leftY)
+                    .frame(width: 130, height: h)
+                    .allowsHitTesting(false)
+
+                LiquidEdgeBlob(leading: false, pull: rightPull, centerY: rightY == 0 ? h / 2 : rightY)
+                    .frame(width: 130, height: h)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .allowsHitTesting(false)
+
+                HStack {
+                    edgeStrip(leading: true)
+                    Spacer()
+                    edgeStrip(leading: false)
+                }
+            }
         }
         .ignoresSafeArea()
         .allowsHitTesting(!appState.showNavigation)
     }
 
-    private func edgeHandle(leading: Bool) -> some View {
-        ZStack {
-            Color.clear
-            RoundedRectangle(cornerRadius: 4)
-                .fill(Theme.mocha.opacity(0.16))
-                .frame(width: 5, height: 66)
-                .frame(maxWidth: .infinity, alignment: leading ? .leading : .trailing)
-        }
-        .frame(width: 26)
-        .frame(maxHeight: .infinity)
-        .contentShape(Rectangle())
-        // Simultaneous so a vertical scroll/pan starting at the edge still
-        // reaches the map/list underneath; we only act on a horizontal pull.
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 14)
-                .onEnded { value in
-                    let dx = value.translation.width
-                    if leading, dx > 50 {
-                        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                        onLogoTap?()
-                    } else if !leading, dx < -50 {
-                        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                        appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
+    private func edgeStrip(leading: Bool) -> some View {
+        Color.clear
+            .frame(width: 28)
+            .frame(maxHeight: .infinity)
+            .contentShape(Rectangle())
+            // Simultaneous so a vertical scroll/pan starting at the edge still
+            // reaches the map/list underneath; we only act on a horizontal pull.
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 10)
+                    .onChanged { value in
+                        let inward = leading ? value.translation.width : -value.translation.width
+                        let raw = max(0, inward)
+                        // Rubber-band past the open threshold so the pull has heft.
+                        let eased = raw <= 90 ? raw : 90 + CGFloat(pow(Double(raw - 90), 0.6))
+                        if leading { leftPull = eased; leftY = value.location.y }
+                        else { rightPull = eased; rightY = value.location.y }
                     }
-                }
-        )
+                    .onEnded { value in
+                        let inward = leading ? value.translation.width : -value.translation.width
+                        if inward > 60 {
+                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                            if leading {
+                                onLogoTap?()
+                            } else {
+                                appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
+                            }
+                        }
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) {
+                            if leading { leftPull = 0 } else { rightPull = 0 }
+                        }
+                    }
+            )
     }
 
     private var regionBlocks: [Block] {
@@ -363,6 +387,52 @@ struct MainScreen: View {
         .sheet(item: $climbToLog) { climb in
             LogAscentSheet(climb: climb)
                 .presentationDetents([.medium])
+        }
+    }
+}
+
+/// The gooey edge affordance. Circles drawn into a blurred, alpha-thresholded
+/// layer fuse into one liquid mass (the classic metaball recipe): a resting
+/// bump at the edge, and — while dragging — a neck of tapering bulbs pulling
+/// out to the finger.
+private struct LiquidEdgeBlob: View {
+    let leading: Bool
+    let pull: CGFloat
+    let centerY: CGFloat
+
+    var body: some View {
+        Canvas { ctx, size in
+            ctx.addFilter(.alphaThreshold(min: 0.5, color: Theme.mocha))
+            ctx.addFilter(.blur(radius: 8))
+            ctx.drawLayer { layer in
+                let edgeX: CGFloat = leading ? 0 : size.width
+                let active = pull > 2
+
+                // Anchor bump at the edge (half off-screen).
+                let anchorW: CGFloat = active ? 24 : 13
+                let anchorH: CGFloat = active ? 66 : 46
+                layer.fill(
+                    Capsule().path(in: CGRect(x: edgeX - anchorW, y: centerY - anchorH / 2,
+                                              width: anchorW * 2, height: anchorH)),
+                    with: .color(.black)
+                )
+
+                guard active else { return }
+
+                // Tapering bulbs form the gooey neck out to the finger.
+                let steps = 4
+                for i in 1...steps {
+                    let t = CGFloat(i) / CGFloat(steps)
+                    let x = leading ? t * pull : size.width - t * pull
+                    let r = 20 - 8 * t
+                    layer.fill(Circle().path(in: CGRect(x: x - r, y: centerY - r, width: r * 2, height: r * 2)),
+                               with: .color(.black))
+                }
+                let tipX = leading ? pull : size.width - pull
+                let tr: CGFloat = 15
+                layer.fill(Circle().path(in: CGRect(x: tipX - tr, y: centerY - tr, width: tr * 2, height: tr * 2)),
+                           with: .color(.black))
+            }
         }
     }
 }
