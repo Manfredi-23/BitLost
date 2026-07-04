@@ -8,6 +8,7 @@ struct MainScreen: View {
     @State private var appState = AppState()
     @State private var keyboardHeight: CGFloat = 0
     @Query var blocks: [Block]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(area: BoulderingArea, onLogoTap: (() -> Void)? = nil) {
         self.area = area
@@ -155,17 +156,25 @@ struct MainScreen: View {
     @State private var rightY: CGFloat = 0
     @State private var leftBroken = false
     @State private var rightBroken = false
+    // Burst-on-release: when the neck snaps we freeze the moment (wall-clock
+    // start + the distance it broke at) and the blob plays a one-shot splash.
+    @State private var leftBurstStart: Date?
+    @State private var rightBurstStart: Date?
+    @State private var leftBurstAt: CGFloat = 0
+    @State private var rightBurstAt: CGFloat = 0
 
     private var edgeHandles: some View {
         GeometryReader { geo in
             let h = geo.size.height
             ZStack(alignment: .topLeading) {
-                LiquidEdgeBlob(leading: true, pull: leftPull, centerY: leftY == 0 ? h / 2 : leftY)
-                    .frame(width: 130, height: h)
+                LiquidEdgeBlob(leading: true, pull: leftPull, centerY: leftY == 0 ? h / 2 : leftY,
+                               burstStart: leftBurstStart, burstAt: leftBurstAt, reduceMotion: reduceMotion)
+                    .frame(width: 168, height: h)
                     .allowsHitTesting(false)
 
-                LiquidEdgeBlob(leading: false, pull: rightPull, centerY: rightY == 0 ? h / 2 : rightY)
-                    .frame(width: 130, height: h)
+                LiquidEdgeBlob(leading: false, pull: rightPull, centerY: rightY == 0 ? h / 2 : rightY,
+                               burstStart: rightBurstStart, burstAt: rightBurstAt, reduceMotion: reduceMotion)
+                    .frame(width: 168, height: h)
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .allowsHitTesting(false)
 
@@ -193,12 +202,12 @@ struct MainScreen: View {
                         let inward = leading ? value.translation.width : -value.translation.width
                         let raw = max(0, inward)
                         // Rubber-band past the break so the pull has heft.
-                        let eased = raw <= 90 ? raw : 90 + CGFloat(pow(Double(raw - 90), 0.6))
+                        let eased = raw <= 100 ? raw : 100 + CGFloat(pow(Double(raw - 100), 0.6))
                         let broke = eased >= LiquidEdgeBlob.breakPoint
                         // Vertical position follows the finger directly; only the
                         // stretch (pull) springs, so it lags elastically and bounces.
                         if leading { leftY = value.location.y } else { rightY = value.location.y }
-                        withAnimation(.interactiveSpring(response: 0.26, dampingFraction: 0.5)) {
+                        withAnimation(.interactiveSpring(response: 0.22, dampingFraction: 0.45)) {
                             if leading { leftPull = eased } else { rightPull = eased }
                         }
                         if leading {
@@ -213,16 +222,30 @@ struct MainScreen: View {
                         let inward = leading ? value.translation.width : -value.translation.width
                         // Opens only once the neck has snapped — the break is the commit.
                         if inward >= LiquidEdgeBlob.breakPoint {
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                            if leading {
-                                onLogoTap?()
-                            } else {
-                                appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
+                            // Pop! A crisp tap as the pulled bubble bursts free.
+                            UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                            let brokeAt = leading ? leftPull : rightPull
+                            if leading { leftBurstAt = brokeAt; leftBurstStart = .now }
+                            else { rightBurstAt = brokeAt; rightBurstStart = .now }
+                            // Neck lets go fast (the bubble is already free); the
+                            // splash then plays at the frozen break point.
+                            withAnimation(.spring(response: 0.34, dampingFraction: 0.62)) {
+                                if leading { leftPull = 0 } else { rightPull = 0 }
                             }
-                        }
-                        // Bouncy snap-back (low damping = a lively overshoot/wobble).
-                        withAnimation(.spring(response: 0.5, dampingFraction: 0.4)) {
-                            if leading { leftPull = 0 } else { rightPull = 0 }
+                            // Let the pop breathe, then slide the destination in
+                            // through the fading splash.
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) {
+                                if leading {
+                                    onLogoTap?()
+                                } else {
+                                    appState.openNavigation(target: appState.selectedClimb?.block ?? appState.tappedBlock)
+                                }
+                            }
+                        } else {
+                            // Bouncy snap-back (low damping = a lively overshoot/wobble).
+                            withAnimation(.spring(response: 0.52, dampingFraction: 0.38)) {
+                                if leading { leftPull = 0 } else { rightPull = 0 }
+                            }
                         }
                         if leading { leftBroken = false } else { rightBroken = false }
                     }
@@ -410,75 +433,134 @@ struct MainScreen: View {
 
 /// The gooey edge affordance. Circles drawn into a blurred, alpha-thresholded
 /// layer fuse into one liquid mass (the classic metaball recipe): a resting
-/// bump at the edge, and — while dragging — a neck of tapering bulbs pulling
-/// out to the finger.
+/// bump that gently breathes at the edge, a neck of tapering bulbs pulling out
+/// to the finger while you drag, and — on release past the break — a bubble
+/// that swells and scatters into droplets that fling out and dissolve.
 private struct LiquidEdgeBlob: View, Animatable {
     let leading: Bool
     var pull: CGFloat
     let centerY: CGFloat
+    let burstStart: Date?
+    let burstAt: CGFloat
+    let reduceMotion: Bool
 
-    // Conform to Animatable so SwiftUI interpolates `pull` under withAnimation
-    // and redraws the Canvas each step — the spring then makes the stretch lag,
-    // overshoot and bounce instead of snapping rigidly. (centerY tracks the
-    // finger directly, no spring, so the blob never flies in from the top.)
+    // Only `pull` is interpolated by SwiftUI's springs — Canvas can't tween its
+    // own inputs, so Animatable is what makes the stretch lag, overshoot and
+    // bounce instead of snapping rigidly. The idle breathing and the burst
+    // splash run off the TimelineView wall-clock instead, so they never fight
+    // `pull` over the single animatableData channel. (centerY tracks the finger
+    // directly, no spring, so the blob never flies in from the top.)
     var animatableData: CGFloat {
         get { pull }
         set { pull = newValue }
     }
 
-    // Chartreuse blob: subtle at rest, a liquid pull that stretches, thins,
-    // and — past breakPoint — snaps the neck so a bubble floats free.
-    static let breakPoint: CGFloat = 74
+    static let breakPoint: CGFloat = 80
+    static let burstDuration: Double = 0.44
     private let chartreuse = Color(red: 0.886, green: 0.949, blue: 0.047)
 
     var body: some View {
-        Canvas { ctx, size in
-            // Higher blur = gooier merge; the thin neck pinches off on its own.
-            ctx.addFilter(.alphaThreshold(min: 0.42, color: chartreuse))
-            ctx.addFilter(.blur(radius: 13))
-            ctx.drawLayer { layer in
-                let edgeX: CGFloat = leading ? 0 : size.width
-                let dir: CGFloat = leading ? 1 : -1
-                let tipX = edgeX + dir * pull
-                let t = min(pull / Self.breakPoint, 1.3)   // stretch factor
+        // The clock drives the living idle wobble and the one-shot burst. Paused
+        // under Reduce Motion so the edge sits perfectly still there.
+        TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: reduceMotion)) { timeline in
+            let now = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { ctx, size in
+                // Higher blur = gooier merge; the thin neck pinches off on its
+                // own and flung droplets melt away as they separate.
+                ctx.addFilter(.alphaThreshold(min: 0.4, color: chartreuse))
+                ctx.addFilter(.blur(radius: 16))
+                ctx.drawLayer { layer in
+                    let edgeX: CGFloat = leading ? 0 : size.width
+                    let dir: CGFloat = leading ? 1 : -1
+                    let tipX = edgeX + dir * pull
+                    let t = min(pull / Self.breakPoint, 1.3)   // stretch factor
 
-                // Squash & stretch along the pull axis, like a real droplet.
-                let sx = 1 + 0.38 * t
-                let sy = 1 - 0.16 * t
+                    // How far along a burst we are (nil = none playing).
+                    let burstB: CGFloat? = {
+                        guard let start = burstStart else { return nil }
+                        let b = (now - start.timeIntervalSinceReferenceDate) / Self.burstDuration
+                        return (b > 0 && b < 1) ? CGFloat(b) : nil
+                    }()
 
-                // Anchor: grows from a small rest bump, then recoils as it
-                // stretches — continuous, so it never abruptly disappears.
-                let grow = min(pull / 16, 1)
-                let recoil = max(0, min((t - 0.6) / 0.4, 1))
-                let anchorR = max(5, (6 + 22 * grow) * (1 - 0.5 * recoil))
-                let arx = anchorR * sx, ary = anchorR * sy
-                layer.fill(Ellipse().path(in: CGRect(x: edgeX - arx, y: centerY - ary, width: arx * 2, height: ary * 2)),
-                           with: .color(.black))
+                    // Idle "breathing" — a slow living pulse, strongest at rest
+                    // and faded out as you pull. Silent under Reduce Motion.
+                    let rest = max(0, 1 - pull / 18)
+                    let breathe = reduceMotion ? 0 : sin(now * 1.7)
+                    let bob = reduceMotion ? 0 : sin(now * 1.15 + 0.6)
+                    let cY = centerY + CGFloat(bob) * 2.6 * rest
+                    let idleScale = 1 + CGFloat(breathe) * 0.15 * rest
+                    let peek = CGFloat(breathe * 0.5 + 0.5) * 2.2 * rest   // gentle outward push
 
-                // Just the resting bump until there's real travel.
-                guard pull > 3 else { return }
+                    // Squash & stretch along the pull axis, like a real droplet.
+                    let sx = 1 + 0.42 * t
+                    let sy = 1 - 0.18 * t
 
-                // Finger droplet.
-                let tipR = 15 + 5 * min(t, 1)
-                let frx = tipR * sx, fry = tipR * sy
-                layer.fill(Ellipse().path(in: CGRect(x: tipX - frx, y: centerY - fry, width: frx * 2, height: fry * 2)),
-                           with: .color(.black))
+                    // Anchor: grows from a small rest bump, then recoils as it
+                    // stretches — continuous, so it never abruptly disappears.
+                    let grow = min(pull / 16, 1)
+                    let recoil = max(0, min((t - 0.6) / 0.4, 1))
+                    let anchorR = max(7, (8 + 30 * grow) * (1 - 0.5 * recoil)) * idleScale
+                    let bumpX = edgeX + dir * peek
+                    let arx = anchorR * sx, ary = anchorR * sy
+                    layer.fill(Ellipse().path(in: CGRect(x: bumpX - arx, y: cY - ary, width: arx * 2, height: ary * 2)),
+                               with: .color(.black))
 
-                // Curved neck that thins toward a waist; near the break it fades
-                // and the blur completes the pinch-off organically.
-                let neckStrength = max(0, 1 - t * 1.08)
-                if neckStrength > 0.03 {
-                    let aH = anchorR * sy * 0.8 * neckStrength
-                    let tH = tipR * sy * 0.7 * neckStrength
-                    let midX = edgeX + dir * pull * 0.5
-                    let midH = min(aH, tH) * 0.5
-                    var neck = Path()
-                    neck.move(to: CGPoint(x: edgeX, y: centerY - aH))
-                    neck.addQuadCurve(to: CGPoint(x: tipX, y: centerY - tH), control: CGPoint(x: midX, y: centerY - midH))
-                    neck.addLine(to: CGPoint(x: tipX, y: centerY + tH))
-                    neck.addQuadCurve(to: CGPoint(x: edgeX, y: centerY + aH), control: CGPoint(x: midX, y: centerY + midH))
-                    neck.closeSubpath()
-                    layer.fill(neck, with: .color(.black))
+                    // The burst: a bubble that swells (~1.35×) then collapses,
+                    // scattering droplets that fling outward and shrink to zero.
+                    // Sized from the frozen break distance so it stays put while
+                    // `pull` springs home under it.
+                    if let bb = burstB {
+                        let popX = edgeX + dir * burstAt
+                        let seed = 20 + 7 * min(burstAt / Self.breakPoint, 1)
+                        let core = seed * (1 + 0.35 * bb) * (1 - bb * bb)
+                        if core > 0.5 {
+                            layer.fill(Ellipse().path(in: CGRect(x: popX - core, y: cY - core, width: core * 2, height: core * 2)),
+                                       with: .color(.black))
+                        }
+                        let count = 7
+                        let spread = (46 + burstAt * 0.45) * bb
+                        let dropR = seed * 0.55 * (1 - bb)
+                        if dropR > 0.5 {
+                            for i in 0..<count {
+                                let ang = (Double(i) / Double(count)) * 2 * .pi + Double(dir) * 0.35
+                                // Bias the fling toward the open side (away from edge).
+                                let px = popX + CGFloat(cos(ang)) * spread + dir * spread * 0.35
+                                let py = cY + CGFloat(sin(ang)) * spread
+                                layer.fill(Ellipse().path(in: CGRect(x: px - dropR, y: py - dropR, width: dropR * 2, height: dropR * 2)),
+                                           with: .color(.black))
+                            }
+                        }
+                    }
+
+                    // Resting bump (+ any burst) only, until there's real travel.
+                    // While a burst plays we drop the neck/finger entirely — the
+                    // bubble has already let go.
+                    guard pull > 3, burstB == nil else { return }
+
+                    // Finger droplet.
+                    let tipR = 20 + 7 * min(t, 1)
+                    let frx = tipR * sx, fry = tipR * sy
+                    layer.fill(Ellipse().path(in: CGRect(x: tipX - frx, y: cY - fry, width: frx * 2, height: fry * 2)),
+                               with: .color(.black))
+
+                    // Curved neck that thins toward a waist; near the break it
+                    // fades and the blur completes the pinch-off organically. A
+                    // faint shimmy keeps the liquid feeling alive as it stretches.
+                    let neckStrength = max(0, 1 - t * 1.08)
+                    if neckStrength > 0.03 {
+                        let wobble = reduceMotion ? 0 : sin(now * 6 + Double(pull) * 0.05) * 2.2 * Double(t)
+                        let aH = anchorR * sy * 0.8 * neckStrength
+                        let tH = tipR * sy * 0.7 * neckStrength
+                        let midX = edgeX + dir * pull * 0.5
+                        let midH = min(aH, tH) * 0.5 + CGFloat(wobble)
+                        var neck = Path()
+                        neck.move(to: CGPoint(x: edgeX, y: cY - aH))
+                        neck.addQuadCurve(to: CGPoint(x: tipX, y: cY - tH), control: CGPoint(x: midX, y: cY - midH))
+                        neck.addLine(to: CGPoint(x: tipX, y: cY + tH))
+                        neck.addQuadCurve(to: CGPoint(x: edgeX, y: cY + aH), control: CGPoint(x: midX, y: cY + midH))
+                        neck.closeSubpath()
+                        layer.fill(neck, with: .color(.black))
+                    }
                 }
             }
         }
