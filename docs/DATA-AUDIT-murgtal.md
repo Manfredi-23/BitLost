@@ -28,7 +28,11 @@ The one real problem is **coordinate resolution**:
 Because each `Block` carries one `latitude`/`longitude` that drives **both** the
 map pin **and** the new 3D block-navigation, those 59 blocks (a) merge into one
 un-separable MapKit cluster per sector and (b) make the nav arrow point every one
-of them at the same spot. This is exactly what the OSM cross-check can repair.
+of them at the same spot.
+
+**The OSM cross-check (§9, now run) confirms the good data is accurate but shows
+OSM only covers Murgtal sparsely** — it repairs 2 blocks and validates the rest;
+the bulk of the 59 will need a short field survey.
 
 Everything else is minor: a handful of grade quirks, a few stub/duplicate blocks,
 and two blocks whose own climbs disagree on position by 15–25 m.
@@ -154,25 +158,45 @@ Purity, to Steinbock ≈ 47.111) — geographically coherent.
 
 ---
 
-## 9. Next step — the OSM cross-check (you run it)
+## 9. OSM cross-check — results
 
-Overpass/OSM is blocked in the build sandbox, so run it where there's internet:
+Ran `tools/osm_crosscheck.py` against live Overpass. **OSM's climbing coverage of
+Murgtal is thin: 18 features total, only 6 named.** So OSM is not the wholesale
+fix we hoped — but it delivers two things.
 
-```bash
-cd ~/BitLost && git pull
-python3 tools/osm_crosscheck.py > murgtal_osm.txt   # then paste murgtal_osm.txt back
-```
+### 9a. It validates the good coordinates ✅
+Every block that already has its *own* surveyed point lands right on an OSM
+boulder: the individually-placed Steibrächer blocks sit **3–15 m** from OSM stone
+polygons, **Humorist #1/#2 at 0–1 m**, Purity **~17 m** from the OSM `purity`
+node. Your field survey, where it happened, is accurate.
 
-It prints every climbing feature OSM has in Murgtal, the nearest OSM feature per
-block, and **name matches with a coordinate delta**. Paste that back and I'll
-fill the `OSM→` column of `docs/murgtal-per-block-table.md` and prepare the
-concrete coordinate edits (adopting an OSM point only where the name matches and
-the delta is sane). Applying those edits is a **separate approved pass** that will
-also bump `SeedData.bundledDataVersion` so existing installs refresh.
+### 9b. Two concrete coordinate corrections (name-matched, high confidence)
+Both are Zahlstelle blocks currently dumped on the sector centroid
+`47.091704, 9.208468`; OSM names the actual boulder:
 
-If OSM turns out to be sparse for Murgtal, the fallback is a short return field
-trip to GPS the ~59 collapsed blocks (or the `"N - Name"` scheme already shows the
-pattern to follow).
+| Block | Climbs (identity) | Current (centroid) | OSM boulder | New coordinate | Δ |
+|---|---|---|---|--:|--:|
+| `Zahlstelle #6` | Wichtel, **Kobold**, Kobold von 3, Gute Fee | 47.091704, 9.208468 | `kobold` | **47.093278, 9.209722** | 199 m |
+| `Zahlstelle #9` | **21 Jump Street** (only climb) | 47.091704, 9.208468 | `21 jump street` | **47.092801, 9.209434** | 142 m |
+
+Both new points sit naturally among Zahlstelle's already-surveyed blocks (Big Ben
+47.0938, Riffel 47.0927, Sex & the City 47.0926), so the moves are geographically
+consistent.
+
+### 9c. What OSM can't fix
+- **See, Steinbock, Entlinge, most of Humorist** — essentially unmapped on OSM
+  (nearest features 150 m–1.4 km away). No help; these need a field survey.
+- **The 24 collapsed Steibrächer blocks** — OSM *does* have many boulders mapped
+  there, but they're **unnamed** and under OSM's **own numbering** (its "Block 11"
+  is nearest our #12, not #11), so blocks can't be matched automatically. A
+  human map-match or a field trip is required.
+- OSM also lists a boulder `Religion is für den typen…` at `47.086046, 9.201533`
+  that matches nothing in the CSV — possibly a spot you haven't catalogued.
+
+**Bottom line:** apply the two Zahlstelle corrections; the remaining ~57 collapsed
+blocks need a short return field trip to GPS (the `"N - Name"` scheme in See shows
+the pattern to follow). Applying coordinate edits is a separate pass that also
+bumps `SeedData.bundledDataVersion` so existing installs refresh.
 
 ---
 
