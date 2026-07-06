@@ -6,7 +6,11 @@ enum SeedData {
     // installs pick up the corrections instead of keeping stale data forever.
     // v3: Murgtal Zahlstelle #6 (Kobold) and #9 (21 Jump Street) moved off the
     // sector centroid to their OSM-confirmed coordinates.
-    private static let bundledDataVersion = 3
+    // v4: cross-area cleanup pass — 4 internally-split blocks collapsed to their
+    // majority coordinate (Brione #99, Cresciano Danilo, Murgtal Purity #2/#6).
+    // NB: this refresh only moves block coordinates; the name/grade/de-dup edits
+    // in the same pass reach existing installs only on a fresh (re)install.
+    private static let bundledDataVersion = 4
     private static let dataVersionKey = "seededDataVersion"
 
     static func seedIfNeeded(context: ModelContext) {

@@ -9,8 +9,8 @@ Hopper,6C+,Nivo bassa,2,46.433682,8.846221
 Hopper Extemsion,7A,Nivo bassa,2,46.433682,8.846221
 If It Ain't Got That Swing!,7B,Nivo bassa,2,46.433682,8.846221
 Mosquito rap,6A+,Nivo bassa,2,46.433682,8.846221
-No name,6C+,Nivo bassa,2,46.433682,8.846221
-No name,5,Nivo bassa,2,46.433682,8.846221
+Unnamed,6C+,Nivo bassa,2,46.433682,8.846221
+Unnamed,5,Nivo bassa,2,46.433682,8.846221
 Secondo sole,7A,Nivo bassa,2,46.433682,8.846221
 Senza denti,7B+,Nivo bassa,2,46.433682,8.846221
 Senza pelle,6C+,Nivo bassa,2,46.433682,8.846221
@@ -27,7 +27,7 @@ Vademecum,5,Nivo bassa,2,46.433682,8.846221
 Ada,3,Nivo bassa,3,46.433461,8.846360
 Duda,6A,Nivo bassa,3,46.433461,8.846360
 Malva,5+,Nivo bassa,3,46.433461,8.846360
-No name,3,Nivo bassa,3,46.433461,8.846360
+Unnamed,3,Nivo bassa,3,46.433461,8.846360
 Salvia,5,Nivo bassa,3,46.433461,8.846360
 Spider Catcher,6B+,Nivo bassa,3,46.433461,8.846360
 Xilobis,6A+,Nivo bassa,3,46.433461,8.846360
@@ -49,15 +49,15 @@ Rechtsrutsch,6B,Nivo bassa,6,46.432815,8.846585
 Triangolo,6C+,Nivo bassa,6,46.432815,8.846585
 Graphicus,6B+,Nivo bassa,7,46.432856,8.847116
 Lucignulus,6A+,Nivo bassa,7,46.432856,8.847116
-No name,5+,Nivo bassa,7,46.432856,8.847116
-No name,5,Nivo bassa,7,46.432856,8.847116
+Unnamed,5+,Nivo bassa,7,46.432856,8.847116
+Unnamed,5,Nivo bassa,7,46.432856,8.847116
 Ciccio Bomba,6A+,Nivo bassa,8,46.432532,8.846757
 La virtu dei forti,6B+,Nivo bassa,8,46.432532,8.846757
 Casual boulder,6C+,Nivo bassa,9,46.432469,8.846558
 La Pioda,7A,Nivo bassa,9,46.432469,8.846558
 Kristallpalast,7B,Nivo bassa,10,46.432529,8.846919
 Macbeth,6B,Nivo bassa,10,46.432529,8.846919
-No name,5+,Nivo bassa,10,46.432529,8.846919
+Unnamed,5+,Nivo bassa,10,46.432529,8.846919
 Schloss im Himmel,8A+,Nivo bassa,10,46.432529,8.846919
 Apogeo,7C,Nivo bassa,11b,46.432628,8.846758
 Happy new year,7B,Nivo bassa,11b,46.432628,8.846758
@@ -92,8 +92,8 @@ Super Otti,7B+,Nivo bassa,20,46.432272,8.848016
 The loneliness of a long distance runner,7B+,Nivo bassa,20,46.432272,8.848016
 Around the bases,6B,Nivo bassa,21b,46.432387,8.847817
 Kukunberg,6C,Nivo bassa,21b,46.432387,8.847817
-No name,4,Nivo bassa,21b,46.432387,8.847817
-No name,5,Nivo bassa,21b,46.432387,8.847817
+Unnamed,4,Nivo bassa,21b,46.432387,8.847817
+Unnamed,5,Nivo bassa,21b,46.432387,8.847817
 Pansen,6B+,Nivo bassa,21b,46.432387,8.847817
 Pipinz,6A,Nivo bassa,21b,46.432387,8.847817
 Putzfrau,6B+,Nivo bassa,21b,46.432387,8.847817
@@ -112,8 +112,8 @@ God Dog,8A,Nivo bassa,22,46.432115,8.848496
 God Dog Stand,7C,Nivo bassa,22,46.432115,8.848496
 Infra Ross,5+,Nivo bassa,22,46.432115,8.848496
 Killer On The Road,6B+,Nivo bassa,22,46.432115,8.848496
-Nameless problem,6A,Nivo bassa,22,46.432115,8.848496
-Nameless problem,5,Nivo bassa,22,46.432115,8.848496
+Unnamed,6A,Nivo bassa,22,46.432115,8.848496
+Unnamed,5,Nivo bassa,22,46.432115,8.848496
 Opus Day,7A,Nivo bassa,22,46.432115,8.848496
 Opus Dei,6C+,Nivo bassa,22,46.432115,8.848496
 Rummikub,6B+,Nivo bassa,22,46.432115,8.848496
@@ -132,7 +132,7 @@ Kleine Lexicon,6B+,Nivo bassa,24,46.431969,8.848471
 Satellite of love,6C,Nivo bassa,24,46.431969,8.848471
 Don Trombetta,7A,Nivo bassa,25,46.431926,8.848604
 For Gil,6C,Nivo bassa,25,46.431926,8.848604
-No name,6A+,Nivo bassa,25,46.431926,8.848604
+Unnamed,6A+,Nivo bassa,25,46.431926,8.848604
 Quantic bloc,6C+,Nivo bassa,25,46.431926,8.848604
 Quantic bloc ext.,7A,Nivo bassa,25,46.431926,8.848604
 Feeling the wind,8A,Nivo bassa,26,46.431717,8.848503
@@ -141,12 +141,12 @@ Last minute,7A+,Nivo bassa,26,46.431717,8.848503
 Acca pae,6A,Nivo bassa,29,46.431884,8.849220
 Caccarella pio-pio,6B+,Nivo bassa,29,46.431884,8.849220
 Cuccu me,5,Nivo bassa,29,46.431884,8.849220
-No name,3,Nivo bassa,29,46.431884,8.849220
+Unnamed,3,Nivo bassa,29,46.431884,8.849220
 The Hedgehog Walk,3+,Nivo bassa,29,46.431884,8.849220
 Zootycon,4,Nivo bassa,29,46.431884,8.849220
 Bastrucco,6B,Nivo bassa,30,46.431863,8.849215
 Il Vaticanista,6B,Nivo bassa,30,46.431863,8.849215
-No name,6A+,Nivo bassa,30,46.431863,8.849215
+Unnamed,6A+,Nivo bassa,30,46.431863,8.849215
 Perpetua,6C,Nivo bassa,30,46.431863,8.849215
 Pompelusse,6C,Nivo bassa,30,46.431863,8.849215
 Well the welness,7C+,Nivo bassa,30,46.431863,8.849215
@@ -165,11 +165,11 @@ Tony Problem,7A,Nivo bassa,36,46.431367,8.849006
 .premium,6B,Nivo bassa,38,46.431396,8.848767
 Le trio infernale,8A+,Nivo bassa,38,46.431396,8.848767
 Torstein boulder,7C+,Nivo bassa,38,46.431396,8.848767
-No name,6A+,Nivo bassa,39,46.431143,8.848661
+Unnamed,6A+,Nivo bassa,39,46.431143,8.848661
 Ping Pong boulder,7B+,Nivo bassa,39,46.431143,8.848661
 Pomping boulder,6C+,Nivo bassa,39,46.431143,8.848661
 Tripping,6B+,Nivo bassa,39,46.431143,8.848661
-No name,6B,Nivo bassa,40,46.431028,8.848869
+Unnamed,6B,Nivo bassa,40,46.431028,8.848869
 Noremac,6B,Nivo bassa,41,46.431127,8.848858
 Josephine,6C,Nivo bassa,42,46.431036,8.848957
 Slab,3,Nivo bassa,42,46.431036,8.848957
@@ -181,7 +181,7 @@ Second life,8A+,Nivo bassa,43,46.430986,8.848968
 The GOAT,6B,Nivo bassa,43,46.430986,8.848968
 Marron Glacé,7A,Nivo alta,4,46.432062,8.846989
 Na name,6A,Nivo alta,4,46.432062,8.846989
-No name,6A,Nivo alta,4,46.432062,8.846989
+Unnamed,6A,Nivo alta,4,46.432062,8.846989
 Cane pazzo pazzo cane,7B,Nivo alta,5,46.431639,8.847149
 Acrux,6C,Nivo alta,6,46.431414,8.847693
 Cruise Control,7C,Nivo alta,7,46.431195,8.848146
@@ -233,7 +233,7 @@ Il Paziente,7C,Doctor med,1,46.434210,8.843188
 Jumanji,6A+,Doctor med,1,46.434210,8.843188
 Jump for beginners,6B,Doctor med,1,46.434210,8.843188
 Jump for expert,6B,Doctor med,1,46.434210,8.843188
-No name,4,Doctor med,1,46.434210,8.843188
+Unnamed,4,Doctor med,1,46.434210,8.843188
 Pigro,5,Doctor med,1,46.434210,8.843188
 Pizzinino,6A,Doctor med,1,46.434210,8.843188
 Schuppenshampoo,6C,Doctor med,1,46.434210,8.843188
@@ -253,7 +253,7 @@ Blockbass,4,Barriera,1,46.430100,8.846991
 Smilekiller,4,Barriera,1,46.430100,8.846991
 Guirin giureta,3,Barriera,2,46.430430,8.846976
 Hamas,5,Barriera,2,46.430430,8.846976
-No name,5+,Barriera,2,46.430430,8.846976
+Unnamed,5+,Barriera,2,46.430430,8.846976
 L'aggiotaggio,6C,Barriera,3,46.430392,8.847257
 Boia d'un can,6B,Barriera,4,46.430398,8.847463
 Cagnasc,6A+,Barriera,4,46.430398,8.847463
@@ -264,7 +264,7 @@ Clarus,6B+,Barriera,5,46.430373,8.847624
 Rustichella d'Abruzzo,7B,Barriera,5,46.430373,8.847624
 Wok,6B,Barriera,5,46.430373,8.847624
 Katanga,6A+,Barriera,6,46.430446,8.847972
-No name,6A+,Barriera,6,46.430446,8.847972
+Unnamed,6A+,Barriera,6,46.430446,8.847972
 Tira e molla,6C,Barriera,6,46.430446,8.847972
 Cafone pecorone,6B+,Barriera,7,46.430438,8.847697
 Crostignia,5,Barriera,7,46.430438,8.847697
@@ -277,9 +277,9 @@ Super sizeme direct,7B,Barriera,7,46.430438,8.847697
 Trip to London,6C+,Barriera,7,46.430438,8.847697
 Lightweight Baby (also for fat people),5+,Barriera,8,46.430568,8.847668
 Mogio mogio,6C+,Barriera,8,46.430568,8.847668
-No name,4,Barriera,8,46.430568,8.847668
-No name,3,Barriera,8,46.430568,8.847668
-No name,5,Barriera,8,46.430568,8.847668
+Unnamed,4,Barriera,8,46.430568,8.847668
+Unnamed,3,Barriera,8,46.430568,8.847668
+Unnamed,5,Barriera,8,46.430568,8.847668
 Picciriddu,5+,Barriera,8,46.430568,8.847668
 Onda rossa,7A,Barriera,9,46.430967,8.847105
 Onda verde,6C,Barriera,9,46.430967,8.847105
@@ -305,8 +305,8 @@ Pepita,6B,Boogalagga,4,46.429325,8.848364
 Royal,7A,Boogalagga,4,46.429325,8.848364
 Royal dritto,6A,Boogalagga,4,46.429325,8.848364
 Royal with cheese,7A+,Boogalagga,4,46.429325,8.848364
-No name,6B,Boogalagga,5,46.429361,8.848208
-No name,6A,Boogalagga,5,46.429361,8.848208
+Unnamed,6B,Boogalagga,5,46.429361,8.848208
+Unnamed,6A,Boogalagga,5,46.429361,8.848208
 Weather channel,6C+,Boogalagga,5,46.429361,8.848208
 Doctor multifit,7B,Boogalagga,6,46.429174,8.848097
 Bodycheck,6C,Boogalagga,7,46.428981,8.847601
@@ -323,7 +323,7 @@ Doctor Jump,8A,Boogalagga,10,46.428551,8.848909
 Doctor Pinch,7C+,Boogalagga,10,46.428551,8.848909
 Donut,6C+,Boogalagga,10,46.428551,8.848909
 N.n.,6A,Boogalagga,10,46.428551,8.848909
-No name,6B,Boogalagga,10,46.428551,8.848909
+Unnamed,6B,Boogalagga,10,46.428551,8.848909
 No Name 6b+,6B+,Boogalagga,10,46.428551,8.848909
 Blog generation,6A,Boogalagga,11,46.428442,8.848572
 Globetrotter,7A,Boogalagga,11,46.428442,8.848572
@@ -341,15 +341,15 @@ Can't get no sheep,5,Boogalagga,13,46.428225,8.848590
 Caprice des dieux,6B,Boogalagga,13,46.428225,8.848590
 Die Liebe ist ein schweres Schaf,6C,Boogalagga,13,46.428225,8.848590
 Donut,6C,Boogalagga,13,46.428225,8.848590
-No name,6B,Boogalagga,13,46.428225,8.848590
-No name,6B+,Boogalagga,13,46.428225,8.848590
+Unnamed,6B,Boogalagga,13,46.428225,8.848590
+Unnamed,6B+,Boogalagga,13,46.428225,8.848590
 1 diedro,6B,Boogalagga,14,46.428137,8.848270
 Becco frusone,7A,Boogalagga,14,46.428137,8.848270
 Vecchia Fiamma,6B,Boogalagga,14,46.428137,8.848270
 Camilla,6A+,Boogalagga,16,46.428404,8.849094
 Eduard,6B+,Boogalagga,16,46.428404,8.849094
 Muffin,5+,Boogalagga,16,46.428404,8.849094
-No name,5+,Boogalagga,16,46.428404,8.849094
+Unnamed,5+,Boogalagga,16,46.428404,8.849094
 Doctor Small,7A+,Boogalagga,17,46.428115,8.849118
 Grüße aus Glees,6C+,Boogalagga,17,46.428115,8.849118
 Double clutch,8A,Boogalagga,18,46.428076,8.849188
@@ -359,7 +359,7 @@ Full gem,8C+,Boogalagga,18,46.428076,8.849188
 Bony pack,7B+,Boogalagga,19,46.428169,8.849310
 Happy people,6C,Boogalagga,19,46.428169,8.849310
 Mr Mule,7A+,Boogalagga,19,46.428169,8.849310
-No name,5,Boogalagga,19,46.428169,8.849310
+Unnamed,5,Boogalagga,19,46.428169,8.849310
 Rododendro,6A,Boogalagga,19,46.428169,8.849310
 Road to permission,7C,Boogalagga,20,46.428385,8.849308
 Road to permission variation,7C+,Boogalagga,20,46.428385,8.849308
@@ -376,13 +376,13 @@ Saludos Amigos stand,3,Boogalagga,25,46.428096,8.850003
 Miss Crack,6B+,Boogalagga,26,46.428012,8.850216
 Miss Schweiz,8A,Boogalagga,26,46.428012,8.850216
 DJ La Salma,7C+,Boogalagga,27,46.428165,8.850372
-No name,6B+,Boogalagga,28,46.428258,8.849956
-No name,6C,Boogalagga,28,46.428258,8.849956
+Unnamed,6B+,Boogalagga,28,46.428258,8.849956
+Unnamed,6C,Boogalagga,28,46.428258,8.849956
 Rasta Cult,5+,Boogalagga,29,46.428366,8.849562
 'Ndrangheta,6A+,Boogalagga,30-31,46.428288,8.849599
 Arete,6B,Boogalagga,30-31,46.428288,8.849599
 Big Ravanada,6A+,Boogalagga,30-31,46.428288,8.849599
-No name,6A,Boogalagga,30-31,46.428288,8.849599
+Unnamed,6A,Boogalagga,30-31,46.428288,8.849599
 Broken bubble,7C+,Boogalagga,33,46.428692,8.849465
 Confession of a crap artist,7C,Boogalagga,33,46.428692,8.849465
 La Veine,7C,Boogalagga,33,46.428692,8.849465
@@ -391,17 +391,17 @@ Läckerli crack stand,7A,Boogalagga,33,46.428692,8.849465
 Läckerli crack variante,7A+,Boogalagga,33,46.428692,8.849465
 Wrap artist,8A,Boogalagga,33,46.428692,8.849465
 Lubello,7A+,Boogalagga,34,46.428778,8.849754
-No name,6C+,Boogalagga,34,46.428778,8.849754
+Unnamed,6C+,Boogalagga,34,46.428778,8.849754
 Street performers,7A+,Boogalagga,34,46.428778,8.849754
 La Rupe dei re,7C,Boogalagga,36,46.429146,8.849666
-No name,5,Boogalagga,36,46.429146,8.849666
+Unnamed,5,Boogalagga,36,46.429146,8.849666
 a beautiful 6a+,6A+,Boogalagga,37,46.428962,8.849495
 Ben problem,7A,Boogalagga,37,46.428962,8.849495
 Big Paw,8B+,Boogalagga,37,46.428962,8.849495
 Boogalagga,8B,Boogalagga,37,46.428962,8.849495
 Dr. Pinch,7C+,Boogalagga,37,46.428962,8.849495
 La montanara,6C,Boogalagga,37,46.428962,8.849495
-No name,7C+,Boogalagga,37,46.428962,8.849495
+Unnamed,7C+,Boogalagga,37,46.428962,8.849495
 Sesamstreet,3,Boogalagga,37,46.428962,8.849495
 Walker on earth,8A,Boogalagga,37,46.428962,8.849495
 Casanova,6C,Boogalagga,38,46.429245,8.849187
@@ -411,7 +411,7 @@ Merci Seigneur,6A+,Boogalagga,39,46.429195,8.849227
 Note Dolenti,6B+,Boogalagga,39,46.429195,8.849227
 Hart trit,7B,Boogalagga,40,46.429248,8.849302
 Invaders,5+,Boogalagga,40,46.429248,8.849302
-No name,5+,Boogalagga,40,46.429248,8.849302
+Unnamed,5+,Boogalagga,40,46.429248,8.849302
 Still down,6B,Boogalagga,40,46.429248,8.849302
 A-mano,6A,Boogalagga,41,46.429384,8.849328
 Melafenon Hamuz,6B+,Boogalagga,42,46.429540,8.849584
@@ -427,9 +427,9 @@ La mossa del giaguaro,7A,Boogalagga,45,46.429542,8.848909
 Mango time,6A,Boogalagga,45,46.429542,8.848909
 Pitch and putt,6B+,Boogalagga,45,46.429542,8.848909
 Blacklist,6C+,Deliverance,1,46.427197,8.848214
-No name,6B+,Deliverance,1,46.427197,8.848214
+Unnamed,6B+,Deliverance,1,46.427197,8.848214
 Passo e Chiudo,6B,Deliverance,1,46.427197,8.848214
-No name,4,Deliverance,2,46.427262,8.848159
+Unnamed,4,Deliverance,2,46.427262,8.848159
 Super Gulp,6B+,Deliverance,2,46.427262,8.848159
 White noise,6A+,Deliverance,2,46.427262,8.848159
 White noise right,6B+,Deliverance,2,46.427262,8.848159
@@ -441,7 +441,7 @@ Cubitus,6B,Deliverance,4,46.427212,8.848328
 Deo Gratias,7A,Deliverance,4,46.427212,8.848328
 Jättene,6B+,Deliverance,4,46.427212,8.848328
 Mandarin The,6A+,Deliverance,4,46.427212,8.848328
-No name,5,Deliverance,4,46.427212,8.848328
+Unnamed,5,Deliverance,4,46.427212,8.848328
 Pudding,5+,Deliverance,4,46.427212,8.848328
 Silber arrow,7A+,Deliverance,4,46.427212,8.848328
 Stars gate,6B+,Deliverance,4,46.427212,8.848328
@@ -475,7 +475,7 @@ Warm up,6A+,Deliverance,7,46.427630,8.848719
 Baby gang,6C+,Deliverance,8,46.427801,8.848879
 Budino rammollito,7B+,Deliverance,8,46.427801,8.848879
 L'ape nagia,6C+,Deliverance,8,46.427801,8.848879
-La barbonessa,,Deliverance,8,46.427801,8.848879
+La barbonessa,?,Deliverance,8,46.427801,8.848879
 La Baronessa,6A,Deliverance,8,46.427801,8.848879
 La croix,3,Deliverance,8,46.427801,8.848879
 La crosta,6B,Deliverance,8,46.427801,8.848879
@@ -485,7 +485,7 @@ Condolisa La simmia,5+,Deliverance,9,46.427521,8.848816
 Infognada,6B,Deliverance,9,46.427521,8.848816
 Magnitudo,7A,Deliverance,9,46.427521,8.848816
 Nano crack,6B,Deliverance,9,46.427521,8.848816
-No name,5+,Deliverance,9,46.427521,8.848816
+Unnamed,5+,Deliverance,9,46.427521,8.848816
 Prembio boccalone,6C,Deliverance,9,46.427521,8.848816
 Il visionario,7A,Deliverance,10-high,46.427433,8.848956
 Muuh,6C,Deliverance,10-high,46.427433,8.848956
@@ -497,18 +497,18 @@ Il materasso di Bellinzona,6B,Deliverance,12,46.427552,8.848733
 Culo di Gomma,6C,Deliverance,13,46.427534,8.848836
 Culo di Gomma stand,5+,Deliverance,13,46.427534,8.848836
 Dinodrama,6A+,Deliverance,14,46.427335,8.849176
-No name,4+,Deliverance,14,46.427335,8.849176
+Unnamed,4+,Deliverance,14,46.427335,8.849176
 Syncro flsh,6A,Deliverance,14,46.427335,8.849176
 Syncrodrama,6B,Deliverance,14,46.427335,8.849176
-No name,5+,Deliverance,15,46.426794,8.849176
+Unnamed,5+,Deliverance,15,46.426794,8.849176
 Pollicino,6C,Deliverance,15,46.426794,8.849176
 Reality flop,7B+,Deliverance,15,46.426794,8.849176
 Rovesciami,5,Deliverance,15,46.426794,8.849176
 Satanik,6A,Deliverance,15,46.426794,8.849176
 Anna's best,3,Deliverance,16,46.426987,8.849108
-No name,5+,Deliverance,16,46.426987,8.849108
-No name,3,Deliverance,17,46.427009,8.849126
-No name,5+,Deliverance,17,46.427009,8.849126
+Unnamed,5+,Deliverance,16,46.426987,8.849108
+Unnamed,3,Deliverance,17,46.427009,8.849126
+Unnamed,5+,Deliverance,17,46.427009,8.849126
 Squalo alla spalle,6B+,Deliverance,17,46.427009,8.849126
 Doctor brush,7B+,Deliverance,18,46.427153,8.849136
 Belzebù,6A+,Deliverance,19,46.427163,8.849182
@@ -530,7 +530,7 @@ La Finca,6A+,Deliverance,24-23,46.427459,8.849387
 Lüganiga Band,6B+,Deliverance,24-23,46.427459,8.849387
 Mirmingi,6C,Deliverance,24-23,46.427459,8.849387
 Mordillo bionico,6C,Deliverance,24-23,46.427459,8.849387
-No name,6B,Deliverance,24-23,46.427459,8.849387
+Unnamed,6B,Deliverance,24-23,46.427459,8.849387
 Outside the box,7A+,Deliverance,24-23,46.427459,8.849387
 Prima che sia troppo tardi,3,Deliverance,24-23,46.427459,8.849387
 Spider Pork,6B+,Deliverance,24-23,46.427459,8.849387
@@ -575,7 +575,7 @@ Mezzaluna fertile,7C+,Deliverance,35,46.426983,8.849860
 Ferrotec,6A,Deliverance,36,46.427264,8.849845
 Ibex,7C+,Deliverance,36,46.427264,8.849845
 Index,6C,Deliverance,36,46.427264,8.849845
-No name,5+,Deliverance,36,46.427264,8.849845
+Unnamed,5+,Deliverance,36,46.427264,8.849845
 Minzione impossibile,6C,Deliverance,37,46.426917,8.849711
 Bitch ass,6C+,Deliverance,38,46.426789,8.849257
 Left problem,5,Deliverance,38,46.426789,8.849257
@@ -586,19 +586,19 @@ Codice ombra,6C,Matusalem,1,46.427917,8.849688
 Codice ombra light,5,Matusalem,1,46.427917,8.849688
 Jog trot,6B,Matusalem,1,46.427917,8.849688
 Melo Loco,4,Matusalem,1,46.427917,8.849688
-No name,3+,Matusalem,1,46.427917,8.849688
-No name,3,Matusalem,1,46.427917,8.849688
+Unnamed,3+,Matusalem,1,46.427917,8.849688
+Unnamed,3,Matusalem,1,46.427917,8.849688
 Fogliet traverse short,5,Matusalem,2,46.427624,8.849857
 Fogliett traverse,6B,Matusalem,2,46.427624,8.849857
 Nemesis game,7B,Matusalem,3,46.427691,8.849887
 Boulder problem #3,5,Matusalem,4,46.427704,8.850176
 Montocello,6A,Matusalem,4,46.427704,8.850176
 Mytries,6A+,Matusalem,4,46.427704,8.850176
-No name,5,Matusalem,4,46.427704,8.850176
+Unnamed,5,Matusalem,4,46.427704,8.850176
 Philoxenia,6A+,Matusalem,4,46.427704,8.850176
 Sin city,6A,Matusalem,4,46.427704,8.850176
-No name,6A,Matusalem,5,46.427604,8.850150
-No name,6A+,Matusalem,6,46.427767,8.850270
+Unnamed,6A,Matusalem,5,46.427604,8.850150
+Unnamed,6A+,Matusalem,6,46.427767,8.850270
 Turpe vizio,6A,Matusalem,6,46.427767,8.850270
 Al buco al buco,5,Matusalem,7,46.427616,8.850289
 Diego bloc,6C+,Matusalem,7,46.427616,8.850289
@@ -606,7 +606,7 @@ Grosse strasse,7A,Matusalem,7,46.427616,8.850289
 Kleine strasse,6B,Matusalem,7,46.427616,8.850289
 Left one,5+,Matusalem,7,46.427616,8.850289
 Mea culpa,6A+,Matusalem,7,46.427616,8.850289
-No name,3,Matusalem,7,46.427616,8.850289
+Unnamed,3,Matusalem,7,46.427616,8.850289
 Ram jam,6A,Matusalem,7,46.427616,8.850289
 Vier gleiche,6A+,Matusalem,7,46.427616,8.850289
 Rasac,6B+,Matusalem,8,46.427492,8.850439
@@ -623,7 +623,7 @@ Hanging Monkey,5,Matusalem,9,46.427399,8.850260
 Hurtigrutten,6C,Matusalem,9,46.427399,8.850260
 Matusalem,6C+,Matusalem,9,46.427399,8.850260
 N.n.,6B,Matusalem,9,46.427399,8.850260
-No name,6B,Matusalem,9,46.427399,8.850260
+Unnamed,6B,Matusalem,9,46.427399,8.850260
 no name Left of Hurtigrutten,6B,Matusalem,9,46.427399,8.850260
 Varjanta desno,6B,Matusalem,9,46.427399,8.850260
 Canuma,6C+,Matusalem,10,46.427459,8.850069
@@ -648,8 +648,8 @@ Dinamici e concreti,8A,Matusalem,16,46.427096,8.850170
 Heliosphan,6C,Matusalem,16,46.427096,8.850170
 Il declino della sinistra,3+,Matusalem,16,46.427096,8.850170
 Land Karte,6A+,Matusalem,16,46.427096,8.850170
-No name,4,Matusalem,16,46.427096,8.850170
-No name,3,Matusalem,16,46.427096,8.850170
+Unnamed,4,Matusalem,16,46.427096,8.850170
+Unnamed,3,Matusalem,16,46.427096,8.850170
 O la borsa o la vita,6B,Matusalem,16,46.427096,8.850170
 Organismi viventi,4,Matusalem,16,46.427096,8.850170
 Tappeto sonoro,5+,Matusalem,16,46.427096,8.850170
@@ -671,8 +671,8 @@ Left block,6A+,Frecce gialle,3,46.427214,8.846206
 Perle,6B+,Frecce gialle,3,46.427214,8.846206
 Perlemutt,7A,Frecce gialle,3,46.427214,8.846206
 El coyote,6A,Frecce gialle,4,46.428114,8.845672
-No name,5+,Frecce gialle,5,46.428096,8.845665
-No name,5,Frecce gialle,5,46.428096,8.845665
+Unnamed,5+,Frecce gialle,5,46.428096,8.845665
+Unnamed,5,Frecce gialle,5,46.428096,8.845665
 Arete,4+,Frecce gialle,6,46.428091,8.845607
 Arete right side,4+,Frecce gialle,6,46.428091,8.845607
 crack 3,3,Frecce gialle,6,46.428091,8.845607
@@ -683,7 +683,7 @@ Wamba,7A,Frecce gialle,6,46.428091,8.845607
 Dynamite,6C+,Frecce gialle,10,46.429917,8.844999
 Madame bovary,6B+,Frecce gialle,10,46.429917,8.844999
 Mushroom traverse,7A+,Frecce gialle,10,46.429917,8.844999
-No name,6B+,Frecce gialle,10,46.429917,8.844999
+Unnamed,6B+,Frecce gialle,10,46.429917,8.844999
 Zorba,6B+,Frecce gialle,10,46.429917,8.844999
 Zorba bis,6B,Frecce gialle,10,46.429917,8.844999
 Rose,5,Paese,1,46.424598,8.846065
@@ -733,7 +733,7 @@ Jyabara,8B,Paese,13,46.425568,8.846869
 Los Cursos,7A,Paese,13,46.425568,8.846869
 Männerurlaub,8A+,Paese,13,46.425568,8.846869
 Nathis Dream,6A,Paese,13,46.425568,8.846869
-No name,5,Paese,13,46.425568,8.846869
+Unnamed,5,Paese,13,46.425568,8.846869
 Pure addiction,8A+,Paese,13,46.425568,8.846869
 Souvenir,8A,Paese,13,46.425568,8.846869
 Souvenir volé,7B,Paese,13,46.425568,8.846869
@@ -742,11 +742,11 @@ Anarcord,5+,Paese,14,46.425415,8.846873
 Collapse,6B,Paese,14,46.425415,8.846873
 La Trappola,6C,Paese,14,46.425415,8.846873
 La Trottola,6B,Paese,14,46.425415,8.846873
-No name,4,Paese,14,46.425415,8.846873
-No name,3,Paese,14,46.425415,8.846873
+Unnamed,4,Paese,14,46.425415,8.846873
+Unnamed,3,Paese,14,46.425415,8.846873
 Hightec,6A+,Paese,15,46.425469,8.846875
 L'ano del Gallo,6C,Paese,15,46.425469,8.846875
-No name,4+,Paese,15,46.425469,8.846875
+Unnamed,4+,Paese,15,46.425469,8.846875
 Dominator,7A,Paese,16,46.425542,8.846989
 Geschenk,6C+,Paese,16,46.425542,8.846989
 Komilator,7C,Paese,16,46.425542,8.846989
@@ -838,8 +838,8 @@ Vardy,6C,Border line,12,46.424742,8.848662
 Actium,6B+,Freak brothers,1,46.425668,8.848798
 Actium left exit,6A+,Freak brothers,1,46.425668,8.848798
 Actium sit,6C+,Freak brothers,1,46.425668,8.848798
-No name,6A+,Freak brothers,1,46.425668,8.848798
-No name,6A,Freak brothers,1,46.425668,8.848798
+Unnamed,6A+,Freak brothers,1,46.425668,8.848798
+Unnamed,6A,Freak brothers,1,46.425668,8.848798
 Grande locusta,6A+,Freak brothers,2,46.425740,8.848822
 Cuori spezzati,6B,Freak brothers,3,46.425712,8.848703
 Batterie in Esaurimento,7A+,Freak brothers,4,46.425901,8.848869
@@ -866,38 +866,38 @@ Marnan brothers,6B,Freak brothers,11,46.425717,8.849786
 American dream,6C+,Freak brothers,12,46.425818,8.849833
 American team,6B+,Freak brothers,12,46.425818,8.849833
 Crack,5+,Freak brothers,12,46.425818,8.849833
-No name,4,Freak brothers,12,46.425818,8.849833
+Unnamed,4,Freak brothers,12,46.425818,8.849833
 Oca Giuliva,6B,Freak brothers,12,46.425818,8.849833
 Expolama,6B,Freak brothers,13,46.425861,8.849537
 Habanero,7A,Freak brothers,13,46.425861,8.849537
-No name,6A+,Freak brothers,13,46.425861,8.849537
+Unnamed,6A+,Freak brothers,13,46.425861,8.849537
 Samura Mara Mocos,7B+,Freak brothers,13,46.425861,8.849537
 Sfigolo,3+,Freak brothers,13,46.425861,8.849537
 Tomahawk,7B,Freak brothers,13,46.425861,8.849537
 Il Meglio del peggio,5+,Freak brothers,14,46.425953,8.849421
 Il Peggio del peggio,7C,Freak brothers,14,46.425953,8.849421
 Crystal wall,5,Freak brothers,15,46.425940,8.849538
-No name,3,Freak brothers,15,46.425940,8.849538
-No name,4,Freak brothers,15,46.425940,8.849538
+Unnamed,3,Freak brothers,15,46.425940,8.849538
+Unnamed,4,Freak brothers,15,46.425940,8.849538
 Ulysses moore,6A,Freak brothers,15,46.425940,8.849538
 Die roboter,6A,Freak brothers,16,46.426031,8.849456
 Freak Brothers,8A,Freak brothers,16,46.426031,8.849456
 Grove Armada,7A,Freak brothers,16,46.426031,8.849456
-No name,5,Freak brothers,16,46.426031,8.849456
+Unnamed,5,Freak brothers,16,46.426031,8.849456
 Energy,6C+,Freak brothers,17,46.426087,8.849561
 Old Holborn,7A,Freak brothers,17,46.426087,8.849561
 Bestia Sapiens,5+,Freak brothers,18,46.426109,8.849511
 Jumpstart,6B+,Freak brothers,18,46.426109,8.849511
 Locobacillus,6B,Freak brothers,18,46.426109,8.849511
 No Landing,6A+,Freak brothers,18,46.426109,8.849511
-No name,6A,Freak brothers,18,46.426109,8.849511
-No name,6A+,Freak brothers,18,46.426109,8.849511
-No name,6B+,Freak brothers,18,46.426109,8.849511
+Unnamed,6A,Freak brothers,18,46.426109,8.849511
+Unnamed,6A+,Freak brothers,18,46.426109,8.849511
+Unnamed,6B+,Freak brothers,18,46.426109,8.849511
 Pokemon,3+,Freak brothers,18,46.426109,8.849511
 Street boulder,6A,Freak brothers,18,46.426109,8.849511
 Vanilla sky,7C,Freak brothers,18,46.426109,8.849511
 Casadei,6B,Freak brothers,19,46.426247,8.848845
-No name,5,Freak brothers,19,46.426247,8.848845
+Unnamed,5,Freak brothers,19,46.426247,8.848845
 Belle époque,6A+,Freak brothers,20,46.426358,8.849062
 right of Belle époque,5+,Freak brothers,20,46.426358,8.849062
 Cheap Snow,6A+,Freak brothers,21,46.426403,8.849041
@@ -915,7 +915,7 @@ Trois siècles d'amour,7A,La soucoupe,1,46.418706,8.848619
 Vitruvian man with chipped pocket,7A,La soucoupe,1,46.418706,8.848619
 Vitruvian man without chipped pocket,7C,La soucoupe,1,46.418706,8.848619
 Magò,6C,La soucoupe,2,46.418878,8.848736
-No name,5,La soucoupe,2,46.418878,8.848736
+Unnamed,5,La soucoupe,2,46.418878,8.848736
 Babilionia sit,6C,La soucoupe,3,46.418701,8.848833
 Babilionia stand,6B,La soucoupe,3,46.418701,8.848833
 Contromano,6A+,La soucoupe,3,46.418701,8.848833
@@ -941,12 +941,12 @@ Tea Finger left,6B+,La soucoupe,7,46.418576,8.848815
 Buboid,6A+,La soucoupe,8,46.418328,8.848840
 Buboid sit,6C+,La soucoupe,8,46.418328,8.848840
 Happy tree friends,7A,La soucoupe,8,46.418328,8.848840
-No name,6A,La soucoupe,8,46.418328,8.848840
-No name,5,La soucoupe,8,46.418328,8.848840
+Unnamed,6A,La soucoupe,8,46.418328,8.848840
+Unnamed,5,La soucoupe,8,46.418328,8.848840
 Pedagogo a gògò,4,La soucoupe,8,46.418328,8.848840
 Come closer,8A+,La soucoupe,9,46.418189,8.849084
-No name,4,La soucoupe,9,46.418189,8.849084
-No name,6A+,La soucoupe,9,46.418189,8.849084
+Unnamed,4,La soucoupe,9,46.418189,8.849084
+Unnamed,6A+,La soucoupe,9,46.418189,8.849084
 Party boosten,7B,La soucoupe,9,46.418189,8.849084
 Willenberg dach,8A,La soucoupe,10,46.418183,8.849313
 Horse Power,7A+,La soucoupe,11,46.417585,8.849559
@@ -960,10 +960,10 @@ Ridolini,6B+,La soucoupe,12,46.417506,8.849725
 Saponetta Meili,6A,La soucoupe,12,46.417506,8.849725
 Shakleton,6B,La soucoupe,12,46.417506,8.849725
 Morores,4+,La soucoupe,13,46.417507,8.849899
-No name,3,La soucoupe,13,46.417507,8.849899
-No name,4,La soucoupe,13,46.417507,8.849899
+Unnamed,3,La soucoupe,13,46.417507,8.849899
+Unnamed,4,La soucoupe,13,46.417507,8.849899
 Bonzai Garden,7A,La soucoupe,14,46.417353,8.850097
-No name,6A,La soucoupe,14,46.417353,8.850097
+Unnamed,6A,La soucoupe,14,46.417353,8.850097
 Orkitis,6B,La soucoupe,14,46.417353,8.850097
 Q-bites,6B+,La soucoupe,14,46.417353,8.850097
 Ronin,6C+,La soucoupe,14,46.417353,8.850097
@@ -971,7 +971,7 @@ Gaspacho,6C,La soucoupe,15,46.417280,8.850492
 Kung Fu,6B+,La soucoupe,15,46.417280,8.850492
 Backstage,6C,La soucoupe,16,46.417115,8.850371
 Bianc e Biröl,6B+,La soucoupe,16,46.417115,8.850371
-No name,4,La soucoupe,16,46.417115,8.850371
+Unnamed,4,La soucoupe,16,46.417115,8.850371
 Open Air,6B,La soucoupe,16,46.417115,8.850371
 San Gennaro,5+,La soucoupe,16,46.417115,8.850371
 Coperton Lady,6B+,Gnolla,1,46.415102,8.852352
@@ -991,7 +991,7 @@ Daila sit,8A+,New age,1,46.416039,8.851892
 Formicaleone,6A,New age,1,46.416039,8.851892
 Formicaleone sit,6B,New age,1,46.416039,8.851892
 Maledetto carter,5,New age,1,46.416039,8.851892
-No name,4+,New age,1,46.416039,8.851892
+Unnamed,4+,New age,1,46.416039,8.851892
 Terapia d'urto,6C,New age,1,46.416039,8.851892
 Il solitario,6A+,New age,2,46.415867,8.851798
 New Age,7B,New age,3,46.415724,8.851971
@@ -1000,7 +1000,7 @@ Permille,6C,New age,3,46.415724,8.851971
 Slab,4,New age,3,46.415724,8.851971
 Vai Sciallo,7A+,New age,3,46.415724,8.851971
 Vox Populi,6A+,New age,3,46.415724,8.851971
-No name,5,New age,4,46.415640,8.852023
+Unnamed,5,New age,4,46.415640,8.852023
 Eletttrosmog,6C,New age,5,46.415361,8.852109
 Il Pilone,6A+,New age,5,46.415361,8.852109
 Cippili Merli,6A+,New age,6,46.415243,8.852229
@@ -1037,33 +1037,33 @@ Pekka,6A+,New age,16,46.415567,8.852975
 Totöla,7A,New age,16,46.415567,8.852975
 Amazonian Vertigo,6C,New age,17,46.415478,8.853000
 Maga Circensis,5+,New age,17,46.415478,8.853000
-No name,6A+,New age,17,46.415478,8.853000
-No name,6A,New age,17,46.415478,8.853000
+Unnamed,6A+,New age,17,46.415478,8.853000
+Unnamed,6A,New age,17,46.415478,8.853000
 Sonny,6B+,New age,17,46.415478,8.853000
 Zen Boulder,6A+,New age,17,46.415478,8.853000
 Zen Boulder Right,5,New age,17,46.415478,8.853000
 Edizioni Limitate,7A,New age,20,46.415978,8.853141
-No name,4+,New age,21,46.415767,8.853222
-No name,3,New age,21,46.415767,8.853222
+Unnamed,4+,New age,21,46.415767,8.853222
+Unnamed,3,New age,21,46.415767,8.853222
 Sor Prese,5,New age,21,46.415767,8.853222
 Senza benza,6B+,New age,22,46.415700,8.853355
 Willy Wonka,5+,New age,22,46.415700,8.853355
 Bona Nocc,6C,New age,23,46.415523,8.853435
 Comment tu t'appelles,7B+,New age,23,46.415523,8.853435
-No name,3,New age,23,46.415523,8.853435
+Unnamed,3,New age,23,46.415523,8.853435
 Senor coconut,7C,New age,23,46.415523,8.853435
 Senorita coconut,7B,New age,23,46.415523,8.853435
 Vertigo,6B+,New age,23,46.415523,8.853435
 Elio e le storie Tese,5,New age,24,46.415547,8.853458
 Grifon d'oro,4,New age,24,46.415547,8.853458
-No name,3,New age,24,46.415547,8.853458
+Unnamed,3,New age,24,46.415547,8.853458
 Presa di consienza,5,New age,24,46.415547,8.853458
 Roulette Rouge,7A,New age,25,46.415494,8.853369
 Roulette Rouge Sit,7B,New age,25,46.415494,8.853369
 Caccia Alta,6A+,Les doigts verts,1,46.415687,8.853689
 Dulcis in fundo,6C,Les doigts verts,1,46.415687,8.853689
-No name,4+,Les doigts verts,1,46.415687,8.853689
-No name,5+,Les doigts verts,1,46.415687,8.853689
+Unnamed,4+,Les doigts verts,1,46.415687,8.853689
+Unnamed,5+,Les doigts verts,1,46.415687,8.853689
 Selvaggina da pelo,4,Les doigts verts,1,46.415687,8.853689
 The big swing,6C+,Les doigts verts,1,46.415687,8.853689
 Bonnie and Clyde,6C,Les doigts verts,2,46.415591,8.853936
@@ -1077,7 +1077,7 @@ Le pilier (Stand),7B+,Les doigts verts,2,46.415591,8.853936
 Left of café de la gare,7B,Les doigts verts,2,46.415591,8.853936
 Lemon tree,7A,Les doigts verts,2,46.415591,8.853936
 Les doigts verts,7C+,Les doigts verts,2,46.415591,8.853936
-No name,6A,Les doigts verts,2,46.415591,8.853936
+Unnamed,6A,Les doigts verts,2,46.415591,8.853936
 Pilier au citron,7C,Les doigts verts,2,46.415591,8.853936
 Right of lemon tree,6C,Les doigts verts,2,46.415591,8.853936
 Variante milton,7B+,Les doigts verts,2,46.415591,8.853936
@@ -1087,33 +1087,33 @@ L'incrocio,6C,Les doigts verts,3,46.415544,8.853867
 Take Away,6A,Les doigts verts,3,46.415544,8.853867
 Take Away sit,7B,Les doigts verts,3,46.415544,8.853867
 Il cancellanomi,4+,Les doigts verts,4,46.415602,8.854002
-No name,5,Les doigts verts,4,46.415602,8.854002
-No name,6A,Les doigts verts,4,46.415602,8.854002
+Unnamed,5,Les doigts verts,4,46.415602,8.854002
+Unnamed,6A,Les doigts verts,4,46.415602,8.854002
 Dalia Nera,6A,Les doigts verts,5-6,46.415735,8.854029
 King of convinence,6A+,Les doigts verts,5-6,46.415735,8.854029
 Mutatis Mutandis,4,Les doigts verts,5-6,46.415735,8.854029
-No name,6A+,Les doigts verts,5-6,46.415735,8.854029
-No name,4+,Les doigts verts,5-6,46.415735,8.854029
+Unnamed,6A+,Les doigts verts,5-6,46.415735,8.854029
+Unnamed,4+,Les doigts verts,5-6,46.415735,8.854029
 Bubamara,6C,Les doigts verts,7,46.415795,8.854064
 Dirty dance,6B+,Les doigts verts,8,46.415729,8.854130
 Nico 90,6C,Les doigts verts,8,46.415729,8.854130
-No name,6A,Les doigts verts,8,46.415729,8.854130
+Unnamed,6A,Les doigts verts,8,46.415729,8.854130
 Sig Piantoni,6A,Les doigts verts,8,46.415729,8.854130
 Comic art,7A,Les doigts verts,9,46.415637,8.854089
 Scassaminchia,6C+,Les doigts verts,9,46.415637,8.854089
 Full immersion,7A+,Les doigts verts,10,46.415740,8.854257
 La gabola,6C+,Les doigts verts,10,46.415740,8.854257
-No name,6B,Les doigts verts,10,46.415740,8.854257
-No name,6A+,Les doigts verts,10,46.415740,8.854257
+Unnamed,6B,Les doigts verts,10,46.415740,8.854257
+Unnamed,6A+,Les doigts verts,10,46.415740,8.854257
 Revolution,7B+,Les doigts verts,10,46.415740,8.854257
 So Lonely,7A,Les doigts verts,10,46.415740,8.854257
 Variante conigli,6C,Les doigts verts,10,46.415740,8.854257
 ...1 calma piatta,5+,Les doigts verts,11,46.415628,8.854056
 ...3 calma piatta,6A+,Les doigts verts,11,46.415628,8.854056
 Calma piatta,6B,Les doigts verts,11,46.415628,8.854056
-No name,5,Rah Plats Plats,1,46.415335,8.853473
+Unnamed,5,Rah Plats Plats,1,46.415335,8.853473
 Compact clean,7A+,Rah Plats Plats,2,46.415168,8.853498
-No name,6A,Rah Plats Plats,2,46.415168,8.853498
+Unnamed,6A,Rah Plats Plats,2,46.415168,8.853498
 Araucaria,6A,Rah Plats Plats,3,46.415142,8.853603
 Bonito,6C+,Rah Plats Plats,3,46.415142,8.853603
 Carepe,6C,Rah Plats Plats,3,46.415142,8.853603
@@ -1121,21 +1121,21 @@ Depilazione spinta,6B+,Rah Plats Plats,3,46.415142,8.853603
 Due passi,5+,Rah Plats Plats,3,46.415142,8.853603
 From the North,6B+,Rah Plats Plats,3,46.415142,8.853603
 From the South,6B,Rah Plats Plats,3,46.415142,8.853603
-No name,6B,Rah Plats Plats,3,46.415142,8.853603
-No name,6A+,Rah Plats Plats,3,46.415142,8.853603
-No name,4+,Rah Plats Plats,3,46.415142,8.853603
+Unnamed,6B,Rah Plats Plats,3,46.415142,8.853603
+Unnamed,6A+,Rah Plats Plats,3,46.415142,8.853603
+Unnamed,4+,Rah Plats Plats,3,46.415142,8.853603
 Allez les bleus,6C,Rah Plats Plats,4,46.415245,8.853506
 Mahi Mahi,6B+,Rah Plats Plats,4,46.415245,8.853506
 Mahi Mahi stand,5+,Rah Plats Plats,4,46.415245,8.853506
 Me gustas tu,6B,Rah Plats Plats,4,46.415245,8.853506
-No name,5,Rah Plats Plats,4,46.415245,8.853506
+Unnamed,5,Rah Plats Plats,4,46.415245,8.853506
 Fine Food,7B+,Rah Plats Plats,5,46.415159,8.853678
 Fucking move,7C,Rah Plats Plats,5,46.415159,8.853678
 La mossa del barbiere,7A+,Rah Plats Plats,5,46.415159,8.853678
 La mossa del rah plats plats,7C+,Rah Plats Plats,5,46.415159,8.853678
 Nittyymäki,6C,Rah Plats Plats,5,46.415159,8.853678
-No name,5+,Rah Plats Plats,5,46.415159,8.853678
-No name,6A,Rah Plats Plats,5,46.415159,8.853678
+Unnamed,5+,Rah Plats Plats,5,46.415159,8.853678
+Unnamed,6A,Rah Plats Plats,5,46.415159,8.853678
 Prix Garantie,6A+,Rah Plats Plats,5,46.415159,8.853678
 Rah plats plats,8A,Rah Plats Plats,5,46.415159,8.853678
 Rah Zi Puz,8A,Rah Plats Plats,5,46.415159,8.853678
@@ -1152,7 +1152,7 @@ Fuori Quota,7A+,Rah Plats Plats,7,46.415121,8.854304
 No name travers,6A+,Rah Plats Plats,7,46.415121,8.854304
 Santa Pazienza,6C+,Rah Plats Plats,7,46.415121,8.854304
 Taglia tutto,6B,Rah Plats Plats,7,46.415121,8.854304
-No name,5,Rah Plats Plats,8,46.415403,8.854279
+Unnamed,5,Rah Plats Plats,8,46.415403,8.854279
 Onstage traverse,6C,Rah Plats Plats,8,46.415403,8.854279
 Allegro chirurgo,6C,Rah Plats Plats,9,46.415401,8.854266
 Durabase,6A,Rah Plats Plats,9,46.415401,8.854266
@@ -1169,7 +1169,7 @@ Placca pulacca,3,Rah Plats Plats,13,46.415592,8.854465
 Placca pulacca right,3,Rah Plats Plats,13,46.415592,8.854465
 Bal Extra,6A+,Rah Plats Plats,14,46.415633,8.854470
 Extra Bal,6B+,Rah Plats Plats,14,46.415633,8.854470
-No name,4+,Rah Plats Plats,14,46.415633,8.854470
+Unnamed,4+,Rah Plats Plats,14,46.415633,8.854470
 The 13th floor,7C,Rah Plats Plats,15,46.415639,8.854493
 La Vengeance du marron,7A,Rah Plats Plats,16,46.415643,8.854514
 Brechstange,7C,Rah Plats Plats,17,46.415574,8.854576
@@ -1195,26 +1195,26 @@ Richiamino settimanale,7A+,Rah Plats Plats,21,46.415351,8.854621
 Salut à toit,7C+,Rah Plats Plats,21,46.415351,8.854621
 Ölwechsel,6A,Rah Plats Plats,21,46.415351,8.854621
 ...4 see leunch,5+,Rah Plats Plats,22,46.415279,8.854745
-No name,7B,Rah Plats Plats,22,46.415279,8.854745
+Unnamed,7B,Rah Plats Plats,22,46.415279,8.854745
 Primitive tango,5,Rah Plats Plats,22,46.415279,8.854745
 See Leunch,5+,Rah Plats Plats,22,46.415279,8.854745
 Bodmerlos,6B+,Rah Plats Plats,23,46.415246,8.854722
 Gineprino,5+,Rah Plats Plats,23,46.415246,8.854722
-No name,5,Rah Plats Plats,23,46.415246,8.854722
-No name,4,Rah Plats Plats,23,46.415246,8.854722
+Unnamed,5,Rah Plats Plats,23,46.415246,8.854722
+Unnamed,4,Rah Plats Plats,23,46.415246,8.854722
 Orco pelorco,6A+,Rah Plats Plats,23,46.415246,8.854722
 René,6A+,Rah Plats Plats,23,46.415246,8.854722
 Senza Mani,6B+,Rah Plats Plats,23,46.415246,8.854722
 Post Punk,6B+,Rah Plats Plats,24,46.415131,8.854747
 Light house theatre,5,Rah Plats Plats,25,46.415105,8.854760
 Placca di Anna,5+,Rah Plats Plats,26,46.415217,8.854865
-No name,6A,Serre moi forte,1,46.415183,8.853415
-No name,6B,Serre moi forte,1,46.415183,8.853415
+Unnamed,6A,Serre moi forte,1,46.415183,8.853415
+Unnamed,6B,Serre moi forte,1,46.415183,8.853415
 White hands,6B,Serre moi forte,1,46.415183,8.853415
 Finocchietto selvatico,4+,Serre moi forte,2,46.415030,8.853668
 Galeotto fu il tacchino,6A+,Serre moi forte,2,46.415030,8.853668
-No name,4,Serre moi forte,2,46.415030,8.853668
-No name,5+,Serre moi forte,2,46.415030,8.853668
+Unnamed,4,Serre moi forte,2,46.415030,8.853668
+Unnamed,5+,Serre moi forte,2,46.415030,8.853668
 Le vent nous portera,8A,Serre moi forte,3,46.414893,8.853876
 Scannerjump,6B,Serre moi forte,3,46.414893,8.853876
 Ginsana,7A+,Serre moi forte,4,46.414766,8.853846
@@ -1223,14 +1223,14 @@ Selection Door,7A,Serre moi forte,4,46.414766,8.853846
 Barbara 6,6C+,Serre moi forte,5,46.414781,8.853649
 Clin d'oeil,7A,Serre moi forte,5,46.414781,8.853649
 Field,6A,Serre moi forte,5,46.414781,8.853649
-No name,6A,Serre moi forte,5,46.414781,8.853649
+Unnamed,6A,Serre moi forte,5,46.414781,8.853649
 Auto Pilot,7B,Serre moi forte,6,46.414471,8.853239
 Foroggatt traverse,7A,Serre moi forte,6,46.414471,8.853239
 Froggatt straight up,6B,Serre moi forte,6,46.414471,8.853239
 Happy hour,4+,Serre moi forte,6,46.414471,8.853239
 Human Pilot,7C,Serre moi forte,6,46.414471,8.853239
 Karma Police,7A+,Serre moi forte,6,46.414471,8.853239
-No name,5,Serre moi forte,6,46.414471,8.853239
+Unnamed,5,Serre moi forte,6,46.414471,8.853239
 Right of happy hour,4,Serre moi forte,6,46.414471,8.853239
 Buenas tardes amigo,6A+,Serre moi forte,7,46.414654,8.853512
 Operator,6A,Serre moi forte,7,46.414654,8.853512
@@ -1284,7 +1284,7 @@ Mason Street,5,Serre moi forte,16,46.414136,8.853984
 right of Mason Street,4,Serre moi forte,16,46.414136,8.853984
 Jane Ecita,7C,Centrale,1,46.414910,8.854720
 Mug shot,6B+,Centrale,1,46.414910,8.854720
-No name,6A+,Centrale,1,46.414910,8.854720
+Unnamed,6A+,Centrale,1,46.414910,8.854720
 Soft Jane,6A+,Centrale,1,46.414910,8.854720
 Tarzan,7B+,Centrale,1,46.414910,8.854720
 Easy slab,3,Centrale,2,46.414897,8.854821
@@ -1294,22 +1294,22 @@ Grande ori,5,Centrale,4,46.414747,8.854761
 Grande Ori sit,6B,Centrale,4,46.414747,8.854761
 Jelly Belly sit,7A+,Centrale,4,46.414747,8.854761
 Jelly Belly stand,5,Centrale,4,46.414747,8.854761
-No name,3,Centrale,4,46.414747,8.854761
-No name,5+,Centrale,4,46.414747,8.854761
+Unnamed,3,Centrale,4,46.414747,8.854761
+Unnamed,5+,Centrale,4,46.414747,8.854761
 No Name 2,6A+,Centrale,4,46.414747,8.854761
 October fest,6A+,Centrale,4,46.414747,8.854761
 Tutti i segreti delle fragole,7A,Centrale,4,46.414747,8.854761
 Kill Bill,7A,Centrale,5,46.414628,8.854561
 Satirricon,6A+,Centrale,5,46.414628,8.854561
 Kanizsa,6C,Centrale,6,46.414610,8.854461
-No name,6A+,Centrale,6,46.414610,8.854461
+Unnamed,6A+,Centrale,6,46.414610,8.854461
 Salsa Dura,7A,Centrale,6,46.414610,8.854461
 Easy lobotomix,6A,Centrale,7,46.414775,8.854841
 Enigma,6B+,Centrale,7,46.414775,8.854841
 La Quarzona,6B+,Centrale,7,46.414775,8.854841
 Lobotomix,6C+,Centrale,7,46.414775,8.854841
 Mastergirls,6C,Centrale,7,46.414775,8.854841
-No name,4,Centrale,7,46.414775,8.854841
+Unnamed,4,Centrale,7,46.414775,8.854841
 Tecnoplafon,5,Centrale,7,46.414775,8.854841
 Arete,5,Centrale,8,46.414702,8.854773
 Arete sit,6A,Centrale,8,46.414702,8.854773
@@ -1353,11 +1353,11 @@ Les cliques à claques stand,7B+,Centrale,11,46.414444,8.854752
 Plat du jour,5+,Centrale,11,46.414444,8.854752
 The room,6B,Centrale,11,46.414444,8.854752
 Jim Nook traverse,6A+,Centrale,12,46.414393,8.854829
-No name,6B,Centrale,12,46.414393,8.854829
-No name,5+,Centrale,12,46.414393,8.854829
-No name,4+,Centrale,13,46.414265,8.854769
-No name,5+,Centrale,13,46.414265,8.854769
-No name,6A+,Centrale,13,46.414265,8.854769
+Unnamed,6B,Centrale,12,46.414393,8.854829
+Unnamed,5+,Centrale,12,46.414393,8.854829
+Unnamed,4+,Centrale,13,46.414265,8.854769
+Unnamed,5+,Centrale,13,46.414265,8.854769
+Unnamed,6A+,Centrale,13,46.414265,8.854769
 Panciera gialla,6A+,Centrale,13,46.414265,8.854769
 Switcher,6C,Centrale,13,46.414265,8.854769
 Be cool,7A,Centrale,14,46.414068,8.854771
@@ -1370,8 +1370,8 @@ Un Solo ma multifunzionale,5,Intercessor,1,46.413785,8.854751
 Baked potato,6C,Intercessor,2,46.413795,8.854830
 Dick und Doof,7C+,Intercessor,2,46.413795,8.854830
 Lezione di stile,6C,Intercessor,3,46.413648,8.854816
-No name,6B+,Intercessor,3,46.413648,8.854816
-No name,6A+,Intercessor,3,46.413648,8.854816
+Unnamed,6B+,Intercessor,3,46.413648,8.854816
+Unnamed,6A+,Intercessor,3,46.413648,8.854816
 Arbre magic,5+,Intercessor,4,46.413210,8.855016
 Arete,7C+,Intercessor,4,46.413210,8.855016
 Extrema Ratio,6B,Intercessor,4,46.413210,8.855016
@@ -1387,7 +1387,7 @@ Kilo company,6C,Intercessor,5,46.413107,8.854971
 Disaster on the river,7C+,Intercessor,6,46.412991,8.854664
 Cleptocrazia,6A,Monolithe,1,46.411920,8.855037
 Marmalade gemini,6B,Monolithe,1,46.411920,8.855037
-No name,4,Monolithe,1,46.411920,8.855037
+Unnamed,4,Monolithe,1,46.411920,8.855037
 Transgender people,6A,Monolithe,1,46.411920,8.855037
 Coast to coast,7B+,Monolithe,2,46.411939,8.854819
 Lauta ricompensa,6B+,Monolithe,2,46.411939,8.854819
@@ -1395,10 +1395,10 @@ Lauta ricompensa stand,6A+,Monolithe,2,46.411939,8.854819
 Le saut du gros Nico,7B,Monolithe,2,46.411939,8.854819
 Le saut du gros Nico sit,7B+,Monolithe,2,46.411939,8.854819
 Love me tender,6B,Monolithe,2,46.411939,8.854819
-No name,4,Monolithe,2,46.411939,8.854819
-No name,4+,Monolithe,2,46.411939,8.854819
-No name,5,Monolithe,2,46.411939,8.854819
-No name,6B,Monolithe,2,46.411939,8.854819
+Unnamed,4,Monolithe,2,46.411939,8.854819
+Unnamed,4+,Monolithe,2,46.411939,8.854819
+Unnamed,5,Monolithe,2,46.411939,8.854819
+Unnamed,6B,Monolithe,2,46.411939,8.854819
 No name sit,6A+,Monolithe,2,46.411939,8.854819
 No name stand,6A,Monolithe,2,46.411939,8.854819
 Rebell,6C+,Monolithe,2,46.411939,8.854819
@@ -1409,14 +1409,14 @@ Tra 9 minuti,7B+,Monolithe,2,46.411939,8.854819
 Tra 9 minuti sit,8A,Monolithe,2,46.411939,8.854819
 Alligator,5,Monolithe,3,46.412299,8.854886
 Anisto,6B,Monolithe,3,46.412299,8.854886
-No name,4,Monolithe,3,46.412299,8.854886
+Unnamed,4,Monolithe,3,46.412299,8.854886
 Crack,3,Monolithe,4,46.413055,8.854183
 Facility live,4,Monolithe,4,46.413055,8.854183
 Facility plus,5,Monolithe,4,46.413055,8.854183
 One more time,7A,Monolithe,4,46.413055,8.854183
 Piernando,6C+,Monolithe,4,46.413055,8.854183
 Grafitti Brazil,6B+,Monolithe,5,46.413109,8.854167
-No name,5+,Monolithe,5,46.413109,8.854167
+Unnamed,5+,Monolithe,5,46.413109,8.854167
 Arete,6A,Monolithe,7,46.412958,8.853716
 Brise-glace,6B+,Monolithe,7,46.412958,8.853716
 Il fumo uccide,6B+,Monolithe,7,46.412958,8.853716
@@ -1425,7 +1425,7 @@ Le Monolithe,7B+,Monolithe,7,46.412958,8.853716
 Le Monolithe sit,7C,Monolithe,7,46.412958,8.853716
 Alegria,6A,Monolithe,8,46.413249,8.853711
 Good News,6A,Monolithe,8,46.413249,8.853711
-No name,4,Monolithe,8,46.413249,8.853711
+Unnamed,4,Monolithe,8,46.413249,8.853711
 Perfect game,6B,Monolithe,8,46.413249,8.853711
 6 fuori,6B,Le mur du son,2,46.412916,8.856241
 7c project,7B,Le mur du son,2,46.412916,8.856241
@@ -1442,7 +1442,7 @@ La bouillabaisse,7A+,Le mur du son,2,46.412916,8.856241
 La bouillabaisse stand,6B+,Le mur du son,2,46.412916,8.856241
 La Palmira,6A,Le mur du son,2,46.412916,8.856241
 Le mur du son,7C+,Le mur du son,2,46.412916,8.856241
-No name,6A+,Le mur du son,2,46.412916,8.856241
+Unnamed,6A+,Le mur du son,2,46.412916,8.856241
 No name sit,6B,Le mur du son,2,46.412916,8.856241
 Voli Speciali,6B+,Le mur du son,2,46.412916,8.856241
 Eidechsli,5,Le mur du son,3,46.412806,8.856261
@@ -1452,13 +1452,13 @@ left of Hals un Steinbruch,4,Le mur du son,4,46.412799,8.856580
 Burton,6B+,Le mur du son,5,46.412800,8.855687
 Nitro,6C+,Le mur du son,5,46.412800,8.855687
 Cristalide,5,Le mur du son,6,46.412827,8.855592
-No name,3,Le mur du son,6,46.412827,8.855592
+Unnamed,3,Le mur du son,6,46.412827,8.855592
 Apfelschuss,6C,Le mur du son,7,46.412702,8.855533
 Fantasmino,7A,Le mur du son,7,46.412702,8.855533
 Fritzli,5,Le mur du son,7,46.412702,8.855533
 Gesslen,6A+,Le mur du son,7,46.412702,8.855533
 Hohe Gasse,6A+,Le mur du son,7,46.412702,8.855533
-No name,6A,Le mur du son,7,46.412702,8.855533
+Unnamed,6A,Le mur du son,7,46.412702,8.855533
 Olivia,7B+,Le mur du son,7,46.412702,8.855533
 Schillenstein,6B,Le mur du son,7,46.412702,8.855533
 Tellsprung,6B,Le mur du son,7,46.412702,8.855533
@@ -1504,8 +1504,8 @@ Pop Corn,6C+,Altirolo alta,3,46.411416,8.857676
 Hansa Hotel,6B+,Altirolo alta,5,46.411506,8.857767
 Hansa Hotel right,5+,Altirolo alta,5,46.411506,8.857767
 Felix,3+,Altirolo alta,8,46.411390,8.857812
-No name,4+,Altirolo alta,8,46.411390,8.857812
-No name,3,Altirolo alta,8,46.411390,8.857812
+Unnamed,4+,Altirolo alta,8,46.411390,8.857812
+Unnamed,3,Altirolo alta,8,46.411390,8.857812
 By the way,7A+,Altirolo alta,10,46.411213,8.857527
 Fratello Orso,6C+,Altirolo alta,10,46.411213,8.857527
 No way,6B+,Altirolo alta,10,46.411213,8.857527
@@ -1524,7 +1524,7 @@ I Dorians,5,Altirolo alta,17,46.410685,8.858579
 Lady Vendetta,6C,Altirolo alta,17,46.410685,8.858579
 Dinodoro,5+,Altirolo alta,18,46.410673,8.858600
 Foissa nana,7A+,Altirolo alta,18,46.410673,8.858600
-No name,3+,Altirolo alta,18,46.410673,8.858600
+Unnamed,3+,Altirolo alta,18,46.410673,8.858600
 Al più grosso pisellone,6B,Altirolo alta,20,46.410704,8.857793
 Ost Produkt,6B+,Altirolo alta,20,46.410704,8.857793
 Por Favor,6A,Altirolo alta,20,46.410704,8.857793
@@ -1535,15 +1535,15 @@ Hole in one,6A+,Altirolo alta,21,46.410674,8.857974
 Schmärbidel,6B+,Altirolo alta,21,46.410674,8.857974
 Camillosan,6A,Altirolo alta,23,46.410553,8.858084
 Dita bruciate,6B+,Altirolo alta,23,46.410553,8.858084
-No name,5+,Altirolo alta,23,46.410553,8.858084
+Unnamed,5+,Altirolo alta,23,46.410553,8.858084
 Attential Lupus,6A,Altirolo alta,24,46.410458,8.858286
 Chatsworth,6A+,Altirolo alta,24,46.410458,8.858286
-No name,5+,Altirolo alta,24,46.410458,8.858286
-No name,3+,Altirolo alta,24,46.410458,8.858286
+Unnamed,5+,Altirolo alta,24,46.410458,8.858286
+Unnamed,3+,Altirolo alta,24,46.410458,8.858286
 Gira il vescovo,6A+,Altirolo alta,25,46.410456,8.857799
 Sex Crime,6B,Altirolo alta,25,46.410456,8.857799
 Flower duet,6B,Altirolo alta,26,46.410199,8.858101
-No name,5,Altirolo alta,26,46.410199,8.858101
+Unnamed,5,Altirolo alta,26,46.410199,8.858101
 Toast Titanium,4+,Altirolo alta,26,46.410199,8.858101
 A la carte,5,Altirolo alta,27,46.410028,8.857819
 Candida,5+,Altirolo alta,27,46.410028,8.857819
@@ -1665,9 +1665,9 @@ Kiss that frog,6A,Schattental fiume,3,46.421488,8.856264
 Kittesen Kula,7C+,Schattental fiume,3,46.421488,8.856264
 Kittesen Kula stand,7A,Schattental fiume,3,46.421488,8.856264
 Merrion square,6B+,Schattental fiume,3,46.421488,8.856264
-No name,6C+,Schattental fiume,3,46.419738,8.855275
-No name,6B,Schattental fiume,3,46.419738,8.855275
-No name,6C,Schattental fiume,3,46.419738,8.855275
+Unnamed,6C+,Schattental fiume,3,46.419738,8.855275
+Unnamed,6B,Schattental fiume,3,46.419738,8.855275
+Unnamed,6C,Schattental fiume,3,46.419738,8.855275
 Passo Ticino,8A,Schattental fiume,3,46.419738,8.855275
 Seven,7C,Schattental fiume,3,46.421488,8.856264
 Seven stand,7A,Schattental fiume,3,46.421488,8.856264
@@ -1681,7 +1681,7 @@ Rapunzel,6A,Schattental fiume,4,46.421480,8.856360
 right of Ciprinide,5+,Schattental fiume,4,46.421480,8.856360
 Trota Fario,6A,Schattental fiume,4,46.421480,8.856360
 Menta e Rosmarino,6A+,Schattental fiume,5,46.421453,8.856343
-No name,4,Schattental fiume,5,46.421453,8.856343
+Unnamed,4,Schattental fiume,5,46.421453,8.856343
 Macaco,6B,Schattental fiume,6,46.421256,8.856564
 Il Saudita,6B,Schattental fiume,7,46.421302,8.856977
 Grana Zero,7A,Schattental fiume,8,46.421279,8.857152
@@ -1699,7 +1699,7 @@ Rada Gonda,7A,Schattental fiume,8-9,46.419504,8.854106
 Voltaren,6C+,Schattental fiume,8-9,46.419504,8.854106
 Voltaren Stand,6B+,Schattental fiume,8-9,46.419504,8.854106
 FontaineClaude,6B,Schattental fiume,10,46.419466,8.853917
-No name,6A,Schattental fiume,10,46.419466,8.853917
+Unnamed,6A,Schattental fiume,10,46.419466,8.853917
 No name right,6A,Schattental fiume,10,46.419466,8.853917
 Von Strucker,5,Schattental fiume,10,46.419466,8.853917
 Botero,6C,Schattental fiume,11,46.419152,8.853795
@@ -1766,8 +1766,8 @@ Sanderos,6A,Schattental fiume,23,46.418839,8.854437
 Ades Bala,6B+,Schattental,1,46.420450,8.856657
 Electro Swing,8A+,Schattental,1,46.420450,8.856657
 Gheè pù da religion,6B,Schattental,1,46.420450,8.856657
-No name,6B+,Schattental,1,46.420450,8.856657
-No name,6A,Schattental,1,46.420450,8.856657
+Unnamed,6B+,Schattental,1,46.420450,8.856657
+Unnamed,6A,Schattental,1,46.420450,8.856657
 Santo Subito,6C,Schattental,1,46.420450,8.856657
 Canne a pêche,6C,Schattental,3,46.420484,8.855783
 No Pasáran,7B+,Schattental,3,46.420484,8.855783

@@ -39,8 +39,8 @@ Wädlisträcker,5,Steinbock,6,47.110840,9.210318
 Fahrschüler in der Rush Hour,5,Steinbock,7,47.110788,9.210620
 Gandalf,5+,Steinbock,7,47.110788,9.210620
 Strategiewechsel,5+,Steinbock,7,47.110788,9.210620
-"Work hard, play hard",,Steinbock,7,47.110788,9.210620
-Samwise Gamgee,,Steinbock,7,47.110788,9.210620
+"Work hard, play hard",?,Steinbock,7,47.110788,9.210620
+Samwise Gamgee,?,Steinbock,7,47.110788,9.210620
 Herr der Dinge,6B,Steinbock,7,47.110788,9.210620
 Schulschluss,4+,Steinbock,8,47.110687,9.210774
 Quarzmiene,4,Steinbock,8,47.110687,9.210774
@@ -62,7 +62,7 @@ F(r)eier-Abend,7A,Steinbock,10,47.110812,9.211304
 F(r)eier-Abend Variante,6B+,Steinbock,10,47.110812,9.211304
 Steinbock,7B,Steinbock,11,47.111098,9.212214
 Gitzi,7A+,Steinbock,11,47.111098,9.212214
-A,,Purity,1,47.108055,9.213204
+A,?,Purity,1,47.108055,9.213204
 B,6C,Purity,1,47.108055,9.213204
 Claire Gruber,6B,Purity,1,47.108055,9.213204
 D,6C+,Purity,1,47.108055,9.213204
@@ -80,7 +80,7 @@ Lust und Frust,6B,Purity,3,47.108130,9.213464
 Der alte Brauch,6A+,Purity,3,47.108130,9.213464
 Dem Hades sein Bruder,7B,Purity,3,47.108130,9.213464
 Ich glaube an Fitness,7A,Purity,3,47.108130,9.213464
-A,,Purity,4,47.108042,9.213438
+A,?,Purity,4,47.108042,9.213438
 Sleeping Beauty,6C,Purity,4,47.108042,9.213438
 Mount Ewaryst,7B,Purity,4,47.108042,9.213438
 Mount Ewaryst - soft,7A,Purity,4,47.108042,9.213438
@@ -129,20 +129,14 @@ Murgis blue Sky,6A,Purity,Crack Blocks,47.108357,9.212262
 Pimo Noir,7A,Purity,Crack Blocks,47.108357,9.212262
 Hook Hogan,6B,Purity,Crack Blocks,47.108357,9.212262
 Quarkzöpfli,4+,Purity,Crack Blocks,47.108357,9.212262
-The Dark Side of blue Sky,4B,Purity,Crack Blocks,47.108357,9.212262
+The Dark Side of blue Sky,4,Purity,Crack Blocks,47.108357,9.212262
 Le croissant,3+,Purity,Crack Blocks,47.108357,9.212262
 Napoleon,6B,Purity,Crack Blocks,47.108357,9.212262
-A,5+,Purity,2,47.108106,9.213542
-A,,Purity,6,47.108106,9.213542
-Lo spigolo,5+,Steibrächer,Duplicate 5,47.105778,9.214164
-Italian look,5+,Steibrächer,Duplicate 5,47.105778,9.214164
-Italian cook,4+,Steibrächer,Duplicate 5,47.105778,9.214164
-Hopp da Bäsa,4+,Steibrächer,Duplicate 5,47.105778,9.214164
-Besenwagen,3,Steibrächer,Duplicate 5,47.105778,9.214164
-Ein Volvo im Kieswerk,,Steibrächer,Duplicate 5,47.105778,9.214164
+A,5+,Purity,2,47.108010,9.213410
+A,?,Purity,6,47.107889,9.213647
 Frodo der Türsteher,4+,Steibrächer,1,47.105778,9.214164
 Feuerschutz,4,Steibrächer,1,47.105778,9.214164
-A,,Steibrächer,2,47.105759,9.213827
+A,?,Steibrächer,2,47.105759,9.213827
 X-mal nix und dann geht's fix,7A+,Steibrächer,2,47.105759,9.213827
 Let it happen,6B,Steibrächer,2,47.105759,9.213827
 Déjà vu,6A+,Steibrächer,2,47.105759,9.213827
@@ -156,7 +150,7 @@ Schwarze Sonne - stand,6C+,Steibrächer,3,47.105642,9.213993
 A,6C,Steibrächer,3,47.105642,9.213993
 B,6A,Steibrächer,3,47.105642,9.213993
 C,6B+,Steibrächer,3,47.105642,9.213993
-D,,Steibrächer,3,47.105642,9.213993
+D,?,Steibrächer,3,47.105642,9.213993
 500g Sojahack,6A+,Steibrächer,3,47.105642,9.213993
 Döner Kebab,6B+,Steibrächer,3,47.105642,9.213993
 1 Kilo Mett,6C+,Steibrächer,3,47.105642,9.213993
@@ -201,7 +195,7 @@ Kniffel,6A+,Steibrächer,8,47.105486,9.213690
 Die hohe Kunst der tiefen Schläge,6B,Steibrächer,8,47.105486,9.213690
 Pathfinder,6A,Steibrächer,8,47.105486,9.213690
 Metabeta,6A,Steibrächer,8,47.105486,9.213690
-B,,Steibrächer,8,47.105486,9.213690
+B,?,Steibrächer,8,47.105486,9.213690
 Nippel,6C,Steibrächer,8,47.105486,9.213690
 "Varietée, Varietée",7A+,Steibrächer,8,47.105486,9.213690
 Regenrinne,6B+,Steibrächer,8,47.105486,9.213690
@@ -225,7 +219,7 @@ Anna's Best,6A,Steibrächer,9,47.105377,9.213732
 Leckeier,6C+,Steibrächer,9,47.105377,9.213732
 Lo snello,6C,Steibrächer,9,47.105377,9.213732
 Auf der sicheren Seite,6A,Steibrächer,9,47.105377,9.213732
-E,5B+,Steibrächer,9,47.105377,9.213732
+E,5+,Steibrächer,9,47.105377,9.213732
 F,6B,Steibrächer,9,47.105377,9.213732
 Schlagseite,7A,Steibrächer,9,47.105377,9.213732
 Cloud Nine,7A,Steibrächer,9,47.105377,9.213732
@@ -256,8 +250,8 @@ Grapzuki aka Graf Susi,7B+,Steibrächer,14,47.105778,9.214164
 Crashpad-dab-Depp,6A+,Steibrächer,14,47.105778,9.214164
 Doppelter Vertrauensbruch,6B+,Steibrächer,14,47.105778,9.214164
 Die üblichen Verdächtigen,6B,Steibrächer,15,47.105778,9.214164
-A,,Steibrächer,16,47.105155,9.213660
-B,,Steibrächer,16,47.105155,9.213660
+A,?,Steibrächer,16,47.105155,9.213660
+B,?,Steibrächer,16,47.105155,9.213660
 "Schirm, Scharm...",5,Steibrächer,17,47.105778,9.214164
 ... und Melone,4+,Steibrächer,17,47.105778,9.214164
 Badass,5+,Steibrächer,17,47.105778,9.214164
@@ -268,8 +262,8 @@ So ein Graus!,4+,Steibrächer,18,47.105249,9.213814
 Es ist aus!,6B,Steibrächer,18,47.105249,9.213814
 A,6A,Steibrächer,18,47.105249,9.213814
 Alle raus!,6B,Steibrächer,18,47.105249,9.213814
-Mini Cooper,5B,Steibrächer,19,47.105778,9.214164
-A,,Steibrächer,20,47.105313,9.214015
+Mini Cooper,5,Steibrächer,19,47.105778,9.214164
+A,?,Steibrächer,20,47.105313,9.214015
 So ehrlich wie die FIFA,6A,Steibrächer,20,47.105313,9.214015
 Schlüpferstürmer,6C+,Steibrächer,20,47.105313,9.214015
 Korruptionsskandal,6C,Steibrächer,20,47.105313,9.214015
@@ -285,7 +279,7 @@ Toblerone,6A,Steibrächer,22,47.105348,9.214106
 Like a boss,6A,Steibrächer,22,47.105348,9.214106
 Kleine Mückentraverse,5+,Steibrächer,22,47.105348,9.214106
 Somalian Wolverine,7B,Steibrächer,23,47.105248,9.214270
-A,,Steibrächer,23,47.105248,9.214270
+A,?,Steibrächer,23,47.105248,9.214270
 No detour,6C+,Steibrächer,23,47.105248,9.214270
 Botox,5,Steibrächer,23,47.105248,9.214270
 Philanthrop,6C,Steibrächer,23,47.105248,9.214270
@@ -312,7 +306,7 @@ Knubbel,6B+,Steibrächer,27,47.105172,9.214489
 Von der Traufe in den Regen,5,Steibrächer,27,47.105172,9.214489
 "Sind sie zu scharf, bist du zu",6C+,Steibrächer,27,47.105172,9.214489
 Chalking Dead,6C,Steibrächer,27,47.105172,9.214489
-C,,Steibrächer,27,47.105172,9.214489
+C,?,Steibrächer,27,47.105172,9.214489
 Kinderzimmer Productions,5,Steibrächer,28,47.105778,9.214164
 Wir sind da wo oben ist,6B+,Steibrächer,28,47.105778,9.214164
 A,5+,Steibrächer,29,47.105066,9.214160
@@ -373,7 +367,7 @@ Des Metzgers Accessoire,6C,Steibrächer,42,47.106078,9.214374
 Chez Elo,5,Steibrächer,42,47.106078,9.214374
 Upgrade,5+,Steibrächer,42,47.106078,9.214374
 Affatanz,6C,Steibrächer,42,47.106078,9.214374
-B,,Steibrächer,42,47.106078,9.214374
+B,?,Steibrächer,42,47.106078,9.214374
 Mauseloch,5+,Steibrächer,43,47.105778,9.214164
 My Manchester,6A+,Steibrächer,44,47.106240,9.214293
 Central Park,6A+,Steibrächer,44,47.106240,9.214293
@@ -401,16 +395,16 @@ Netsuke,8C,Steibrächer,48,47.106320,9.214498
 Done and Dusted,7C,Steibrächer,48,47.106320,9.214498
 Mondenkind,6A,Steibrächer,49,47.105778,9.214164
 Fuchur,6B+,Steibrächer,49,47.105778,9.214164
-A,,Steibrächer,50,47.105038,9.214657
-Selbstbehalt,7B+,Steibrächer,Block ?,47.105778,9.214164
-Selbstbehalt sit,8A,Steibrächer,Block ?,47.105778,9.214164
+A,?,Steibrächer,50,47.105038,9.214657
+Selbstbehalt,7B+,Steibrächer,Selbstbehalt,47.105778,9.214164
+Selbstbehalt sit,8A,Steibrächer,Selbstbehalt,47.105778,9.214164
 A,7C+,Entlinge,1,47.103693,9.211258
 Tag der Arbeit,4,Entlinge,2,47.103693,9.211258
 Arbeit des Tages,4+,Entlinge,2,47.103693,9.211258
 Triangel,5,Entlinge,3,47.103693,9.211258
 Morgenplatte,5,Entlinge,3,47.103693,9.211258
 Die Verschneidung,4,Entlinge,3,47.103693,9.211258
-A,5B,Entlinge,3,47.103693,9.211258
+A,5,Entlinge,3,47.103693,9.211258
 Gewonhheitsrecht,5+,Entlinge,3,47.103693,9.211258
 B,6B,Entlinge,3,47.103693,9.211258
 Banscher Aussteig (stand),4+,Entlinge,3,47.103693,9.211258
@@ -453,7 +447,7 @@ Akt der Verzweiflung,6B+,Humorist,1,47.101512,9.211876
 Stolen,5,Humorist,1,47.101512,9.211876
 Fingerbeerifruchtsalat,6B,Humorist,1,47.101512,9.211876
 A,6A,Humorist,1,47.101512,9.211876
-C,5B,Humorist,1,47.101512,9.211876
+C,5,Humorist,1,47.101512,9.211876
 Die Rückkehr der Mokassins,4+,Humorist,1,47.101512,9.211876
 D,6C,Humorist,1,47.101512,9.211876
 Bolli-Werk variant,6B+,Humorist,1,47.101512,9.211876
@@ -529,7 +523,7 @@ Taurus,8A,Zahlstelle,Sex & the City,47.092573,9.208870
 Sex & the City,7A+,Zahlstelle,Sex & the City,47.092573,9.208870
 Sojus,7C+,Zahlstelle,Sex & the City,47.092573,9.208870
 Zitronenkante,6A,Zahlstelle,11,47.092450,9.209051
-A,,Zahlstelle,11,47.092450,9.209051
+A,?,Zahlstelle,11,47.092450,9.209051
 B,6B,Zahlstelle,11,47.092450,9.209051
 Pisa,6C,Zahlstelle,12,47.091704,9.208468
 Aloe Vera,6B,Zahlstelle,15,47.091704,9.208468
@@ -537,8 +531,8 @@ Bonnie & Clyde,6C,Zahlstelle,15,47.091704,9.208468
 Romance Killer,7C,Zahlstelle,15,47.091704,9.208468
 Charles J. Bishop,6A+,Zahlstelle,No Chipperfield,47.090878,9.208107
 No Chipperfield,6C+,Zahlstelle,No Chipperfield,47.090878,9.208107
-??,,See,David vs. Goliath,47.074277,9.196167
-?,6B,See,David vs. Goliath,47.074277,9.196167
+Unnamed,?,See,David vs. Goliath,47.074277,9.196167
+Unnamed,6B,See,David vs. Goliath,47.074277,9.196167
 Das Erbe der Väter,6C,See,Feuerstelle,47.074277,9.196167
 Dr. Quinn,4+,See,1 - MacGyver,47.075035,9.197250
 MacGyver,6A+,See,1 - MacGyver,47.075035,9.197250
@@ -622,9 +616,9 @@ Kubus,7A+,See,13 - Sandfloh,47.073962,9.196346
 Prolog,6A,See,14,47.073776,9.196045
 2. Etappe,6C,See,14,47.073776,9.196045
 David vs. Goliath,7B,See,14,47.073776,9.196045
-??,5C,See,14,47.073776,9.196045
+Unnamed,5+,See,14,47.073776,9.196045
 Erhalten geblieben,4+,See,15,47.074277,9.196167
-?,6B,See,15,47.074277,9.196167
+Unnamed,6B,See,15,47.074277,9.196167
 Hugo,4+,See,16,47.074277,9.196167
 Barbapapa,4,See,16,47.074277,9.196167
 Papa Moll,5+,See,16,47.074277,9.196167
@@ -665,7 +659,7 @@ Linksaussen light,6A,See,Destroyed/removed boulders,47.073880,9.196213
 Linksaussen,6C,See,Destroyed/removed boulders,47.073880,9.196213
 Mittelstürmer,6B,See,Destroyed/removed boulders,47.073880,9.196213
 Rechtsaussen,6A,See,Destroyed/removed boulders,47.073880,9.196213
-A,5B,See,Destroyed/removed boulders,47.073880,9.196213
-B,5C,See,Destroyed/removed boulders,47.073880,9.196213
+A,5,See,Destroyed/removed boulders,47.073880,9.196213
+B,5+,See,Destroyed/removed boulders,47.073880,9.196213
 C,4,See,Destroyed/removed boulders,47.073880,9.196213
 Murgkante,6C,See,Destroyed/removed boulders,47.073880,9.196213

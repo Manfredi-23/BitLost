@@ -57,13 +57,31 @@ These aren't junk to discard lightly — they're climbable lines. Two clean path
   centroids — needs a field survey (OSM already exhausted; see
   `DATA-AUDIT-murgtal.md`). Out of scope for a naming/tidiness cleanup.
 
-## Proposed plan (pending your answers)
+## Applied — 2026-07-06 (`tools/apply_cleanup.py`)
 
-1. Apply the chosen **unnamed** policy across all 6 files.
-2. Fix grades: repair `5B+`, normalize the sub-6 letters, resolve empty grades.
-3. De-dupe exact duplicate rows within blocks.
-4. Resolve the 6 split blocks to one coordinate each (flagging Schattental fiume
-   for your eye — it may be two real boulders).
-5. Reconcile the 3 Murgtal stub blocks.
-6. Re-run `data_audit.py` to confirm a clean bill, bump `bundledDataVersion` so
-   installs refresh, commit per-area.
+Decisions: **normalize unnamed (keep all)** + **apply all safe fixes**. Result:
+5,984 → **5,945 climbs** (only true duplicates removed; every real problem kept).
+
+| Action | count | notes |
+|---|--:|---|
+| Unnamed names normalized → `Unnamed` | 446 | `No Name`/`No name`/`...`/`Nameless problem`/`Senza nome` unified. `A`/`B`/`C` topo labels and `Project` kept. |
+| Grades fixed | 26 | 18 empty → `?`; sub-6 letters normalized `4B→4`, `5B→5`, `5C→5+`, `5B+→5+`. |
+| Exact duplicate rows removed | 33 | byte-identical, real-named double-entries (Brione 6, Cresciano 13, Gotthard 5, Magic Wood 9). Identical *unnamed* rows kept (distinct problems). |
+| Split blocks resolved | 4 | Brione #99, Cresciano Danilo, Murgtal Purity #2 & #6 → majority coordinate. |
+| `Duplicate 5` block dropped | 6 | confirmed identical to Steibrächer #5 (which has the better data). |
+| `Block ?` renamed → `Selbstbehalt` | 2 | named after its signature line, per the topo convention. |
+
+Verified: `python3 tools/data_audit.py` → 0 empty grades, 0 nonstandard grades, 0
+out-of-range/swapped coords, all rows well-formed (6/7 columns). `bundledDataVersion`
+bumped 3 → 4 (the 4 coordinate moves refresh on existing installs; the name/grade/
+de-dup edits apply on a fresh reinstall).
+
+### Left for your call (not auto-changed)
+- **Chironico `Schattental fiume #3` & `#4`** — each is genuinely **two boulders
+  ~200 m apart** sharing one number (a duplicated #3 and #4 across two sub-areas).
+  Needs your renumbering (e.g. give the second cluster new block numbers).
+- **Murgtal `See #Destroyed/removed boulders`** (9 climbs) — kept as-is rather than
+  silently deleted. If you want destroyed boulders gone from the live guide, say so
+  and I'll remove the block.
+- **Murgtal coordinate resolution** — 56 blocks still on sector centroids; needs a
+  field survey (see `DATA-AUDIT-murgtal.md`), out of scope for this tidiness pass.

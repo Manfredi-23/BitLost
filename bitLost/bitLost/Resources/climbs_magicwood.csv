@@ -37,23 +37,20 @@ Swissblock bach b22,6A+,Bach,6,46.565149,9.437880,true
 Unlucky T-rex,6B,Bach,6,46.565149,9.437880,true
 Breaking News,5+,Bach,7,46.565804,9.437928,true
 Devils and Dust,7C,Bach,8,46.566019,9.438016,true
-Devils and Dust,7C,Bach,8,46.566019,9.438016,true
 Du cote de Seshuan,7C+,Bach,8,46.566019,9.438016,true
 Du cote du Seshuan,7C+,Bach,8,46.566019,9.438016,true
 Dungeons and Dragons,7A+,Bach,8,46.566019,9.438016,true
 Dungeons and Dragons,7B+,Bach,8,46.566019,9.438016,true
 Gu Shampoo,7C,Bach,8,46.566019,9.438016,true
 Hydromancer,7C+,Bach,8,46.566019,9.438016,true
-Hydromancer,7C+,Bach,8,46.566019,9.438016,true
 La Grosse Tarlouze,8C,Bach,8,46.566019,9.438016,true
 La Tarlouze,8A+,Bach,8,46.566019,9.438016,true
 La Tarlouze,8B,Bach,8,46.566019,9.438016,true
 Massive Attack,8A+,Bach,8,46.566019,9.438016,true
-Massive Attack,8A+,Bach,8,46.566019,9.438016,true
 Mr. Elegant,8A+,Bach,8,46.566019,9.438016,true
 Nana bianca,8A+,Bach,8,46.566019,9.438016,true
 Never-ending Story Part1,8A+,Bach,8,46.566019,9.438016,true
-Noname,7B+,Bach,8,46.566019,9.438016,true
+Unnamed,7B+,Bach,8,46.566019,9.438016,true
 Nothing Changes,8A,Bach,8,46.566019,9.438016,true
 Nothing changes,8A,Bach,8,46.566019,9.438016,true
 Spirito indomito,8A,Bach,8,46.566019,9.438016,true
@@ -63,7 +60,6 @@ Supernova extension,7C+,Bach,8,46.566019,9.438016,true
 Unendliche Geschichte,8B+,Bach,8,46.566019,9.438016,true
 Unendliche Geschichte 1,8A+,Bach,8,46.566019,9.438016,true
 Unendliche Geschichte 1+2,8B+,Bach,8,46.566019,9.438016,true
-Unendliche Geschichte 2,8A,Bach,8,46.566019,9.438016,true
 Unendliche Geschichte 2,8A,Bach,8,46.566019,9.438016,true
 Zombie-sin lance,6B,Bach,8,46.566019,9.438016,true
 Akiro,7B,Bach,9,46.565715,9.437168,true
@@ -542,7 +538,6 @@ New Base Line,8B+,Haupt 3,153,46.562625,9.435995,true
 No Liberty,8A,Haupt 3,153,46.562625,9.435995,true
 No Liberty Stand,7C,Haupt 3,153,46.562625,9.435995,true
 The Arete,8A+,Haupt 3,153,46.562625,9.435995,true
-The Arete,8A+,Haupt 3,153,46.562625,9.435995,true
 Voigas,8A+,Haupt 3,153,46.562625,9.435995,true
 West Haninge Massive,7A,Haupt 3,153,46.562625,9.435995,true
 A Rose is a Rose,7C+,Haupt 3,154,46.563040,9.435682,true
@@ -597,7 +592,7 @@ Press on,7C,Kamel,167,46.562626,9.437218,true
 Blue Sky of Mine,6A+,Kamel,168,46.562628,9.437769,true
 Kalumet,3,Kamel,168,46.562628,9.437769,true
 Kriegspfad,3+,Kamel,168,46.562628,9.437769,true
-No name,3,Kamel,168,46.562628,9.437769,true
+Unnamed,3,Kamel,168,46.562628,9.437769,true
 Pocahontas,4,Kamel,168,46.562628,9.437769,true
 Purple skies,5+,Kamel,168,46.562628,9.437769,true
 Push the sky,7C,Kamel,168,46.562628,9.437769,true
@@ -673,9 +668,7 @@ The Pillar of Autumn,7C+,Kamel,186,46.562428,9.437360,true
 Kung Fu Panda,7C,Kamel,187,46.562112,9.437318,true
 Panda Dub,7C+,Kamel,187,46.562112,9.437318,true
 Kingdom Traverse,6C,Kamel,188,46.561968,9.436494,true
-Kingdom Traverse,6C,Kamel,188,46.561968,9.436494,true
 Mantel King alias Demi Lune,6B,Kamel,188,46.561968,9.436494,true
-Mantel Queen,6A+,Kamel,188,46.561968,9.436494,true
 Mantel Queen,6A+,Kamel,188,46.561968,9.436494,true
 Mental Clarity,7C,Kamel,189,46.561693,9.436662,true
 Mentale Blockade,7A+,Kamel,189,46.561693,9.436662,true
@@ -694,7 +687,6 @@ Millefeux,6A+,Kamel,191,46.562430,9.437011,true
 Batman,8A,Kamel,192,46.562210,9.436742,true
 Murciélago/Batman,8A,Kamel,192,46.562210,9.436742,true
 Muttertag,8A,Kamel,192,46.562210,9.436742,true
-Mystic Stylez,8B+,Kamel,192,46.562210,9.436742,true
 Mystic Stylez,8B+,Kamel,192,46.562210,9.436742,true
 The mystical Muttermann,7B,Kamel,192,46.562210,9.436742,true
 Naraku,7B,Kamel,193,46.562745,9.437709,true
@@ -760,7 +752,6 @@ Pign Giant,7C,Kamel,208,46.562758,9.436900,true
 Rhabarberkante,3+,Kamel,208,46.562758,9.436900,true
 Tropischer Sandsturm,7A,Kamel,208,46.562758,9.436900,true
 Coccyx,6A+,Kamel,209,46.562195,9.437124,true
-Coccyx,6A+,Kamel,209,46.562195,9.437124,true
 Turtle petit,6B,Kamel,209,46.562195,9.437124,true
 Turtle petit extension,6B+,Kamel,209,46.562195,9.437124,true
 La Verda,7B,Kamel,210,46.562589,9.437481,true
@@ -823,7 +814,7 @@ Monkey Bone,7B,Magic Wood,248,46.564605,9.437780,true
 Chef Charles,8B,Magic Wood,249,46.563400,9.436995,true
 The Arkenstone,8B,Magic Wood,249,46.563400,9.436995,true
 Nippeltick,6C+,Magic Wood,250,46.563333,9.437181,true
-No name,6A,Magic Wood,251,46.562029,9.437268,true
+Unnamed,6A,Magic Wood,251,46.562029,9.437268,true
 Norda,6C,Magic Wood,252,46.565662,9.437575,true
 Nutshell,6B+,Magic Wood,253,46.562186,9.436388,true
 Old Cool,7B+,Magic Wood,254,46.562066,9.437682,true
