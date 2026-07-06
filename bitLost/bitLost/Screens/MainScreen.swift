@@ -207,7 +207,7 @@ struct MainScreen: View {
                         // Vertical position follows the finger directly; only the
                         // stretch (pull) springs, so it lags elastically and bounces.
                         if leading { leftY = value.location.y } else { rightY = value.location.y }
-                        withAnimation(.interactiveSpring(response: 0.22, dampingFraction: 0.45)) {
+                        withAnimation(.interactiveSpring(response: 0.24, dampingFraction: 0.40)) {
                             if leading { leftPull = eased } else { rightPull = eased }
                         }
                         if leading {
@@ -242,8 +242,9 @@ struct MainScreen: View {
                                 }
                             }
                         } else {
-                            // Bouncy snap-back (low damping = a lively overshoot/wobble).
-                            withAnimation(.spring(response: 0.52, dampingFraction: 0.38)) {
+                            // Springy snap-back (low damping = a lively, fluid
+                            // overshoot/wobble as the liquid recoils home).
+                            withAnimation(.spring(response: 0.55, dampingFraction: 0.32)) {
                                 if leading { leftPull = 0 } else { rightPull = 0 }
                             }
                         }
@@ -491,9 +492,13 @@ private struct LiquidEdgeBlob: View, Animatable {
                     let idleScale = 1 + CGFloat(breathe) * 0.15 * rest
                     let peek = CGFloat(breathe * 0.5 + 0.5) * 2.2 * rest   // gentle outward push
 
-                    // Squash & stretch along the pull axis, like a real droplet.
-                    let sx = 1 + 0.42 * t
-                    let sy = 1 - 0.18 * t
+                    // Squash & stretch swells through the mid-pull then rounds
+                    // back to a circle as it reaches the boundary — so the fully
+                    // pulled bubble (and the burst) is round, never an egg.
+                    // sin() is a bell over t∈[0,1]: 0 at rest, 1 mid-pull, 0 at edge.
+                    let s = CGFloat(sin(Double(min(t, 1.0)) * .pi))
+                    let sx = 1 + 0.30 * s
+                    let sy = 1 - 0.14 * s
 
                     // Anchor: grows from a small rest bump, then recoils as it
                     // stretches — continuous, so it never abruptly disappears.
