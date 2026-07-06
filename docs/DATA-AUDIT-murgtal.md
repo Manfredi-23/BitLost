@@ -22,17 +22,18 @@ valid, and every point falls inside the Murgtal valley (bbox `47.0734–47.1111 
 
 The one real problem is **coordinate resolution**:
 
-> **59 of 130 blocks (45%) do not have their own coordinate** — they sit stacked
-> on a single shared *sector-centroid* point.
+> **59 of 130 blocks (45%) did not have their own coordinate** — they sat stacked
+> on a single shared *sector-centroid* point. The OSM cross-check fixed 2;
+> **57 remain**.
 
 Because each `Block` carries one `latitude`/`longitude` that drives **both** the
-map pin **and** the new 3D block-navigation, those 59 blocks (a) merge into one
+map pin **and** the new 3D block-navigation, those blocks (a) merge into one
 un-separable MapKit cluster per sector and (b) make the nav arrow point every one
 of them at the same spot.
 
 **The OSM cross-check (§9, now run) confirms the good data is accurate but shows
-OSM only covers Murgtal sparsely** — it repairs 2 blocks and validates the rest;
-the bulk of the 59 will need a short field survey.
+OSM only covers Murgtal sparsely** — it repaired 2 blocks and validated the rest;
+the remaining 57 will need a short field survey.
 
 Everything else is minor: a handful of grade quirks, a few stub/duplicate blocks,
 and two blocks whose own climbs disagree on position by 15–25 m.
@@ -50,7 +51,7 @@ and two blocks whose own climbs disagree on position by 15–25 m.
 | Steinbock | 11 | 63 | 8 | 0.73 | 4 blocks (1,2,5,7) on `47.110788, 9.210620` |
 | Steibrächer | 52 | 270 | 29 | 0.56 | **24 blocks** on `47.105778, 9.214164` |
 | Humorist | 10 | 33 | 5 | 0.50 | 6 blocks on `47.100768, 9.210156` |
-| Zahlstelle | 14 | 55 | 6 | 0.43 | 9 blocks on `47.091704, 9.208468` |
+| Zahlstelle | 14 | 55 | 8 | 0.57 | 7 blocks on `47.091704, 9.208468` (was 9; #6 & #9 fixed via OSM — §9) |
 | Entlinge | 10 | 45 | 2 | 0.20 | **9 of 10 blocks** on `47.103693, 9.211258` |
 
 **What this looks like block-by-block** (see `docs/murgtal-per-block-table.md` for
@@ -148,9 +149,10 @@ Purity, to Steinbock ≈ 47.111) — geographically coherent.
 
 ## 8. User-facing impact (why this matters in the app)
 
-- **Map:** 59 blocks share a coordinate with at least one other block, so MapKit
-  clusters them into a single pin per centroid that **cannot be separated even at
-  full zoom** — you can't tap the individual block. (`Map/SwisstopoMapView.swift`)
+- **Map:** 57 blocks (was 59, pre-OSM-fix) share a coordinate with at least one
+  other block, so MapKit clusters them into a single pin per centroid that
+  **cannot be separated even at full zoom** — you can't tap the individual block.
+  (`Map/SwisstopoMapView.swift`)
 - **3D navigation:** the arrow and distance derive from the block's single point
   (`Screens/BlockNavigationView.swift`), so all 24 collapsed Steibrächer blocks
   navigate to the identical spot — the feature can't tell them apart.
@@ -170,8 +172,8 @@ boulder: the individually-placed Steibrächer blocks sit **3–15 m** from OSM s
 polygons, **Humorist #1/#2 at 0–1 m**, Purity **~17 m** from the OSM `purity`
 node. Your field survey, where it happened, is accurate.
 
-### 9b. Two concrete coordinate corrections (name-matched, high confidence)
-Both are Zahlstelle blocks currently dumped on the sector centroid
+### 9b. Two concrete coordinate corrections (name-matched, high confidence) — ✅ APPLIED 2026-07-06 (`bundledDataVersion` → 3)
+Both are Zahlstelle blocks that were dumped on the sector centroid
 `47.091704, 9.208468`; OSM names the actual boulder:
 
 | Block | Climbs (identity) | Current (centroid) | OSM boulder | New coordinate | Δ |
@@ -193,10 +195,10 @@ consistent.
 - OSM also lists a boulder `Religion is für den typen…` at `47.086046, 9.201533`
   that matches nothing in the CSV — possibly a spot you haven't catalogued.
 
-**Bottom line:** apply the two Zahlstelle corrections; the remaining ~57 collapsed
-blocks need a short return field trip to GPS (the `"N - Name"` scheme in See shows
-the pattern to follow). Applying coordinate edits is a separate pass that also
-bumps `SeedData.bundledDataVersion` so existing installs refresh.
+**Bottom line:** the two Zahlstelle corrections are **applied** (CSV + data
+version 3). The remaining ~57 collapsed blocks need a short return field trip to
+GPS (the `"N - Name"` scheme in See shows the pattern to follow) — OSM can't help
+there.
 
 ---
 

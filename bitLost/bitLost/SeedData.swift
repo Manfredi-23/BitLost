@@ -4,7 +4,9 @@ import SwiftData
 enum SeedData {
     // Bump when the bundled CSVs change for already-seeded areas, so existing
     // installs pick up the corrections instead of keeping stale data forever.
-    private static let bundledDataVersion = 2
+    // v3: Murgtal Zahlstelle #6 (Kobold) and #9 (21 Jump Street) moved off the
+    // sector centroid to their OSM-confirmed coordinates.
+    private static let bundledDataVersion = 3
     private static let dataVersionKey = "seededDataVersion"
 
     static func seedIfNeeded(context: ModelContext) {
