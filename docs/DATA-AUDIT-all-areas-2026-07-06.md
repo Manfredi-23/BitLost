@@ -76,12 +76,16 @@ out-of-range/swapped coords, all rows well-formed (6/7 columns). `bundledDataVer
 bumped 3 → 4 (the 4 coordinate moves refresh on existing installs; the name/grade/
 de-dup edits apply on a fresh reinstall).
 
-### Left for your call (not auto-changed)
+### Follow-up tidy-up — 2026-07-07 (branch `v3.17-data-tidyup`)
+- ✅ **Murgtal `See #Destroyed/removed boulders`** — **removed** (9 climbs on
+  boulders that no longer exist). Murgtal 664 → 655 climbs; stub blocks now 0.
+  Takes effect on a fresh reinstall (row deletions don't reach existing installs).
+- ✅ **Murgtal coordinate resolution** — the 56 centroid-collapsed blocks are now
+  enumerated as a field checklist in **`docs/murgtal-field-survey.md`**
+  (S→N, with climbs, a blank per block for the GPS pin). Fill it in the field and
+  I'll patch the CSV. This is the only real remaining data gap.
+
+### Still parked (needs your input)
 - **Chironico `Schattental fiume #3` & `#4`** — each is genuinely **two boulders
   ~200 m apart** sharing one number (a duplicated #3 and #4 across two sub-areas).
   Needs your renumbering (e.g. give the second cluster new block numbers).
-- **Murgtal `See #Destroyed/removed boulders`** (9 climbs) — kept as-is rather than
-  silently deleted. If you want destroyed boulders gone from the live guide, say so
-  and I'll remove the block.
-- **Murgtal coordinate resolution** — 56 blocks still on sector centroids; needs a
-  field survey (see `DATA-AUDIT-murgtal.md`), out of scope for this tidiness pass.
