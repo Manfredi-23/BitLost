@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct SplashScreen: View {
     @State private var selectedAreaIndex = 0
@@ -7,6 +8,7 @@ struct SplashScreen: View {
     @State private var topoAcknowledged = false
     @State private var revealed = false
     @AppStorage("betaDisclaimerAccepted") private var previouslyAccepted = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var jitterX: CGFloat = 0
     @State private var jitterY: CGFloat = 0
@@ -65,8 +67,16 @@ struct SplashScreen: View {
             TopoCreditView(area: selectedArea, acknowledged: $topoAcknowledged)
                 .transition(.opacity)
         } else {
-            MainScreen(area: selectedArea)
-                .transition(.opacity)
+            MainScreen(area: selectedArea, onLogoTap: {
+                // Back to the picker without replaying the glitch intro —
+                // area switching should be fast, not a brand moment.
+                withAnimation(.easeInOut(duration: 0.35)) {
+                    topoAcknowledged = false
+                    hasSelected = false
+                    revealed = true
+                }
+            })
+            .transition(.opacity)
         }
     }
 
@@ -89,7 +99,7 @@ struct SplashScreen: View {
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("v3.9 — paperwork and portrait mode")
+                    Text("v3.15 — edge drawers + navigation")
                         .font(Theme.mono(10))
                         .foregroundStyle(Theme.mocha.opacity(0.25))
 
@@ -130,10 +140,12 @@ struct SplashScreen: View {
         .animation(nil, value: glitchScaleX)
         .animation(nil, value: ghostOffset)
         .onReceive(jitterTick) { _ in
+            guard !reduceMotion else { return }
             jitterX = CGFloat.random(in: -0.6...0.6)
             jitterY = CGFloat.random(in: -0.6...0.6)
         }
         .onReceive(glitchTick) { _ in
+            guard !reduceMotion else { return }
             let glitchType = Int.random(in: 0...2)
 
             switch glitchType {
@@ -186,6 +198,7 @@ struct SplashScreen: View {
             .tint(Theme.mocha)
 
             Button {
+                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
                 withAnimation(.easeInOut(duration: 0.4)) {
                     hasSelected = true
                 }

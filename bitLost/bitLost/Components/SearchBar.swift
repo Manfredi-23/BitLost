@@ -12,9 +12,16 @@ struct SearchBar: View {
             ))
             .font(Theme.mono(15))
             .foregroundStyle(Theme.mocha)
+            .submitLabel(.search)
             .focused($isFocused)
             .onChange(of: isFocused) { _, focused in
                 appState.isSearchActive = focused
+            }
+            .onChange(of: appState.isSelectionActive) { _, active in
+                // Picking a result hands focus back to the map.
+                if active {
+                    isFocused = false
+                }
             }
 
             if !appState.searchQuery.isEmpty {

@@ -6,6 +6,7 @@ struct SwisstopoMapView: UIViewRepresentable {
     var blocks: [Block]
     var amenities: [AmenityPin]
     var selectedClimb: Climb?
+    var focus: MapFocus?
     var layer: MapLayer
     var area: BoulderingArea
     var onBlockTapped: ((UUID) -> Void)?
@@ -43,11 +44,22 @@ struct SwisstopoMapView: UIViewRepresentable {
 
         if context.coordinator.currentAreaId != area.id {
             context.coordinator.currentAreaId = area.id
+            context.coordinator.savedRegion = nil
+            context.coordinator.isShowingSelection = false
             let region = MKCoordinateRegion(center: area.center, latitudinalMeters: area.span, longitudinalMeters: area.span)
             uiView.setRegion(region, animated: true)
             let boundaryRegion = MKCoordinateRegion(center: area.center, latitudinalMeters: area.cameraBoundary, longitudinalMeters: area.cameraBoundary)
             uiView.setCameraBoundary(MKMapView.CameraBoundary(coordinateRegion: boundaryRegion), animated: false)
         }
+
+        // Remember where the map was the moment a selection zooms in, so
+        // dismissing the selection can fly back instead of stranding the user
+        // at block-level zoom.
+        let showingSelection = (selectedClimb != nil)
+        if showingSelection && !context.coordinator.isShowingSelection {
+            context.coordinator.savedRegion = uiView.region
+        }
+        context.coordinator.isShowingSelection = showingSelection
 
         if context.coordinator.currentLayerId != layer.rawValue {
             uiView.removeOverlays(uiView.overlays.filter { $0 is MKTileOverlay })
@@ -114,6 +126,9 @@ struct SwisstopoMapView: UIViewRepresentable {
             uiView.addAnnotation(annotation)
         }
 
+        // One camera move per update, in priority order: a selected climb
+        // zooms to its block; a fresh search-focus flies to the sector;
+        // otherwise a dismissed selection restores the pre-zoom camera.
         if let selected = selectedClimb, let block = selected.block {
             let region = MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: block.latitude, longitude: block.longitude),
@@ -121,6 +136,14 @@ struct SwisstopoMapView: UIViewRepresentable {
                 longitudinalMeters: 500
             )
             uiView.setRegion(region, animated: true)
+        } else if let focus, context.coordinator.lastFocusId != focus.id {
+            context.coordinator.lastFocusId = focus.id
+            context.coordinator.savedRegion = nil
+            let region = MKCoordinateRegion(center: focus.center, latitudinalMeters: focus.span, longitudinalMeters: focus.span)
+            uiView.setRegion(region, animated: true)
+        } else if let saved = context.coordinator.savedRegion {
+            context.coordinator.savedRegion = nil
+            uiView.setRegion(saved, animated: true)
         }
     }
 
@@ -226,6 +249,10 @@ struct SwisstopoMapView: UIViewRepresentable {
     class Coordinator: NSObject, MKMapViewDelegate, CLLocationManagerDelegate {
         var currentLayerId: String = MapLayer.base.rawValue
         var currentAreaId: String = ""
+        var lastFocusId: UUID?
+        /// Camera region captured before a selection zoom, restored on dismiss.
+        var savedRegion: MKCoordinateRegion?
+        var isShowingSelection = false
         var onBlockTapped: ((UUID) -> Void)?
         private let locationManager = CLLocationManager()
 
