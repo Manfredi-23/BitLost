@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import collections
 import csv
+import datetime
 import json
 import os
 import re
@@ -291,6 +292,97 @@ def areas() -> list:
     return out
 
 
+# One line per release. Dates come from git; only the wording is curated, and
+# any version found in the log without an entry here falls back to its commit
+# subject rather than being dropped.
+RELEASES = {
+    "v0.1": ("UI foundation", "First screen: map card, bottom area, the two colours."),
+    "v0.2": ("The dataset", "Chironico cleaned up to 1,895 climbs, 47 flagged for checking."),
+    "v0.4": ("Search & pins", "Search filters blocks by climb name; amenity icons land."),
+    "v0.5": ("Tap a boulder", "Tapping a pin opens that block's climbs in the sheet."),
+    "v1.0": ("Proof of concept done", "App icon, and a SwiftData store that recovers itself "
+             "instead of crashing on a real device."),
+    "v2.0": ("Six areas, one app", "Multi-area support, animated splash, diamond pins."),
+    "v2.1": ("Glitch", "The splash-screen logo glitch, and the overzoom tile fix that keeps "
+             "the map from going blank."),
+    "v2.2": ("Splash reveal", "The logo slides up to uncover the area wheel."),
+    "v2.3": ("Polish", "Warnings cleared, micro-interactions, splash timing."),
+    "v2.4": ("Clusters", "Custom diamond cluster annotations replace Apple's."),
+    "v3.0": ("The logbook", "Ascent logging, user profile, grade pyramid."),
+    "v3.1": ("Sessions", "Swipe to log, ascents grouped by day, random taglines."),
+    "v3.2": ("Cresciano", "Plus the verified / unverified system for coordinates."),
+    "v3.3": ("Gotthard", "58 blocks at the pass."),
+    "v3.4": ("Brione + Magic Wood", "Two areas at once, and the beta disclaimer."),
+    "v3.5": ("You are here", "The user's location on the map, and the user guide."),
+    "v3.6": ("Cleanup", "Code review feedback applied."),
+    "v3.7": ("Favourites UX", "Empty favourites keeps the map big instead of a dead sheet."),
+    "v3.8": ("Credit where due", "A per-area topo credit screen on every entry."),
+    "v3.9": ("App Store prep", "iPhone-only, portrait lock, hosted privacy policy, iOS 17."),
+    "v3.10": ("The field survey", "Friends walked the crags: all 1,384 block positions "
+              "re-measured by GPS, delivered by an in-place migration that kept everyone's "
+              "favourites and logbook."),
+    "v3.11": ("Fluid", "Morphing chevron, staggered menu cascade, live search."),
+    "v3.12": ("Search that understands", "Sector and block rows fly the map there."),
+    "v3.13": ("Motion & haptics", "A motion vocabulary in Theme; haptics only where they mean "
+              "something. UX audit delivered."),
+    "v3.14": ("Audit fixes", "Camera restore, persisted sort, more VoiceOver labels."),
+    "v3.15": ("Edge drawers", "The compass wayfinder, and the liquid blob you pull off the "
+              "screen edge."),
+    "v3.16": ("Data cleanup", "Cross-area pass: unnamed climbs normalised, grades fixed, "
+              "duplicates removed, split blocks resolved."),
+    "v3.17": ("Data tidy-up", "A destroyed-boulders block removed, Murgtal field-survey "
+              "checklist added."),
+}
+
+VERSION = re.compile(r'\bv(\d+\.\d+)\b')
+
+
+def history() -> dict:
+    """Commit rhythm and release timeline, read straight out of git."""
+    log = git("log", "--reverse", "--format=%ad|%s", "--date=short").splitlines()
+
+    per_day = collections.Counter()
+    releases, seen = [], set()
+    for line in log:
+        date, _, subject = line.partition("|")
+        per_day[date] += 1
+        match = VERSION.search(subject)
+        if match:
+            tag = "v" + match.group(1)
+            if tag not in seen:
+                seen.add(tag)
+                title, note = RELEASES.get(tag, ("", subject))
+                releases.append({"version": tag, "date": date, "title": title, "note": note})
+
+    # every calendar day between the first and last commit, gaps included
+    first = datetime.date.fromisoformat(min(per_day))
+    last = datetime.date.fromisoformat(max(per_day))
+    days = []
+    cursor = first
+    while cursor <= last:
+        key = cursor.isoformat()
+        days.append({"date": key, "count": per_day.get(key, 0)})
+        cursor += datetime.timedelta(days=1)
+
+    releases.sort(key=lambda r: (r["date"], [int(p) for p in r["version"][1:].split(".")]))
+
+    # Headline figures describe the build itself: first commit through the last
+    # release. Anything committed afterwards still shows in the chart, but it
+    # is not part of "how long the app took".
+    end = datetime.date.fromisoformat(releases[-1]["date"]) if releases else last
+    sprint = [d for d in days if d["date"] <= end.isoformat()]
+
+    return {
+        "days": days,
+        "releases": releases,
+        "first": first.isoformat(),
+        "last": last.isoformat(),
+        "span": (end - first).days + 1,
+        "commits": sum(d["count"] for d in sprint),
+        "activeDays": len([d for d in sprint if d["count"]]),
+    }
+
+
 def git(*args: str) -> str:
     try:
         return subprocess.check_output(["git", "-C", REPO, *args], text=True).strip()
@@ -334,6 +426,7 @@ def main() -> None:
             "date": git("log", "-1", "--format=%ad", "--date=short"),
         },
         "layers": LAYERS,
+        "history": history(),
     }
 
     css_fonts = "".join([

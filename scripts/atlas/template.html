@@ -36,55 +36,10 @@
   --mono: PlexMono, ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --ground: #e7e0d2;
-    --stage: #f0ebe0;
-    --surface: #fbf8f1;
-    --surface-2: #efe9dc;
-    --ink: #2e2521;
-    --ink-dim: #6f6058;
-    --ink-faint: #a2938a;
-    --line: rgba(46, 37, 33, .14);
-    --line-strong: rgba(46, 37, 33, .3);
-    --accent: #e2f20c;
-    --accent-ink: #2e2521;
-    --accent-text: #6b7406;
-
-    --cat-entry: #8b9406;
-    --cat-core: #937c14;
-    --cat-screens: #6a574a;
-    --cat-components: #8d6f5e;
-    --cat-map: #3f6b52;
-    --cat-models: #a2521f;
-    --cat-framework: #8a7a6e;
-
-    --shadow: 0 16px 40px rgba(54, 44, 40, .18);
-  }
-}
-
-/* The viewer's own toggle stamps data-theme on the root; it must beat the
-   media query in both directions, so both blocks are restated here. */
-:root[data-theme="dark"] {
-  --ground: #201a17; --stage: #1a1512; --surface: #362c28; --surface-2: #453833;
-  --ink: #f2ece2; --ink-dim: #a3948a; --ink-faint: #6d5f58;
-  --line: rgba(242, 236, 226, .13); --line-strong: rgba(242, 236, 226, .26);
-  --accent: #e2f20c; --accent-ink: #241d1a; --accent-text: #e2f20c;
-  --cat-entry: #e2f20c; --cat-core: #c9ad3f; --cat-screens: #ece0cb;
-  --cat-components: #b1968a; --cat-map: #7fa088; --cat-models: #c47a52;
-  --cat-framework: #6d5f58;
-  --shadow: 0 18px 50px rgba(0, 0, 0, .55);
-}
-:root[data-theme="light"] {
-  --ground: #e7e0d2; --stage: #f0ebe0; --surface: #fbf8f1; --surface-2: #efe9dc;
-  --ink: #2e2521; --ink-dim: #6f6058; --ink-faint: #a2938a;
-  --line: rgba(46, 37, 33, .14); --line-strong: rgba(46, 37, 33, .3);
-  --accent: #e2f20c; --accent-ink: #2e2521; --accent-text: #6b7406;
-  --cat-entry: #8b9406; --cat-core: #937c14; --cat-screens: #6a574a;
-  --cat-components: #8d6f5e; --cat-map: #3f6b52; --cat-models: #a2521f;
-  --cat-framework: #8a7a6e;
-  --shadow: 0 16px 40px rgba(54, 44, 40, .18);
-}
+/* Single-theme on purpose. BitLost is two colours on a dark ground; a light
+   variant would be a different product. The dark tokens above are the whole
+   palette, and data-theme is pinned so a viewer toggle cannot wash it out. */
+:root, :root[data-theme="dark"], :root[data-theme="light"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
@@ -380,7 +335,43 @@ body {
   .sheet, .handle svg, .inspector { transition: none; }
 }
 
-.sheet-body { overflow-y: auto; padding: 4px 30px 56px; }
+/* Tabs, the same sliding pill the app's own MenuBar uses. */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  flex: none;
+  padding: 2px 30px 14px;
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 17px;
+  font: 400 10.5px var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: color .22s;
+}
+.tab[aria-selected="true"] { color: var(--accent-ink); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"]:hover { color: var(--accent-ink); }
+.tab-pill {
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: transform .38s cubic-bezier(.22, 1, .3, 1), width .38s cubic-bezier(.22, 1, .3, 1);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .tab-pill { transition: none; } }
+
+.sheet-body { overflow-y: auto; padding: 0 30px 56px; }
+.panel[hidden] { display: none; }
 .dossier { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
 
 .lede { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -442,6 +433,95 @@ tfoot td { border-bottom: 0; color: var(--accent-text); }
   font-size: 11px; color: var(--ink-faint);
 }
 
+/* ---- history ----------------------------------------------------------- */
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.milestone {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px 16px 15px;
+}
+.milestone dt {
+  font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ink-dim); margin-bottom: 4px;
+}
+.milestone dd {
+  margin: 0; font-family: var(--display); font-size: 27px; line-height: 1;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.milestone .sub { display: block; font: 400 11px var(--mono); color: var(--ink-dim); margin-top: 5px; }
+.milestone.lead { background: var(--accent); border-color: var(--accent); }
+.milestone.lead dt, .milestone.lead dd, .milestone.lead .sub { color: var(--accent-ink); }
+.milestone.lead dt { opacity: .75; }
+
+.chart { display: flex; flex-direction: column; gap: 12px; }
+.readout {
+  display: flex; align-items: baseline; gap: 12px; min-height: 30px; margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.readout b { font: 400 22px var(--display); color: var(--accent); }
+.readout span { font-size: 12px; color: var(--ink-dim); }
+
+.plot { display: flex; align-items: flex-end; gap: 2px; height: 190px; }
+.col {
+  flex: 1 1 0; min-width: 0; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: none; border: 0; padding: 0; cursor: default;
+}
+.col i {
+  display: block; width: 100%;
+  height: var(--h);
+  min-height: 2px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  transition: opacity .16s;
+}
+.col[data-empty="true"] i { background: var(--surface-2); border-radius: 2px; }
+.plot:hover .col i { opacity: .45; }
+.plot .col:hover i, .plot .col:focus-visible i { opacity: 1; }
+.plot-gap {
+  flex: 0 0 62px;
+  align-self: stretch;
+  display: grid; place-items: center;
+  font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-faint); text-align: center; line-height: 1.3;
+  border-left: 1px dashed var(--line-strong);
+  border-right: 1px dashed var(--line-strong);
+}
+.axis {
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-top: 8px;
+  font-size: 10.5px; color: var(--ink-dim);
+}
+
+.timeline { display: flex; flex-direction: column; }
+.tl-day {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.tl-day:first-child { border-top: 0; }
+.tl-date {
+  font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-dim); padding-top: 3px;
+}
+.tl-date b { display: block; font: 400 17px var(--display); color: var(--ink); letter-spacing: 0; }
+.tl-items { display: flex; flex-direction: column; gap: 11px; }
+.tl-item { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; align-items: baseline; }
+.tl-ver {
+  font-size: 11px; color: var(--accent); letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.tl-title { font-size: 13px; color: var(--ink); }
+.tl-note { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+
 @media (max-width: 900px) {
   .lede { grid-template-columns: 1fr; gap: 26px; }
   .inspector { width: auto; left: 12px; right: 12px; top: auto; bottom: 70px; max-height: 56%; }
@@ -451,6 +531,11 @@ tfoot td { border-bottom: 0; color: var(--accent-text); }
   .sheet-body { padding-inline: 18px; }
   .cake-row { flex-wrap: wrap; gap: 6px 14px; }
   .cake-row .what { width: auto; }
+  .tabs { padding-inline: 18px; }
+  .tl-day { grid-template-columns: 1fr; gap: 10px; }
+  .tl-date b { display: inline; margin-left: 8px; }
+  .plot { height: 150px; }
+  .plot-gap { flex-basis: 40px; }
 }
 @media (max-width: 620px) {
   .masthead { gap: 10px 16px; padding: 11px 14px; }
@@ -524,8 +609,16 @@ tfoot td { border-bottom: 0; color: var(--accent-text); }
         <span id="handle-label">What you are looking at</span>
       </button>
 
+      <div class="tabs" role="tablist" aria-label="Sheet sections">
+        <span class="tab-pill" id="tab-pill" aria-hidden="true"></span>
+        <button class="tab" type="button" role="tab" id="tab-overview"
+                aria-selected="true" aria-controls="panel-overview">Overview</button>
+        <button class="tab" type="button" role="tab" id="tab-history"
+                aria-selected="false" aria-controls="panel-history">History</button>
+      </div>
+
       <div class="sheet-body" id="sheet-body">
-        <div class="dossier">
+        <div class="dossier panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
 
           <section class="lede">
             <div>
@@ -610,6 +703,38 @@ tfoot td { border-bottom: 0; color: var(--accent-text); }
             <span id="colophon-left"></span>
             <span>A Racconnsthaus production &mdash; no raccoons were harmed.</span>
           </div>
+
+        </div>
+
+        <div class="dossier panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+
+          <section class="lede">
+            <div>
+              <p class="eyebrow" id="history-window"></p>
+              <h2 id="history-headline"></h2>
+              <p>Every version below is a real commit, read out of the repository at build
+                time. It went from an empty project to six areas, a logbook, a compass
+                wayfinder and a TestFlight build in two weeks.</p>
+              <p>The busiest day put <strong id="history-peak"></strong> commits in. The
+                slowest part was not the code &mdash; it was walking the crags to GPS every
+                boulder by hand.</p>
+            </div>
+            <dl class="milestones" id="milestones"></dl>
+          </section>
+
+          <section class="block chart">
+            <h3>Commits per day</h3>
+            <p>Hover a column for the day.</p>
+            <div class="plot" id="plot"></div>
+            <div class="axis" id="axis"></div>
+            <div class="readout" id="readout"></div>
+          </section>
+
+          <section class="block">
+            <h3>Every version</h3>
+            <p>Grouped by the day it shipped.</p>
+            <div class="timeline" id="timeline"></div>
+          </section>
 
         </div>
       </div>
@@ -1360,6 +1485,142 @@ function renderStatic() {
 }
 renderStatic();
 
+/* ---- history ------------------------------------------------------------ */
+
+const H = DATA.history;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayOf = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return { d, month: MONTHS[m - 1], year: y };
+};
+const shortDate = (iso) => { const p = dayOf(iso); return `${p.d} ${p.month}`; };
+
+const peak = H.days.reduce((best, d) => (d.count > best.count ? d : best), H.days[0]);
+const lastRelease = H.releases[H.releases.length - 1];
+
+document.getElementById("history-window").textContent =
+  `${shortDate(H.first)} to ${shortDate(lastRelease.date)} ${dayOf(lastRelease.date).year}`;
+document.getElementById("history-headline").textContent =
+  `${H.span} days from an empty project to ${lastRelease.version}.`;
+document.getElementById("history-peak").textContent = peak.count;
+
+document.getElementById("milestones").innerHTML = [
+  ["lead", "Days", H.span, `first commit to ${lastRelease.version}`],
+  ["", "Commits", H.commits, `across ${H.activeDays} working days`],
+  ["", "Versions", H.releases.length, `${H.releases[0].version} to ${lastRelease.version}`],
+  ["", "Areas", DATA.areas.length, "Ticino, Graub\u00fcnden, St. Gallen"],
+  ["", "Blocks surveyed", num(totalBlocks), "on foot, by GPS"],
+].map(([cls, label, value, sub]) =>
+  `<div class="milestone ${cls}"><dt>${label}</dt><dd>${value}</dd>
+   <span class="sub">${esc(sub)}</span></div>`).join("");
+
+/* A long quiet stretch becomes a marked gap rather than a run of empty
+   columns: the shape of the sprint is the thing worth seeing. */
+function segment(days) {
+  const out = [];
+  let run = [], i = 0;
+  while (i < days.length) {
+    if (days[i].count === 0) {
+      let j = i;
+      while (j < days.length && days[j].count === 0) j++;
+      if (j - i >= 5) {
+        if (run.length) { out.push({ bars: run }); run = []; }
+        out.push({ gap: j - i });
+      } else {
+        run = run.concat(days.slice(i, j));
+      }
+      i = j;
+    } else {
+      run.push(days[i]);
+      i++;
+    }
+  }
+  if (run.length) out.push({ bars: run });
+  return out;
+}
+
+const readout = document.getElementById("readout");
+function showDay(day) {
+  readout.innerHTML = day
+    ? `<b>${day.count}</b><span>${day.count === 1 ? "commit" : "commits"} on ${shortDate(day.date)}</span>`
+    : `<b>${peak.count}</b><span>busiest day &mdash; ${shortDate(peak.date)}</span>`;
+}
+showDay(null);
+
+const plot = document.getElementById("plot");
+plot.innerHTML = segment(H.days).map((part) => {
+  if (part.gap) {
+    return `<div class="plot-gap">${part.gap} quiet<br>days</div>`;
+  }
+  return part.bars.map((day) =>
+    `<button class="col" type="button" data-date="${day.date}" data-empty="${day.count === 0}"
+       aria-label="${day.count} commits on ${shortDate(day.date)}">
+       <i style="--h:${day.count === 0 ? 0 : Math.max(4, (day.count / peak.count) * 100)}%"></i>
+     </button>`).join("");
+}).join("");
+
+const dayByDate = new Map(H.days.map((d) => [d.date, d]));
+plot.addEventListener("pointerover", (ev) => {
+  const col = ev.target.closest(".col");
+  if (col) showDay(dayByDate.get(col.dataset.date));
+});
+plot.addEventListener("focusin", (ev) => {
+  const col = ev.target.closest(".col");
+  if (col) showDay(dayByDate.get(col.dataset.date));
+});
+plot.addEventListener("pointerleave", () => showDay(null));
+
+document.getElementById("axis").innerHTML =
+  `<span>${shortDate(H.first)}</span><span>${shortDate(H.last)}</span>`;
+
+const byDate = new Map();
+for (const release of H.releases) {
+  if (!byDate.has(release.date)) byDate.set(release.date, []);
+  byDate.get(release.date).push(release);
+}
+document.getElementById("timeline").innerHTML = [...byDate].map(([date, items]) => {
+  const part = dayOf(date);
+  return `<div class="tl-day">
+    <div class="tl-date">${part.month}<b>${part.d}</b></div>
+    <div class="tl-items">${items.map((r) => `
+      <div class="tl-item">
+        <span class="tl-ver">${esc(r.version)}</span>
+        <span class="tl-title">${esc(r.title || r.note)}
+          ${r.title ? `<span class="tl-note">${esc(r.note)}</span>` : ""}</span>
+      </div>`).join("")}</div>
+  </div>`;
+}).join("");
+
+/* ---- sheet tabs --------------------------------------------------------- */
+
+const tabs = [...document.querySelectorAll(".tab")];
+const pill = document.getElementById("tab-pill");
+
+function selectTab(tab) {
+  for (const other of tabs) {
+    const on = other === tab;
+    other.setAttribute("aria-selected", String(on));
+    document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
+  }
+  pill.style.width = tab.offsetWidth + "px";
+  pill.style.height = tab.offsetHeight + "px";
+  pill.style.transform = `translateX(${tab.offsetLeft}px)`;
+  document.getElementById("sheet-body").scrollTop = 0;
+}
+
+for (const tab of tabs) {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (ev) => {
+    const step = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    ev.preventDefault();
+    const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+    next.focus();
+    selectTab(next);
+  });
+}
+
 /* ---- boot --------------------------------------------------------------- */
 
 /* Switching theme swaps the tokens on :root. Script-inserted nodes do not
@@ -1381,6 +1642,8 @@ addEventListener("resize", () => {
 });
 resize();
 setSpread(height > width);
+selectTab(tabs[0]);
+addEventListener("resize", () => selectTab(tabs.find((t) => t.getAttribute("aria-selected") === "true")));
 
 // settle the layout off-screen first, so the opening frame is already composed
 for (let i = 0; i < 300; i++) tick();
