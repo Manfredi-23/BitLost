@@ -76,6 +76,7 @@ BitLost/
 ├── docs/                     All documentation (see §13 for index)
 │   ├── rights/               Content-rights paper trail (§7)
 │   └── superpowers/          Original UI/UX spec + implementation plan
+├── scripts/atlas/            Builds docs/bitlost-atlas.html (§14)
 ├── scripts/ralph/            Early autonomous-build loop scripts (historic)
 ├── tasks/                    Original PoC PRD (historic)
 └── research-swisstopo.md     Early tile-API research notes
@@ -309,6 +310,7 @@ Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 
 | Doc | What it is |
 |---|---|
+| [`bitlost-atlas.html`](./bitlost-atlas.html) | Interactive map of the codebase — every Swift file, sized by lines, joined by the type references between them, in a force-directed graph. Open the file in a browser; nothing to install. Rebuild after code changes with `python3 scripts/atlas/build_atlas.py`. Built for showing the app to a room. |
 | [`USER-GUIDE.md`](./USER-GUIDE.md) | End-user manual |
 | [`UX-AUDIT-2026-07-03.md`](./UX-AUDIT-2026-07-03.md) | Ranked UX findings awaiting Manfredi's pick |
 | [`TESTFLIGHT-PUBLIC-BETA.md`](./TESTFLIGHT-PUBLIC-BETA.md) | App Store Connect pre-fill walkthrough |
