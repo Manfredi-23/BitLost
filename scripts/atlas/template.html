@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="An interactive map of the BitLost codebase: every Swift file, sized by lines and joined by the type references between them, plus the two-week history that built it.">
 <title>BitLost Atlas</title>
 
 <style>
@@ -560,7 +567,9 @@ tfoot td { border-bottom: 0; color: var(--accent-text); }
   .chip { flex: none; }
 }
 </style>
+</head>
 
+<body>
 <div class="app">
   <header class="masthead">
     <div class="brand">
@@ -1654,3 +1663,5 @@ if (!reduceMotion) { view.k *= 0.86; reheat(0.6); }
 loop();
 if (!reduceMotion) setTimeout(() => fit(true), 60);
 </script>
+</body>
+</html>
