@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="An interactive map of the BitLost codebase: every Swift file, sized by lines and joined by the type references between them, plus the two-week history that built it.">
+<title>BitLost Atlas</title>
+
+<style>
+/*__FONTS__*/
+
+/* ---- tokens -------------------------------------------------------------
+   The palette is BitLost's own: NeonChartreuse #e2f20c on DeepMocha #362c28.
+   Category hues are a muted earth ramp so the chartreuse stays the loudest
+   thing on screen and always means "this is what you selected".
+------------------------------------------------------------------------- */
+:root {
+  --ground: #201a17;
+  --stage: #1a1512;
+  --surface: #362c28;
+  --surface-2: #453833;
+  --ink: #f2ece2;
+  --ink-dim: #a3948a;
+  --ink-faint: #6d5f58;
+  --line: rgba(242, 236, 226, .13);
+  --line-strong: rgba(242, 236, 226, .26);
+  --accent: #e2f20c;
+  --accent-ink: #241d1a;
+  --accent-text: #e2f20c;
+
+  --cat-entry: #e2f20c;
+  --cat-core: #c9ad3f;
+  --cat-screens: #ece0cb;
+  --cat-components: #b1968a;
+  --cat-map: #7fa088;
+  --cat-models: #c47a52;
+  --cat-framework: #6d5f58;
+
+  --shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  --radius: 16px;
+  --display: Ojuju, "Arial Black", sans-serif;
+  --mono: PlexMono, ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Single-theme on purpose. BitLost is two colours on a dark ground; a light
+   variant would be a different product. The dark tokens above are the whole
+   palette, and data-theme is pinned so a viewer toggle cannot wash it out. */
+:root, :root[data-theme="dark"], :root[data-theme="light"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.app { display: flex; flex-direction: column; height: 100dvh; }
+
+/* ---- masthead ---------------------------------------------------------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ground);
+  flex-wrap: wrap;
+  z-index: 4;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand svg { height: 26px; width: auto; color: var(--accent-text); display: block; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-title {
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.brand-sub {
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.stats { display: flex; gap: 26px; margin: 0; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat dt {
+  font-size: 9.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.stat dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-accent dd { color: var(--accent-text); }
+.stat-accent dt { color: var(--accent-text); opacity: .8; }
+
+/* ---- stage ------------------------------------------------------------- */
+
+.stage { position: relative; flex: 1; min-height: 0; background: var(--stage); overflow: hidden; }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#field.dragging { cursor: grabbing; }
+
+.hud {
+  position: absolute;
+  top: 16px; left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+  z-index: 2;
+}
+
+.searchwrap { position: relative; display: flex; }
+.search {
+  width: 100%;
+  font: 400 12.5px var(--mono);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 9px 34px 9px 15px;
+  backdrop-filter: blur(12px);
+}
+.search::placeholder { color: var(--ink-faint); }
+.search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search:focus { outline: none; border-color: var(--accent); }
+.search-key {
+  position: absolute;
+  right: 6px; top: 50%;
+  transform: translateY(-50%);
+  min-width: 22px; height: 22px;
+  display: grid; place-items: center;
+  font: 400 10px var(--mono);
+  color: var(--ink-faint);
+  background: none; border: 0; border-radius: 50%;
+  pointer-events: none;
+}
+.searchwrap.filled .search-key {
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+.searchwrap.filled .search-key:hover { color: var(--ink); background: var(--surface-2); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 400 10.5px var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px 5px 8px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: color .18s, border-color .18s, opacity .18s;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--line-strong); }
+.chip[aria-pressed="false"] { opacity: .42; }
+.chip:hover { border-color: var(--accent); }
+
+.chip-entry .dot { background: var(--cat-entry); }
+.chip-core .dot { background: var(--cat-core); }
+.chip-screens .dot { background: var(--cat-screens); }
+.chip-components .dot { background: var(--cat-components); }
+.chip-map .dot { background: var(--cat-map); }
+.chip-models .dot { background: var(--cat-models); }
+.chip-framework .dot { background: transparent; border: 1.5px dashed var(--cat-framework); }
+
+.tools { position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; z-index: 2; }
+.tool {
+  font: 400 10.5px var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: color .18s, border-color .18s;
+}
+.tool:hover { color: var(--ink); border-color: var(--accent); }
+
+.legend-hint {
+  position: absolute;
+  left: 18px;
+  bottom: 76px;
+  font-size: 10.5px;
+  letter-spacing: .07em;
+  color: var(--ink-faint);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- inspector --------------------------------------------------------- */
+
+.inspector {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 330px;
+  max-height: calc(100% - 108px);
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  z-index: 3;
+  overflow: hidden;
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  transition: transform .38s cubic-bezier(.22, 1, .3, 1), opacity .24s;
+}
+.inspector.open { transform: none; opacity: 1; }
+
+.insp-head { padding: 15px 16px 13px; border-bottom: 1px solid var(--line); }
+.insp-kicker {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-dim);
+}
+.insp-kicker .dot { width: 8px; height: 8px; border-radius: 50%; }
+.insp-name {
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1.15;
+  margin: 7px 0 3px;
+  word-break: break-word;
+}
+.insp-path { font-size: 10.5px; color: var(--ink-faint); word-break: break-all; }
+.insp-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 24px; height: 24px;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: none; color: var(--ink-dim);
+  font: 400 12px var(--mono); line-height: 1; cursor: pointer;
+}
+.insp-close:hover { color: var(--ink); border-color: var(--accent); }
+
+.insp-body { padding: 14px 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+.insp-blurb { font-size: 12.5px; color: var(--ink); margin: 0; }
+
+.insp-metrics { display: flex; gap: 18px; }
+.insp-metrics div { display: flex; flex-direction: column; }
+.insp-metrics span:first-child {
+  font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim);
+}
+.insp-metrics span:last-child {
+  font-family: var(--display); font-size: 17px; font-variant-numeric: tabular-nums;
+}
+
+.insp-sec-title {
+  font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-dim); margin: 0 0 7px;
+}
+.taglist { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 10.5px; padding: 3px 8px; border-radius: 5px;
+  background: var(--surface-2); color: var(--ink-dim); border: 1px solid transparent;
+}
+.tag em { font-style: normal; color: var(--ink-faint); }
+
+.linklist { display: flex; flex-direction: column; gap: 2px; }
+.linkrow {
+  display: flex; align-items: center; gap: 9px;
+  background: none; border: 0; border-radius: 6px;
+  padding: 5px 7px; margin: 0 -7px;
+  font: 400 11.5px var(--mono); color: var(--ink); text-align: left; cursor: pointer;
+  transition: background .15s;
+}
+.linkrow:hover { background: var(--surface-2); }
+.linkrow .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.linkrow .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linkrow .w {
+  font-size: 10px; color: var(--ink-faint); font-variant-numeric: tabular-nums; flex: none;
+}
+
+/* ---- bottom sheet ------------------------------------------------------ */
+/* The app is map-first: content slides up over the map from a bottom sheet.
+   The atlas is graph-first and does exactly the same thing. */
+
+.sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 78%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+  border-radius: 22px 22px 0 0;
+  box-shadow: var(--shadow);
+  transform: translateY(calc(100% - 54px));
+  transition: transform .5s cubic-bezier(.22, 1, .3, 1);
+  z-index: 5;
+}
+.sheet.open { transform: none; }
+.sheet.dragging { transition: none; }
+
+.handle {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  height: 54px; flex: none;
+  background: none; border: 0; width: 100%;
+  color: var(--ink-dim);
+  font: 400 10.5px var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer; touch-action: none;
+}
+.handle:hover { color: var(--ink); }
+.handle svg { width: 16px; height: 9px; transition: transform .4s cubic-bezier(.22, 1, .3, 1); }
+.sheet.open .handle svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .handle svg, .inspector { transition: none; }
+}
+
+/* Tabs, the same sliding pill the app's own MenuBar uses. */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  flex: none;
+  padding: 2px 30px 14px;
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 17px;
+  font: 400 10.5px var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: color .22s;
+}
+.tab[aria-selected="true"] { color: var(--accent-ink); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"]:hover { color: var(--accent-ink); }
+.tab-pill {
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: transform .38s cubic-bezier(.22, 1, .3, 1), width .38s cubic-bezier(.22, 1, .3, 1);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .tab-pill { transition: none; } }
+
+.sheet-body { overflow-y: auto; padding: 0 30px 56px; }
+.panel[hidden] { display: none; }
+.dossier { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+
+.lede { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.lede h2 {
+  font-family: var(--display); font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.05; margin: 0 0 14px; text-wrap: balance;
+}
+.lede p { margin: 0 0 12px; max-width: 60ch; color: var(--ink); }
+.lede p:last-child { margin-bottom: 0; }
+.lede strong { color: var(--accent-text); font-weight: 400; }
+
+.eyebrow {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink-dim); margin: 0 0 12px;
+}
+
+.block h3 {
+  font-family: var(--display); font-size: 19px; margin: 0 0 4px; letter-spacing: .01em;
+}
+.block > p { margin: 0 0 16px; color: var(--ink-dim); font-size: 12.5px; max-width: 62ch; }
+
+/* the app's four-layer screen, as the design spec describes it */
+.cake { display: flex; flex-direction: column-reverse; gap: 4px; }
+.cake-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 11px 16px; border-radius: 9px;
+  background: var(--surface-2); border-left: 3px solid var(--line-strong);
+}
+.cake-row .n {
+  font-family: var(--display); font-size: 13px; color: var(--ink-faint); width: 16px; flex: none;
+}
+.cake-row .what { font-size: 12.5px; flex: none; width: 150px; }
+.cake-row .note { font-size: 11.5px; color: var(--ink-dim); }
+.cake-row.base { background: var(--accent); border-left-color: var(--accent); }
+.cake-row.base .what, .cake-row.base .note, .cake-row.base .n { color: var(--accent-ink); }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 34px; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 340px; }
+th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+th {
+  font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ink-dim); font-weight: 400;
+}
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+tfoot td { border-bottom: 0; color: var(--accent-text); }
+
+.keys { display: flex; flex-direction: column; gap: 9px; }
+.key { display: flex; gap: 12px; align-items: baseline; font-size: 12.5px; }
+.key b {
+  font-weight: 400; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-dim); flex: none; width: 108px;
+}
+
+.colophon {
+  border-top: 1px solid var(--line); padding-top: 18px;
+  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  font-size: 11px; color: var(--ink-faint);
+}
+
+/* ---- history ----------------------------------------------------------- */
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.milestone {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px 16px 15px;
+}
+.milestone dt {
+  font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ink-dim); margin-bottom: 4px;
+}
+.milestone dd {
+  margin: 0; font-family: var(--display); font-size: 27px; line-height: 1;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.milestone .sub { display: block; font: 400 11px var(--mono); color: var(--ink-dim); margin-top: 5px; }
+.milestone.lead { background: var(--accent); border-color: var(--accent); }
+.milestone.lead dt, .milestone.lead dd, .milestone.lead .sub { color: var(--accent-ink); }
+.milestone.lead dt { opacity: .75; }
+
+.chart { display: flex; flex-direction: column; gap: 12px; }
+.readout {
+  display: flex; align-items: baseline; gap: 12px; min-height: 30px; margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.readout b { font: 400 22px var(--display); color: var(--accent); }
+.readout span { font-size: 12px; color: var(--ink-dim); }
+
+.plot { display: flex; align-items: flex-end; gap: 2px; height: 190px; }
+.col {
+  flex: 1 1 0; min-width: 0; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: none; border: 0; padding: 0; cursor: default;
+}
+.col i {
+  display: block; width: 100%;
+  height: var(--h);
+  min-height: 2px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  transition: opacity .16s;
+}
+.col[data-empty="true"] i { background: var(--surface-2); border-radius: 2px; }
+.plot:hover .col i { opacity: .45; }
+.plot .col:hover i, .plot .col:focus-visible i { opacity: 1; }
+.plot-gap {
+  flex: 0 0 62px;
+  align-self: stretch;
+  display: grid; place-items: center;
+  font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-faint); text-align: center; line-height: 1.3;
+  border-left: 1px dashed var(--line-strong);
+  border-right: 1px dashed var(--line-strong);
+}
+.axis {
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-top: 8px;
+  font-size: 10.5px; color: var(--ink-dim);
+}
+
+.timeline { display: flex; flex-direction: column; }
+.tl-day {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.tl-day:first-child { border-top: 0; }
+.tl-date {
+  font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-dim); padding-top: 3px;
+}
+.tl-date b { display: block; font: 400 17px var(--display); color: var(--ink); letter-spacing: 0; }
+.tl-items { display: flex; flex-direction: column; gap: 11px; }
+.tl-item { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; align-items: baseline; }
+.tl-ver {
+  font-size: 11px; color: var(--accent); letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.tl-title { font-size: 13px; color: var(--ink); }
+.tl-note { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+
+@media (max-width: 900px) {
+  .lede { grid-template-columns: 1fr; gap: 26px; }
+  .inspector { width: auto; left: 12px; right: 12px; top: auto; bottom: 70px; max-height: 56%; }
+  .hud { max-width: calc(100% - 32px); }
+  .legend-hint { display: none; }
+  .sheet { height: 88%; }
+  .sheet-body { padding-inline: 18px; }
+  .cake-row { flex-wrap: wrap; gap: 6px 14px; }
+  .cake-row .what { width: auto; }
+  .tabs { padding-inline: 18px; }
+  .tl-day { grid-template-columns: 1fr; gap: 10px; }
+  .tl-date b { display: inline; margin-left: 8px; }
+  .plot { height: 150px; }
+  .plot-gap { flex-basis: 40px; }
+}
+@media (max-width: 620px) {
+  .masthead { gap: 10px 16px; padding: 11px 14px; }
+  .brand svg { height: 19px; }
+  .brand-title { font-size: 13px; }
+  .brand-sub { display: none; }
+  .stats { gap: 6px 15px; }
+  .stat dt { font-size: 8.5px; letter-spacing: .1em; }
+  .stat dd { font-size: 15px; }
+  .hud { left: 12px; right: 12px; top: 12px; max-width: none; gap: 8px; }
+  .tools { top: auto; bottom: 66px; right: 12px; }
+  .tool { padding: 6px 11px; }
+  /* the chips scroll sideways rather than eating half the screen */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    margin-right: -12px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <!--__LOGO__-->
+      <div class="brand-text">
+        <span class="brand-title">Atlas</span>
+        <span class="brand-sub">Codebase map</span>
+      </div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </header>
+
+  <div class="stage">
+    <canvas id="field"></canvas>
+
+    <div class="hud">
+      <div class="searchwrap">
+        <input id="search" class="search" type="search" placeholder="Find a file or a type" aria-label="Find a file or a type" autocomplete="off">
+        <button class="search-key" id="search-clear" type="button" tabindex="-1" aria-label="Clear search">/</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="tools">
+      <button class="tool" id="fit" type="button">Fit</button>
+      <button class="tool" id="shake" type="button">Reheat</button>
+    </div>
+
+    <p class="legend-hint">Drag a node to pull the graph &middot; scroll to zoom &middot; click for detail</p>
+
+    <aside class="inspector" id="inspector" aria-live="polite">
+      <div class="insp-head">
+        <div class="insp-kicker"><span class="dot" id="insp-dot"></span><span id="insp-layer"></span></div>
+        <h2 class="insp-name" id="insp-name"></h2>
+        <div class="insp-path" id="insp-path"></div>
+        <button class="insp-close" id="insp-close" type="button" aria-label="Close detail">&#215;</button>
+      </div>
+      <div class="insp-body" id="insp-body"></div>
+    </aside>
+
+    <section class="sheet" id="sheet">
+      <button class="handle" id="handle" type="button" aria-expanded="false" aria-controls="sheet-body">
+        <svg viewBox="0 0 16 9" fill="none" aria-hidden="true">
+          <path d="M1 8L8 1.5L15 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="handle-label">What you are looking at</span>
+      </button>
+
+      <div class="tabs" role="tablist" aria-label="Sheet sections">
+        <span class="tab-pill" id="tab-pill" aria-hidden="true"></span>
+        <button class="tab" type="button" role="tab" id="tab-overview"
+                aria-selected="true" aria-controls="panel-overview">Overview</button>
+        <button class="tab" type="button" role="tab" id="tab-history"
+                aria-selected="false" aria-controls="panel-history">History</button>
+      </div>
+
+      <div class="sheet-body" id="sheet-body">
+        <div class="dossier panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+
+          <section class="lede">
+            <div>
+              <p class="eyebrow">A native iOS bouldering app for Switzerland</p>
+              <h2>Every boulder in the country, and not one server to run.</h2>
+              <p>BitLost puts outdoor boulder locations on official swisstopo maps. You browse
+                and search climbs by area, bookmark favourites, and keep a logbook of your
+                ascents. There are <strong>no accounts, no backend and no tracking</strong> &mdash;
+                the whole dataset ships inside the app, and everything you create stays on
+                your phone.</p>
+              <p>It is <strong>one screen</strong>. The map is never hidden; everything else
+                slides up over it. There are no navigation stacks and no page transitions.
+                This atlas is built the same way, on purpose.</p>
+            </div>
+            <div class="block">
+              <p class="eyebrow">The screen, in layers</p>
+              <div class="cake">
+                <div class="cake-row base"><span class="n">0</span><span class="what">Chartreuse ground</span><span class="note">peeks around the map card</span></div>
+                <div class="cake-row"><span class="n">1</span><span class="what">Map</span><span class="note">swisstopo tiles, always present</span></div>
+                <div class="cake-row"><span class="n">2</span><span class="what">Bottom sheet</span><span class="note">menu bar plus tab content</span></div>
+                <div class="cake-row"><span class="n">3</span><span class="what">Selection bar</span><span class="note">when a climb is picked</span></div>
+                <div class="cake-row"><span class="n">4</span><span class="what">Search bar</span><span class="note">floats at the top of the map</span></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid2">
+            <section class="block">
+              <h3>The stack</h3>
+              <p>Pure Apple frameworks. The dashed ring in the graph is the complete list of
+                things BitLost depends on.</p>
+              <div class="tablewrap">
+                <table>
+                  <tbody>
+                    <tr><th>Language</th><td>Swift 5.9+, SwiftUI, iOS 17+</td></tr>
+                    <tr><th>Persistence</th><td>SwiftData, on device only</td></tr>
+                    <tr><th>Map</th><td>MapKit MKMapView + custom MKTileOverlay</td></tr>
+                    <tr><th>Tiles</th><td>swisstopo WMTS, EPSG:3857</td></tr>
+                    <tr><th>Packages</th><td>None. No SPM, no CocoaPods.</td></tr>
+                    <tr><th>Backend</th><td>None.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="block">
+              <h3>What ships inside the binary</h3>
+              <p>Six areas, every block position GPS-surveyed in the field.</p>
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr><th>Area</th><th>Region</th><th class="num">Climbs</th><th class="num">Blocks</th></tr>
+                  </thead>
+                  <tbody id="areas"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <section class="block">
+            <h3>How to read the atlas</h3>
+            <p>Nothing above is hand-drawn. The build script parses every Swift file, records
+              which types each one declares, then counts where those types are referenced
+              somewhere else &mdash; comments and string literals stripped out first.</p>
+            <div class="grid2">
+              <div class="keys">
+                <div class="key"><b>A dot</b><span>One Swift file. Its size is how many lines it holds.</span></div>
+                <div class="key"><b>A line</b><span>File A names a type that file B declares. Thicker means it is named more often.</span></div>
+                <div class="key"><b>Colour</b><span>Which part of the app the file belongs to.</span></div>
+                <div class="key"><b>Dashed ring</b><span>An Apple framework, sitting outside the codebase.</span></div>
+              </div>
+              <div class="keys">
+                <div class="key"><b>Drag a node</b><span>The rest of the graph follows. Release and it settles again.</span></div>
+                <div class="key"><b>Click a node</b><span>Everything else dims, and the panel lists what it uses and what uses it.</span></div>
+                <div class="key"><b>Scroll / Fit</b><span>Zoom the field, or frame everything again.</span></div>
+                <div class="key"><b>Keys</b><span>Press / to search, F to fit, Escape to clear.</span></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="colophon">
+            <span id="colophon-left"></span>
+            <span>A Racconnsthaus production &mdash; no raccoons were harmed.</span>
+          </div>
+
+        </div>
+
+        <div class="dossier panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+
+          <section class="lede">
+            <div>
+              <p class="eyebrow" id="history-window"></p>
+              <h2 id="history-headline"></h2>
+              <p>Every version below is a real commit, read out of the repository at build
+                time. It went from an empty project to six areas, a logbook, a compass
+                wayfinder and a TestFlight build in two weeks.</p>
+              <p>The busiest day put <strong id="history-peak"></strong> commits in. The
+                slowest part was not the code &mdash; it was walking the crags to GPS every
+                boulder by hand.</p>
+            </div>
+            <dl class="milestones" id="milestones"></dl>
+          </section>
+
+          <section class="block chart">
+            <h3>Commits per day</h3>
+            <p>Hover a column for the day.</p>
+            <div class="plot" id="plot"></div>
+            <div class="axis" id="axis"></div>
+            <div class="readout" id="readout"></div>
+          </section>
+
+          <section class="block">
+            <h3>Every version</h3>
+            <p>Grouped by the day it shipped.</p>
+            <div class="timeline" id="timeline"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* A seeded generator, so the graph settles into the same shape on every load.
+   Nobody wants to rehearse a presentation against a layout that moves. */
+const rand = (() => {
+  let seed = 0x9e3779b9;
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+})();
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ---- palette ------------------------------------------------------------ */
+
+const LAYER_ORDER = ["entry", "core", "screens", "components", "map", "models", "framework"];
+let palette = {};
+function readPalette() {
+  palette = { ground: css("--stage"), ink: css("--ink"), inkDim: css("--ink-dim"),
+              inkFaint: css("--ink-faint"), accent: css("--accent") };
+  for (const key of LAYER_ORDER) palette[key] = css("--cat-" + key);
+}
+readPalette();
+
+/* ---- model -------------------------------------------------------------- */
+
+const byId = new Map();
+const nodes = DATA.graph.nodes.map((raw, i) => {
+  const isFw = raw.layer === "framework";
+  const node = {
+    ...raw,
+    r: isFw ? 10 : 7 + Math.sqrt(raw.loc) * 0.86,
+    isFw,
+    x: 0, y: 0, vx: 0, vy: 0,
+    index: i, deg: 0, pinned: false,
+  };
+  byId.set(node.id, node);
+  return node;
+});
+
+const edges = [];
+for (const raw of DATA.graph.edges) {
+  const source = byId.get(raw.source), target = byId.get(raw.target);
+  if (!source || !target) continue;
+  const edge = { source, target, weight: raw.weight, framework: !!raw.framework };
+  edges.push(edge);
+  source.deg++; target.deg++;
+}
+
+// Neighbour index, so focus mode and the inspector are instant.
+const neighbours = new Map(nodes.map((n) => [n.id, new Set([n.id])]));
+const uses = new Map(nodes.map((n) => [n.id, []]));
+const usedBy = new Map(nodes.map((n) => [n.id, []]));
+for (const e of edges) {
+  neighbours.get(e.source.id).add(e.target.id);
+  neighbours.get(e.target.id).add(e.source.id);
+  uses.get(e.source.id).push(e);
+  usedBy.get(e.target.id).push(e);
+}
+for (const list of uses.values()) list.sort((a, b) => b.weight - a.weight);
+for (const list of usedBy.values()) list.sort((a, b) => b.weight - a.weight);
+
+for (const e of edges) {
+  // Heavier coupling pulls shorter; well-connected pairs get room to breathe.
+  const span = Math.sqrt(e.source.deg + e.target.deg);
+  e.ideal = e.framework ? 170
+    : Math.max(120, Math.min(340, 168 + span * 13 - 15 * Math.log2(1 + e.weight)));
+  e.k = (e.framework ? 0.0015 : 0.012 + 0.004 * Math.min(e.weight, 8)) /
+        Math.sqrt(Math.min(e.source.deg, e.target.deg));
+}
+
+/* ---- initial placement: clustered by layer, frameworks outside ---------- */
+
+const hidden = new Set();
+const anchors = new Map();
+LAYER_ORDER.forEach((layer, i) => {
+  const a = (i / (LAYER_ORDER.length - 1)) * Math.PI * 2;
+  anchors.set(layer, { x: Math.cos(a) * 240, y: Math.sin(a) * 190 });
+});
+nodes.forEach((n, i) => {
+  const a = anchors.get(n.layer);
+  const t = i * 2.399;
+  n.x = a.x + Math.cos(t) * 60 + (rand() - 0.5) * 20;
+  n.y = a.y + Math.sin(t) * 60 + (rand() - 0.5) * 20;
+});
+
+/* ---- simulation --------------------------------------------------------- */
+
+let alpha = 1;
+const alphaFloor = reduceMotion ? 0 : 0.03;
+const live = [];
+
+// The graph spreads along the long axis of whatever screen it lands on, so a
+// phone gets a tall arrangement and a projector a wide one.
+const spread = { x: 1.45, y: 0.86, ringX: 1.34, ringY: 0.8 };
+let portrait = false;
+function setSpread(isPortrait) {
+  portrait = isPortrait;
+  spread.x = isPortrait ? 0.86 : 1.45;
+  spread.y = isPortrait ? 1.45 : 0.86;
+  spread.ringX = isPortrait ? 0.82 : 1.34;
+  spread.ringY = isPortrait ? 1.3 : 0.8;
+}
+
+function tick() {
+  const k = 0.35 + 0.65 * alpha;
+
+  live.length = 0;
+  for (const n of nodes) if (!hidden.has(n.layer)) live.push(n);
+
+  // Repulsion, plus a hard separation pass so two dots can never overlap.
+  // 38 nodes: the naive O(n^2) sweep is cheaper than building a quadtree.
+  for (let i = 0; i < live.length; i++) {
+    const a = live[i];
+    for (let j = i + 1; j < live.length; j++) {
+      const b = live[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let d2 = dx * dx + dy * dy;
+      if (d2 < 0.01) {
+        dx = rand() - 0.5; dy = rand() - 0.5;
+        d2 = dx * dx + dy * dy + 0.01;
+      }
+      const d = Math.sqrt(d2);
+      const ux = dx / d, uy = dy / d;
+      const f = 520 * (a.r + b.r) / Math.max(d2, 400);
+      const fx = ux * f * spread.x, fy = uy * f * spread.y;
+      a.vx -= fx; a.vy -= fy;
+      b.vx += fx; b.vy += fy;
+
+      const min = a.r + b.r + 38;
+      if (d < min) {
+        const push = (min - d) / 2;
+        if (!a.pinned) { a.x -= ux * push; a.y -= uy * push; }
+        if (!b.pinned) { b.x += ux * push; b.y += uy * push; }
+      }
+    }
+  }
+
+  // springs
+  for (const e of edges) {
+    const { source: a, target: b } = e;
+    if (hidden.has(a.layer) || hidden.has(b.layer)) continue;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const f = (d - e.ideal) * e.k;
+    a.vx += (dx / d) * f; a.vy += (dy / d) * f;
+    b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
+  }
+
+  // layer cohesion, so the shape of the app is legible at a glance
+  const centroids = new Map();
+  let codeR = 0;
+  for (const n of live) {
+    if (n.isFw) continue;
+    codeR = Math.max(codeR, Math.hypot(n.x, n.y) + n.r);
+    const c = centroids.get(n.layer) || { x: 0, y: 0, n: 0 };
+    c.x += n.x; c.y += n.y; c.n++;
+    centroids.set(n.layer, c);
+  }
+  for (const c of centroids.values()) { c.x /= c.n; c.y /= c.n; }
+  const ring = Math.max(300, codeR + 95);
+
+  for (const n of live) {
+    if (n.isFw) {
+      // A framework orbits outside the code, on an evenly spaced slot placed
+      // near the files that import it: MapKit ends up beside the map cluster.
+      const angle = n.slot != null ? n.slot : bearing(n);
+      n.vx += (Math.cos(angle) * ring * spread.ringX - n.x) * 0.024;
+      n.vy += (Math.sin(angle) * ring * spread.ringY - n.y) * 0.024;
+    } else {
+      const c = centroids.get(n.layer);
+      if (c) { n.vx += (c.x - n.x) * 0.006; n.vy += (c.y - n.y) * 0.006; }
+    }
+    if (n.pinned) { n.vx = 0; n.vy = 0; continue; }
+    n.vx *= 0.82; n.vy *= 0.82;
+    n.x += n.vx * k; n.y += n.vy * k;
+  }
+
+  // Recentre on the code rather than adding a gravity term, so the cluster
+  // never drifts off screen and the framework ring stays concentric with it.
+  if (!dragging && !panning) {
+    let cx = 0, cy = 0, count = 0;
+    for (const n of live) if (!n.isFw) { cx += n.x; cy += n.y; count++; }
+    if (count) {
+      cx /= count; cy /= count;
+      for (const n of nodes) { n.x -= cx; n.y -= cy; }
+    }
+  }
+
+  if (alpha > alphaFloor) alpha = Math.max(alphaFloor, alpha - 0.006);
+}
+
+function reheat(to = 0.75) { alpha = Math.max(alpha, to); }
+
+/** Mean compass bearing of the files that import a framework. */
+function bearing(node) {
+  let sx = 0, sy = 0;
+  for (const e of usedBy.get(node.id)) {
+    if (hidden.has(e.source.layer)) continue;
+    const d = Math.hypot(e.source.x, e.source.y) || 1;
+    sx += e.source.x / d; sy += e.source.y / d;
+  }
+  return (sx || sy) ? Math.atan2(sy, sx) : Math.atan2(node.y, node.x);
+}
+
+/** Space the frameworks evenly, in the order their importers suggest, so the
+ *  orbit reads as a deliberate boundary instead of a scatter. */
+function assignFrameworkSlots() {
+  const fws = nodes.filter((n) => n.isFw);
+  for (const n of fws) n.bearing = bearing(n);
+  fws.sort((a, b) => a.bearing - b.bearing);
+  const step = (Math.PI * 2) / fws.length;
+  let ox = 0, oy = 0;
+  fws.forEach((n, i) => { ox += Math.cos(n.bearing - i * step); oy += Math.sin(n.bearing - i * step); });
+  const offset = Math.atan2(oy, ox);
+  fws.forEach((n, i) => { n.slot = offset + i * step; });
+}
+
+/* ---- view --------------------------------------------------------------- */
+
+const canvas = document.getElementById("field");
+const ctx = canvas.getContext("2d");
+const view = { x: 0, y: 0, k: 1 };
+let width = 0, height = 0, dpr = 1;
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = rect.width; height = rect.height;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+}
+
+function toScreen(n) {
+  return { x: (n.x + view.x) * view.k + width / 2, y: (n.y + view.y) * view.k + height / 2 };
+}
+function toWorld(px, py) {
+  return { x: (px - width / 2) / view.k - view.x, y: (py - height / 2) / view.k - view.y };
+}
+
+function fit(animate = true) {
+  const visible = nodes.filter((n) => !hidden.has(n.layer));
+  if (!visible.length) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of visible) {
+    minX = Math.min(minX, n.x - n.r); maxX = Math.max(maxX, n.x + n.r);
+    minY = Math.min(minY, n.y - n.r); maxY = Math.max(maxY, n.y + n.r);
+  }
+  const pad = 76, padBottom = pad + 54; // the sheet handle sits along the base
+  // on a phone the search and chips span the full width, so keep clear of them
+  const padTop = pad + (width < 900 ? document.querySelector(".hud").offsetHeight : 0);
+  const availW = width - pad * 2, availH = height - padTop - padBottom;
+  const k = Math.max(0.22, Math.min(availW / (maxX - minX), availH / (maxY - minY), 1.5));
+  const target = {
+    k,
+    x: (pad + availW / 2 - width / 2) / k - (minX + maxX) / 2,
+    y: (padTop + availH / 2 - height / 2) / k - (minY + maxY) / 2,
+  };
+  if (!animate || reduceMotion) { Object.assign(view, target); return; }
+  const from = { ...view }, t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / 520);
+    const e = 1 - Math.pow(1 - p, 3);
+    view.k = from.k + (target.k - from.k) * e;
+    view.x = from.x + (target.x - from.x) * e;
+    view.y = from.y + (target.y - from.y) * e;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---- selection & search ------------------------------------------------- */
+
+let selected = null, hovered = null, query = "";
+let matches = null; // Set of ids, or null when there is no query
+
+function focusNode() { return selected || hovered || null; }
+
+function focusSet() {
+  const node = focusNode();
+  return node ? neighbours.get(node.id) : null;
+}
+
+function isDim(node) {
+  if (matches && !matches.has(node.id)) return true;
+  const set = focusSet();
+  return set ? !set.has(node.id) : false;
+}
+
+/* ---- rendering ---------------------------------------------------------- */
+
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const set = focusSet();
+  const focus = focusNode();
+
+  // edges
+  for (const e of edges) {
+    const { source: a, target: b } = e;
+    if (hidden.has(a.layer) || hidden.has(b.layer)) continue;
+    const lit = focus ? (a === focus || b === focus) : false;
+    const near = set ? (set.has(a.id) && set.has(b.id)) : false;
+    const dim = (set && !near) || (matches && !(matches.has(a.id) && matches.has(b.id)));
+
+    const p = toScreen(a), q = toScreen(b);
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+    const nx = -(q.y - p.y), ny = q.x - p.x;
+    const len = Math.hypot(nx, ny) || 1;
+    const bow = Math.min(26, len * 0.08);
+    const cx = mx + (nx / len) * bow, cy = my + (ny / len) * bow;
+
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.quadraticCurveTo(cx, cy, q.x, q.y);
+    ctx.lineWidth = lit ? Math.min(3.6, 1.1 + Math.log2(1 + e.weight) * 0.66)
+                        : Math.min(2.2, 0.7 + Math.log2(1 + e.weight) * 0.45);
+    ctx.strokeStyle = lit ? palette.accent : e.framework ? palette.inkFaint : palette.inkDim;
+    ctx.globalAlpha = lit ? 0.92 : dim ? 0.07 : e.framework ? 0.16 : near ? 0.5 : 0.38;
+    if (e.framework) ctx.setLineDash([2, 5]); else ctx.setLineDash([]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // direction is only worth the ink when the eye is already on it
+    if (lit && !e.framework) {
+      const t = 0.62;
+      const bx = (1 - t) ** 2 * p.x + 2 * (1 - t) * t * cx + t * t * q.x;
+      const by = (1 - t) ** 2 * p.y + 2 * (1 - t) * t * cy + t * t * q.y;
+      const ang = Math.atan2(q.y - cy, q.x - cx);
+      ctx.globalAlpha = 0.95;
+      ctx.fillStyle = palette.accent;
+      ctx.beginPath();
+      ctx.moveTo(bx + Math.cos(ang) * 6, by + Math.sin(ang) * 6);
+      ctx.lineTo(bx + Math.cos(ang + 2.5) * 6, by + Math.sin(ang + 2.5) * 6);
+      ctx.lineTo(bx + Math.cos(ang - 2.5) * 6, by + Math.sin(ang - 2.5) * 6);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // nodes
+  const labels = [];
+  for (const n of nodes) {
+    if (hidden.has(n.layer)) continue;
+    const p = toScreen(n);
+    const r = n.r * Math.max(view.k, 0.55);
+    const dim = isDim(n);
+    const isSel = selected === n, isHov = hovered === n;
+    if (p.x < -80 || p.x > width + 80 || p.y < -80 || p.y > height + 80) continue;
+
+    ctx.globalAlpha = dim ? 0.16 : 1;
+
+    if (isSel || isHov) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r + (isSel ? 11 : 7), 0, Math.PI * 2);
+      ctx.fillStyle = palette.accent;
+      ctx.globalAlpha = isSel ? 0.2 : 0.11;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    if (n.isFw) {
+      ctx.fillStyle = palette.ground;
+      ctx.fill();
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = isSel ? palette.accent : palette[n.layer];
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else {
+      ctx.fillStyle = palette[n.layer];
+      ctx.fill();
+      if (isSel) {
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = palette.accent;
+        ctx.stroke();
+      }
+    }
+
+    if (!dim || matches) labels.push({ n, p, r, dim, strong: isSel || isHov });
+    ctx.globalAlpha = 1;
+  }
+
+  // Labels last, in screen space so they stay readable at any zoom, and
+  // greedily placed: the important ones win, crowded small ones drop out
+  // rather than turning the middle of the graph into soup.
+  labels.sort((a, b) => (Number(b.strong) - Number(a.strong)) || (b.n.r - a.n.r));
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  const taken = [];
+  for (const { p, r } of labels) taken.push({ x: p.x - r, y: p.y - r, w: r * 2, h: r * 2 });
+  for (const label of labels) {
+    const { n, p, r, dim, strong } = label;
+    ctx.font = (strong ? "700 " : "400 ") + "12px " + css("--mono");
+    const w = ctx.measureText(n.name).width + 8;
+    const h = 16;
+
+    // below, then above, then to either side: in a dense cluster the fourth
+    // try is usually the one that lands
+    const spots = [
+      { x: p.x - w / 2, y: p.y + r + 4 },
+      { x: p.x - w / 2, y: p.y - r - h - 4 },
+      { x: p.x + r + 6, y: p.y - h / 2 },
+      { x: p.x - r - 6 - w, y: p.y - h / 2 },
+    ];
+    let box = null;
+    for (const spot of spots) {
+      const candidate = { x: Math.max(6, Math.min(width - w - 6, spot.x)), y: spot.y, w, h };
+      const clash = taken.some((o) =>
+        candidate.x < o.x + o.w && candidate.x + candidate.w > o.x &&
+        candidate.y < o.y + o.h && candidate.y + candidate.h > o.y);
+      if (!clash) { box = candidate; break; }
+    }
+    if (!box) {
+      if (!strong) continue;
+      box = { x: Math.max(6, Math.min(width - w - 6, spots[0].x)), y: spots[0].y, w, h };
+    }
+    taken.push(box);
+
+    ctx.globalAlpha = dim ? 0.22 : 0.9;
+    ctx.fillStyle = palette.ground;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.globalAlpha = dim ? 0.32 : 1;
+    ctx.fillStyle = strong ? palette.accent : n.isFw ? palette.inkDim : palette.ink;
+    ctx.fillText(n.name, box.x + w / 2, box.y + 2);
+    ctx.globalAlpha = 1;
+  }
+}
+
+let frame;
+function loop() {
+  if (alpha > 0 || dragging) tick();
+  draw();
+  frame = requestAnimationFrame(loop);
+}
+
+/* ---- interaction -------------------------------------------------------- */
+
+let dragging = null, panning = null, moved = false;
+
+function nodeAt(px, py) {
+  let best = null, bestD = Infinity;
+  for (const n of nodes) {
+    if (hidden.has(n.layer)) continue;
+    const p = toScreen(n);
+    const d = Math.hypot(p.x - px, p.y - py);
+    const r = Math.max(n.r * view.k, 9) + 6;
+    if (d < r && d < bestD) { best = n; bestD = d; }
+  }
+  return best;
+}
+
+function localPoint(ev) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+}
+
+canvas.addEventListener("pointerdown", (ev) => {
+  const p = localPoint(ev);
+  const hit = nodeAt(p.x, p.y);
+  moved = false;
+  canvas.setPointerCapture(ev.pointerId);
+  if (hit) {
+    dragging = hit;
+    hit.pinned = true;
+    canvas.classList.add("dragging");
+    reheat(0.55);
+  } else {
+    panning = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y };
+    canvas.classList.add("dragging");
+  }
+});
+
+canvas.addEventListener("pointermove", (ev) => {
+  const p = localPoint(ev);
+  if (dragging) {
+    const w = toWorld(p.x, p.y);
+    dragging.x = w.x; dragging.y = w.y;
+    dragging.vx = 0; dragging.vy = 0;
+    moved = true;
+    reheat(0.5);
+    return;
+  }
+  if (panning) {
+    view.x = panning.vx + (ev.clientX - panning.x) / view.k;
+    view.y = panning.vy + (ev.clientY - panning.y) / view.k;
+    moved = true;
+    return;
+  }
+  const hit = nodeAt(p.x, p.y);
+  if (hit !== hovered) {
+    hovered = hit;
+    canvas.style.cursor = hit ? "pointer" : "grab";
+  }
+});
+
+function endPointer(ev) {
+  if (dragging) {
+    dragging.pinned = false;
+    if (!moved) select(dragging);
+    dragging = null;
+  } else if (panning) {
+    if (!moved) select(null);
+    panning = null;
+  }
+  canvas.classList.remove("dragging");
+  if (ev && canvas.hasPointerCapture?.(ev.pointerId)) canvas.releasePointerCapture(ev.pointerId);
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+canvas.addEventListener("pointerleave", () => { hovered = null; });
+
+canvas.addEventListener("wheel", (ev) => {
+  ev.preventDefault();
+  const p = localPoint(ev);
+  const before = toWorld(p.x, p.y);
+  const scale = Math.exp(-ev.deltaY * 0.0016);
+  view.k = Math.min(3.2, Math.max(0.18, view.k * scale));
+  const after = toWorld(p.x, p.y);
+  view.x += after.x - before.x;
+  view.y += after.y - before.y;
+}, { passive: false });
+
+/* ---- inspector ---------------------------------------------------------- */
+
+const inspector = document.getElementById("inspector");
+const inspBody = document.getElementById("insp-body");
+
+function esc(text) {
+  return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function linkList(list, direction) {
+  if (!list.length) return "";
+  const rows = list.map((e) => {
+    const other = direction === "out" ? e.target : e.source;
+    return `<button class="linkrow" data-goto="${esc(other.id)}">
+      <span class="dot" style="background:var(--cat-${other.layer})"></span>
+      <span class="lbl">${esc(other.name)}</span>
+      <span class="w">${e.weight}${e.weight === 1 ? " ref" : " refs"}</span>
+    </button>`;
+  }).join("");
+  const title = direction === "out" ? "Uses" : "Used by";
+  return `<div><p class="insp-sec-title">${title} &middot; ${list.length}</p><div class="linklist">${rows}</div></div>`;
+}
+
+function select(node) {
+  selected = node;
+  if (!node) { inspector.classList.remove("open"); return; }
+
+  document.getElementById("insp-dot").style.background =
+    node.isFw ? "transparent" : "var(--cat-" + node.layer + ")";
+  document.getElementById("insp-dot").style.border =
+    node.isFw ? "1.5px dashed var(--cat-framework)" : "0";
+  document.getElementById("insp-layer").textContent = DATA.layers[node.layer].label;
+  document.getElementById("insp-name").textContent = node.name;
+  document.getElementById("insp-path").textContent =
+    node.isFw ? "Apple framework" : "bitLost/bitLost/" + node.id;
+
+  const out = uses.get(node.id).filter((e) => !hidden.has(e.target.layer));
+  const inn = usedBy.get(node.id).filter((e) => !hidden.has(e.source.layer));
+
+  const parts = [];
+  if (node.blurb) parts.push(`<p class="insp-blurb">${esc(node.blurb)}</p>`);
+
+  if (!node.isFw) {
+    parts.push(`<div class="insp-metrics">
+      <div><span>Lines</span><span>${node.loc}</span></div>
+      <div><span>Types</span><span>${node.types.length}</span></div>
+      <div><span>Uses</span><span>${out.filter((e) => !e.framework).length}</span></div>
+      <div><span>Used by</span><span>${inn.length}</span></div>
+    </div>`);
+    if (node.types.length) {
+      parts.push(`<div><p class="insp-sec-title">Declares</p><div class="taglist">` +
+        node.types.map((t) => `<span class="tag">${esc(t.name)} <em>${t.kind}</em></span>`).join("") +
+        `</div></div>`);
+    }
+  } else {
+    const share = Math.round((inn.length / DATA.stats.files) * 100);
+    parts.push(`<div class="insp-metrics">
+      <div><span>Imported by</span><span>${inn.length}</span></div>
+      <div><span>Of the codebase</span><span>${share}%</span></div>
+    </div>`);
+  }
+
+  parts.push(linkList(out, "out"));
+  parts.push(linkList(inn, "in"));
+  inspBody.innerHTML = parts.join("");
+  inspector.classList.add("open");
+  inspBody.scrollTop = 0;
+}
+
+inspBody.addEventListener("click", (ev) => {
+  const button = ev.target.closest("[data-goto]");
+  if (!button) return;
+  const node = byId.get(button.dataset.goto);
+  if (node) { select(node); reheat(0.4); }
+});
+document.getElementById("insp-close").addEventListener("click", () => select(null));
+
+/* ---- chips, search, tools ----------------------------------------------- */
+
+const chips = document.getElementById("chips");
+for (const layer of LAYER_ORDER) {
+  const meta = DATA.layers[layer];
+  const count = nodes.filter((n) => n.layer === layer).length;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "chip chip-" + layer;
+  button.setAttribute("aria-pressed", "true");
+  button.title = meta.blurb;
+  button.innerHTML = `<span class="dot"></span>${esc(meta.label)} ${count}`;
+  button.addEventListener("click", () => {
+    const on = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!on));
+    if (on) hidden.add(layer); else hidden.delete(layer);
+    if (selected && hidden.has(selected.layer)) select(null);
+    reheat(0.6);
+  });
+  chips.appendChild(button);
+}
+
+const search = document.getElementById("search");
+const searchWrap = search.parentElement;
+const searchClear = document.getElementById("search-clear");
+
+function runSearch() {
+  query = search.value.trim().toLowerCase();
+  searchWrap.classList.toggle("filled", query.length > 0);
+  searchClear.textContent = query ? "\u00d7" : "/";
+  if (!query) { matches = null; return; }
+  matches = new Set();
+  for (const n of nodes) {
+    const hay = (n.name + " " + n.id + " " + (n.role || "") + " " +
+                 n.types.map((t) => t.name).join(" ")).toLowerCase();
+    if (hay.includes(query)) matches.add(n.id);
+  }
+}
+search.addEventListener("input", runSearch);
+searchClear.addEventListener("click", () => { search.value = ""; runSearch(); search.focus(); });
+
+document.getElementById("fit").addEventListener("click", () => fit());
+document.getElementById("shake").addEventListener("click", () => {
+  for (const n of nodes) { n.vx += (rand() - 0.5) * 26; n.vy += (rand() - 0.5) * 26; }
+  reheat(1);
+});
+
+addEventListener("keydown", (ev) => {
+  if (ev.target.matches("input, textarea")) {
+    if (ev.key === "Escape") { search.value = ""; runSearch(); search.blur(); }
+    return;
+  }
+  if (ev.key === "/") { ev.preventDefault(); search.focus(); }
+  else if (ev.key === "f" || ev.key === "F") fit();
+  else if (ev.key === "Escape") select(null);
+});
+
+/* ---- bottom sheet ------------------------------------------------------- */
+
+const sheet = document.getElementById("sheet");
+const handle = document.getElementById("handle");
+const handleLabel = document.getElementById("handle-label");
+
+function setSheet(open) {
+  sheet.classList.toggle("open", open);
+  handle.setAttribute("aria-expanded", String(open));
+  handleLabel.textContent = open ? "Back to the graph" : "What you are looking at";
+}
+let sheetDrag = null, swallowClick = false;
+
+handle.addEventListener("click", () => {
+  // a drag already decided the state; the trailing click must not undo it
+  if (swallowClick) { swallowClick = false; return; }
+  setSheet(!sheet.classList.contains("open"));
+});
+handle.addEventListener("pointerdown", (ev) => {
+  sheetDrag = { y: ev.clientY, open: sheet.classList.contains("open"), moved: false };
+  handle.setPointerCapture(ev.pointerId);
+});
+handle.addEventListener("pointermove", (ev) => {
+  if (!sheetDrag) return;
+  const dy = ev.clientY - sheetDrag.y;
+  if (Math.abs(dy) < 3) return;
+  sheetDrag.moved = true;
+  sheet.classList.add("dragging");
+  const base = sheetDrag.open ? 0 : sheet.offsetHeight - 54;
+  const offset = Math.max(0, Math.min(sheet.offsetHeight - 54, base + dy));
+  sheet.style.transform = `translateY(${offset}px)`;
+});
+handle.addEventListener("pointerup", (ev) => {
+  if (!sheetDrag) return;
+  const dy = ev.clientY - sheetDrag.y;
+  sheet.classList.remove("dragging");
+  sheet.style.transform = "";
+  if (sheetDrag.moved) {
+    swallowClick = true;
+    setSheet(dy < -40 ? true : dy > 40 ? false : sheetDrag.open);
+  }
+  sheetDrag = null;
+});
+
+/* ---- static content ----------------------------------------------------- */
+
+const totalClimbs = DATA.areas.reduce((sum, a) => sum + a.climbs, 0);
+const totalBlocks = DATA.areas.reduce((sum, a) => sum + a.blocks, 0);
+const num = (value) => value.toLocaleString("en-US");
+
+function renderStatic() {
+  const statList = [
+    ["Swift files", DATA.stats.files],
+    ["Lines", num(DATA.stats.lines)],
+    ["Types", DATA.stats.types],
+    ["References", DATA.stats.refs],
+    ["Climbs", num(totalClimbs)],
+    ["Blocks", num(totalBlocks)],
+  ];
+  document.getElementById("stats").innerHTML =
+    statList.map(([label, value]) =>
+      `<div class="stat"><dt>${label}</dt><dd>${value}</dd></div>`).join("") +
+    `<div class="stat stat-accent"><dt>Third-party packages</dt><dd>0</dd></div>`;
+
+  document.getElementById("areas").innerHTML = DATA.areas.map((a) =>
+    `<tr><td>${esc(a.name)}</td><td style="color:var(--ink-dim)">${esc(a.region)}</td>
+     <td class="num">${num(a.climbs)}</td><td class="num">${num(a.blocks)}</td></tr>`).join("") +
+    `<tr><td colspan="2" style="color:var(--accent-text)">Total</td>
+     <td class="num" style="color:var(--accent-text)">${num(totalClimbs)}</td>
+     <td class="num" style="color:var(--accent-text)">${num(totalBlocks)}</td></tr>`;
+
+  document.getElementById("colophon-left").textContent =
+    `Generated from ${DATA.stats.commit} on ${DATA.stats.date} ` +
+    `\u00b7 ${DATA.stats.commits} commits \u00b7 scripts/atlas/build_atlas.py`;
+}
+renderStatic();
+
+/* ---- history ------------------------------------------------------------ */
+
+const H = DATA.history;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayOf = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return { d, month: MONTHS[m - 1], year: y };
+};
+const shortDate = (iso) => { const p = dayOf(iso); return `${p.d} ${p.month}`; };
+
+const peak = H.days.reduce((best, d) => (d.count > best.count ? d : best), H.days[0]);
+const lastRelease = H.releases[H.releases.length - 1];
+
+document.getElementById("history-window").textContent =
+  `${shortDate(H.first)} to ${shortDate(lastRelease.date)} ${dayOf(lastRelease.date).year}`;
+document.getElementById("history-headline").textContent =
+  `${H.span} days from an empty project to ${lastRelease.version}.`;
+document.getElementById("history-peak").textContent = peak.count;
+
+document.getElementById("milestones").innerHTML = [
+  ["lead", "Days", H.span, `first commit to ${lastRelease.version}`],
+  ["", "Commits", H.commits, `across ${H.activeDays} working days`],
+  ["", "Versions", H.releases.length, `${H.releases[0].version} to ${lastRelease.version}`],
+  ["", "Areas", DATA.areas.length, "Ticino, Graub\u00fcnden, St. Gallen"],
+  ["", "Blocks surveyed", num(totalBlocks), "on foot, by GPS"],
+].map(([cls, label, value, sub]) =>
+  `<div class="milestone ${cls}"><dt>${label}</dt><dd>${value}</dd>
+   <span class="sub">${esc(sub)}</span></div>`).join("");
+
+/* A long quiet stretch becomes a marked gap rather than a run of empty
+   columns: the shape of the sprint is the thing worth seeing. */
+function segment(days) {
+  const out = [];
+  let run = [], i = 0;
+  while (i < days.length) {
+    if (days[i].count === 0) {
+      let j = i;
+      while (j < days.length && days[j].count === 0) j++;
+      if (j - i >= 5) {
+        if (run.length) { out.push({ bars: run }); run = []; }
+        out.push({ gap: j - i });
+      } else {
+        run = run.concat(days.slice(i, j));
+      }
+      i = j;
+    } else {
+      run.push(days[i]);
+      i++;
+    }
+  }
+  if (run.length) out.push({ bars: run });
+  return out;
+}
+
+const readout = document.getElementById("readout");
+function showDay(day) {
+  readout.innerHTML = day
+    ? `<b>${day.count}</b><span>${day.count === 1 ? "commit" : "commits"} on ${shortDate(day.date)}</span>`
+    : `<b>${peak.count}</b><span>busiest day &mdash; ${shortDate(peak.date)}</span>`;
+}
+showDay(null);
+
+const plot = document.getElementById("plot");
+plot.innerHTML = segment(H.days).map((part) => {
+  if (part.gap) {
+    return `<div class="plot-gap">${part.gap} quiet<br>days</div>`;
+  }
+  return part.bars.map((day) =>
+    `<button class="col" type="button" data-date="${day.date}" data-empty="${day.count === 0}"
+       aria-label="${day.count} commits on ${shortDate(day.date)}">
+       <i style="--h:${day.count === 0 ? 0 : Math.max(4, (day.count / peak.count) * 100)}%"></i>
+     </button>`).join("");
+}).join("");
+
+const dayByDate = new Map(H.days.map((d) => [d.date, d]));
+plot.addEventListener("pointerover", (ev) => {
+  const col = ev.target.closest(".col");
+  if (col) showDay(dayByDate.get(col.dataset.date));
+});
+plot.addEventListener("focusin", (ev) => {
+  const col = ev.target.closest(".col");
+  if (col) showDay(dayByDate.get(col.dataset.date));
+});
+plot.addEventListener("pointerleave", () => showDay(null));
+
+document.getElementById("axis").innerHTML =
+  `<span>${shortDate(H.first)}</span><span>${shortDate(H.last)}</span>`;
+
+const byDate = new Map();
+for (const release of H.releases) {
+  if (!byDate.has(release.date)) byDate.set(release.date, []);
+  byDate.get(release.date).push(release);
+}
+document.getElementById("timeline").innerHTML = [...byDate].map(([date, items]) => {
+  const part = dayOf(date);
+  return `<div class="tl-day">
+    <div class="tl-date">${part.month}<b>${part.d}</b></div>
+    <div class="tl-items">${items.map((r) => `
+      <div class="tl-item">
+        <span class="tl-ver">${esc(r.version)}</span>
+        <span class="tl-title">${esc(r.title || r.note)}
+          ${r.title ? `<span class="tl-note">${esc(r.note)}</span>` : ""}</span>
+      </div>`).join("")}</div>
+  </div>`;
+}).join("");
+
+/* ---- sheet tabs --------------------------------------------------------- */
+
+const tabs = [...document.querySelectorAll(".tab")];
+const pill = document.getElementById("tab-pill");
+
+function selectTab(tab) {
+  for (const other of tabs) {
+    const on = other === tab;
+    other.setAttribute("aria-selected", String(on));
+    document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
+  }
+  pill.style.width = tab.offsetWidth + "px";
+  pill.style.height = tab.offsetHeight + "px";
+  pill.style.transform = `translateX(${tab.offsetLeft}px)`;
+  document.getElementById("sheet-body").scrollTop = 0;
+}
+
+for (const tab of tabs) {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (ev) => {
+    const step = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    ev.preventDefault();
+    const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+    next.focus();
+    selectTab(next);
+  });
+}
+
+/* ---- boot --------------------------------------------------------------- */
+
+/* Switching theme swaps the tokens on :root. Script-inserted nodes do not
+   always pick up an inherited colour change, so they are simply rebuilt. */
+function onThemeChange() {
+  readPalette();
+  renderStatic();
+  if (selected) select(selected);
+}
+
+const themeWatcher = new MutationObserver(onThemeChange);
+themeWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", onThemeChange);
+
+addEventListener("resize", () => {
+  resize();
+  if (height > width !== portrait) { setSpread(height > width); reheat(0.5); }
+  fit();
+});
+resize();
+setSpread(height > width);
+selectTab(tabs[0]);
+addEventListener("resize", () => selectTab(tabs.find((t) => t.getAttribute("aria-selected") === "true")));
+
+// settle the layout off-screen first, so the opening frame is already composed
+for (let i = 0; i < 300; i++) tick();
+assignFrameworkSlots();
+for (let i = 0; i < 220; i++) tick();
+fit(false);
+if (!reduceMotion) { view.k *= 0.86; reheat(0.6); }
+loop();
+if (!reduceMotion) setTimeout(() => fit(true), 60);
+</script>
+</body>
+</html>
