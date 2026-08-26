@@ -310,6 +310,7 @@ Full detail: `git log`, plus the dated STATUS snapshots in `docs/`.
 
 | Doc | What it is |
 |---|---|
+| [`bitlost-activity.html`](./bitlost-activity.html) | What happened in this repository &mdash; commits per day, lines of code and data moved, how the dataset grew, and every version shipped. Open in a browser; rebuild with `python3 scripts/atlas/build_activity.py`. |
 | [`bitlost-atlas.html`](./bitlost-atlas.html) | Interactive map of the codebase — every Swift file, sized by lines, joined by the type references between them, in a force-directed graph. Open the file in a browser; nothing to install. Rebuild after code changes with `python3 scripts/atlas/build_atlas.py`. Built for showing the app to a room. |
 | [`USER-GUIDE.md`](./USER-GUIDE.md) | End-user manual |
 | [`UX-AUDIT-2026-07-03.md`](./UX-AUDIT-2026-07-03.md) | Ranked UX findings awaiting Manfredi's pick |
